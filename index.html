@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JC Visualz Instant Quote</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, confident, premium studio booking — calm, not salesy
+   IDEA: a printed studio price sheet that totals itself like a receipt as you choose
+   PICTURE: the live quote receipt, large gold total, beside a one-column booking form
+   COLOUR and TYPE: JC Visualz brand — near-black, champagne gold, ivory ink; Cormorant Garamond + Inter
+   LAYOUT: service tabs, form left, sticky receipt right; on phones form then receipt with a fixed total bar */
+:root{color-scheme:dark;--bg:#0f0e0c;--card:#171511;--card2:#1e1b16;--line:#2e2a22;--ink:#f2ecdf;--mute:#a89e8a;--gold:#c9a45c;--gold2:#e3c88f;--ok:#7fb48a;--warn:#e0a458;--bad:#d9776b}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;text-wrap:balance}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.top{border-bottom:1px solid var(--line);background:radial-gradient(120% 140% at 85% -20%,#2a2215 0%,transparent 60%);padding-bottom:0}
+.brand{font-family:"Cormorant Garamond",serif;font-size:22px;color:var(--gold2);margin:0 0 18px}
+h1{font-size:clamp(34px,5vw,52px);margin:0 0 12px}
+.lede{max-width:64ch;color:var(--mute);margin:0}
+.tabs{display:flex;gap:6px;margin-top:28px;overflow-x:auto}
+.tabs a{flex:none;padding:12px 18px;min-height:44px;color:var(--mute);text-decoration:none;border:1px solid transparent;border-bottom:0;border-radius:10px 10px 0 0;font-weight:500}
+.tabs a[aria-current=page]{color:var(--ink);background:var(--bg);border-color:var(--line);box-shadow:0 1px 0 var(--bg)}
+.tabs a:focus-visible{outline:2px solid var(--gold2)}
+.wrap{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:40px;align-items:start}
+section.step{border-top:1px solid var(--line);padding:28px 0}
+section.step:first-child{border-top:0;padding-top:0}
+h2{font-size:28px;margin:0 0 4px}
+.hint{color:var(--mute);font-size:14px;margin:0 0 18px}
+.pk{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.pkg-h{grid-column:1/-1;font:600 15px Inter,sans-serif;color:var(--gold2);margin:10px 0 -4px}
+.pkg-h:first-child{margin-top:0}
+.pkc{position:relative;display:block;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;transition:border-color .2s}
+.pkc:hover{border-color:#4a4132}
+.pkc input{position:absolute;opacity:0}
+.pkc:has(input:checked){border-color:var(--gold);background:linear-gradient(180deg,#221d14,var(--card))}
+.pkc:has(input:focus-visible){outline:2px solid var(--gold2);outline-offset:3px}
+.pkc .kind{font-size:13px;color:var(--mute)}
+.pkc h3{font-size:24px;margin:2px 0 4px}
+.price{font-family:"Cormorant Garamond",serif;font-size:34px;color:var(--gold2);white-space:nowrap}
+.price small{font:500 13px Inter,sans-serif;color:var(--mute)}
+.pkc ul{margin:12px 0 0;padding-left:18px;color:#d8d0bf;font-size:14px}
+.pkc li{margin:3px 0}
+.tag{display:inline-block;font-size:12px;color:#1a150c;background:var(--gold);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
+.full{grid-column:1/-1}
+label.f{display:block;font-size:14px;color:#d8d0bf;margin-bottom:6px}
+label.f b{color:var(--gold)}
+input[type=text],input[type=email],input[type=tel],input[type=date],select,textarea{width:100%;min-height:46px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:16px Inter,sans-serif}
+textarea{min-height:90px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.seg label{position:relative;display:block;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;min-height:44px}
+.seg label b{display:block;font-size:15px;font-weight:600}
+.seg label span{color:var(--mute);font-size:13px}
+.seg input{position:absolute;opacity:0}
+.seg label:has(input:checked){border-color:var(--gold);background:#221d14}
+.seg label:has(input:focus-visible){outline:2px solid var(--gold2)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+.row b{font-weight:600}
+.row .d{color:var(--mute);font-size:13px}
+.step-n{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.step-n button{width:44px;height:44px;background:var(--card2);color:var(--ink);border:0;font-size:20px;cursor:pointer}
+.step-n output{width:44px;text-align:center;font-weight:600}
+.tog{display:flex;align-items:center;gap:12px;cursor:pointer;width:100%}
+.ali{margin:8px 0 0;padding-left:18px;font-size:13px;color:#d8d0bf}.ali li{margin:2px 0}
+.tog input{width:22px;height:22px;flex:none;accent-color:var(--gold)}
+.status{margin-top:8px;font-size:14px;min-height:22px}
+.status.ok{color:var(--ok)}.status.bad{color:var(--bad)}.status.warn{color:var(--warn)}
+.notice{font-size:14px;color:#d8d0bf;background:#1b1812;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:14px 0 0}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#d8d0bf;margin-top:14px;cursor:pointer}
+.check input{width:22px;height:22px;flex:none;accent-color:var(--gold);margin-top:1px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:10px;border:0;background:var(--gold);color:#17120a;font:600 16px Inter,sans-serif;cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--gold2)}
+.btn.ghost{background:transparent;color:var(--gold2);border:1px solid #4a4132;min-height:38px;font-size:14px;padding:0 14px}
+.err{color:var(--bad);font-size:14px;margin-top:10px;min-height:20px}
+aside{position:sticky;top:20px}
+.wrap:has(#side[hidden]){grid-template-columns:minmax(0,800px)}
+.rc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 20px 50px -30px #000}
+.rc h3{font-size:24px;margin:0 0 14px}
+.ln{display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.ln>span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+.ln .s{display:block;color:var(--mute);font-size:12px}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px}
+.tot .big{font-family:"Cormorant Garamond",serif;font-size:clamp(40px,5vw,52px);color:var(--gold2);line-height:1;white-space:nowrap}
+.dep{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:#d8d0bf;margin-top:8px}
+.dep span:last-child{white-space:nowrap}
+.up{margin-top:18px;display:grid;gap:10px}
+.upc{border:1px solid #4a4132;background:#1f1a12;border-radius:12px;padding:12px 14px;font-size:14px;animation:in .35s ease}
+.upc p{margin:0 0 8px}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.demo{font-size:12px;color:var(--mute);margin-top:14px}
+.bar{display:none}
+.done{max-width:640px}
+.done h2{font-size:clamp(32px,4vw,44px)}
+pre{overflow-x:auto;background:#0b0a08;border:1px solid var(--line);border-radius:10px;padding:14px;font-size:12.5px;color:#cfc6b3;max-height:340px}
+details summary{cursor:pointer;color:var(--gold2);margin:20px 0 10px}
+[hidden]{display:none!important}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}aside{position:static}
+ .bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:5;justify-content:space-between;align-items:center;gap:12px;padding:12px max(5vw,16px);background:#14120ecc;backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+ .bar .big{font-family:"Cormorant Garamond",serif;font-size:30px;color:var(--gold2)}
+ body{padding-bottom:84px}}
+@media(max-width:600px){.grid2,.seg{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.upc{animation:none}.pkc{transition:none}}
+</style>
+</head>
+<body>
+<header class="band top">
+  <p class="brand">JC Visualz</p>
+  <h1 id="h1">Graduation sessions</h1>
+  <p class="lede" id="lede"></p>
+  <nav class="tabs" aria-label="Service" id="tabs"></nav>
+</header>
+
+<div class="band">
+<div class="wrap" id="app">
+<form id="f" novalidate>
+<div id="gate">
+  <section class="step">
+    <h2>Let's start with you</h2>
+    <p class="hint">A few quick details, then we'll show you the packages and pricing that fit your day.</p>
+    <div class="grid2">
+      <div><label class="f" for="name" id="namel">Full name <b>*</b></label><input type="text" id="name" autocomplete="name"></div>
+      <div id="partbox"><label class="f" for="partner">Partner's name</label><input type="text" id="partner"></div>
+      <div id="schoolbox"><label class="f" for="school" id="orgl">School</label><input type="text" id="school" placeholder="e.g. Texas Southern University"></div>
+      <div><label class="f" for="email">Email <b>*</b></label><input type="email" id="email" autocomplete="email"></div>
+      <div><label class="f" for="phone">Phone <b>*</b></label><input type="tel" id="phone" autocomplete="tel"></div>
+      <div><label class="f" for="date" id="datel">Date <b>*</b></label><input type="date" id="date"><div class="status" id="avail" aria-live="polite"></div></div>
+      <div id="etypebox"><label class="f" for="etype" id="etypel">Type of event</label><select id="etype"></select></div>
+    </div>
+  </section>
+
+  <section class="step" id="wedsec">
+    <h2>Your celebration</h2>
+    <p class="hint">This helps us recommend the right collection. We love every kind of celebration, including multicultural and multi-ceremony weddings.</p>
+    <div class="seg" role="radiogroup" aria-label="Ceremony">
+      <label><input type="radio" name="cer" value="One ceremony"><b>One ceremony</b><span>Church, religious, civil, outdoor or venue ceremony</span></label>
+      <label><input type="radio" name="cer" value="Two ceremonies, same day"><b>Two ceremonies, same day</b><span>For example a cultural ceremony and a church or civil ceremony</span></label>
+      <label><input type="radio" name="cer" value="Multi-day celebration"><b>Multi-day celebration</b><span>Events on different days, like a welcome party, cultural ceremony or rehearsal</span></label>
+    </div>
+    <div class="grid2" style="margin-top:16px"><div><label class="f" for="guests">Guest count</label><select id="guests"><option value="">Choose a range</option><option>Under 100</option><option>100–200</option><option>200–300</option><option>300–500</option><option>500–800</option><option>800+</option></select></div></div>
+  </section>
+  <div style="padding-bottom:28px"><button type="button" class="btn" id="go">See my packages and pricing</button><div class="err" id="gerr" aria-live="polite"></div></div>
+</div>
+
+<div id="rest" hidden>
+  <section class="step" id="pkstart" style="border-top:1px solid var(--line);padding-top:28px">
+    <h2>Your package</h2>
+    <p class="hint" id="pkhint"></p>
+    <div id="covbox"><label class="f">How much coverage do you need?</label><div class="seg" role="radiogroup" aria-label="Coverage" id="cov" style="margin-bottom:22px"></div></div>
+    <div class="pk" id="pk"></div>
+  </section>
+
+  <section class="step">
+    <h2>Start time</h2>
+    <div class="grid2"><div><label class="f" for="time">Start time <b>*</b></label><select id="time"></select><div class="status" id="ends"></div></div></div>
+    <div class="notice" id="notice"></div>
+  </section>
+
+  <section class="step">
+    <h2 id="seth">Setting</h2>
+    <p class="hint" id="sethint">Outdoors on location is included. Prefer indoors? Choose our studio or a styled setup at your home.</p>
+    <div class="seg" role="radiogroup" aria-label="Setting" id="segbox">
+      <label><input type="radio" name="setting" value="outdoor" checked><b>Outdoor location</b><span>Included</span></label>
+      <label><input type="radio" name="setting" value="studio"><b>Studio session</b><span>Our partner studio on Gessner Rd, Houston · $125 / hour</span></label>
+      <label><input type="radio" name="setting" value="mobile"><b>Mobile studio</b><span>$150, styled setup at your home</span></label>
+    </div>
+    <div class="grid2" id="locbox" style="margin-top:16px">
+      <div><label class="f" for="city">City <b>*</b></label><select id="city"></select></div>
+      <div><label class="f" for="addr">Location or address</label><input type="text" id="addr" placeholder="Park, venue, campus or home address"></div>
+      <div class="full status" id="trav"></div>
+    </div>
+  </section>
+
+  <section class="step" id="plsec">
+    <h2 id="plh">People and outfits</h2>
+    <div class="row" id="peoplerow"><div><b>Additional people in photos</b><div class="d">Family or friends joining for group shots</div></div>
+      <div class="step-n" data-k="people"><button type="button" data-d="-1" aria-label="Fewer people">−</button><output id="o-people">0</output><button type="button" data-d="1" aria-label="More people">+</button></div></div>
+    <div class="row" id="headsrow"><div><b id="hdl">People</b><div class="d" id="hdh"></div></div><input type="number" id="heads" min="1" inputmode="numeric" style="width:110px;min-height:46px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:16px Inter,sans-serif"></div>
+    <div class="row" id="looksrow"><div><b id="lkl">Outfits</b><div class="d" id="lkh"></div></div>
+      <div class="step-n" data-k="looks"><button type="button" data-d="-1" aria-label="Fewer outfits">−</button><output id="o-looks">1</output><button type="button" data-d="1" aria-label="More outfits">+</button></div></div>
+  </section>
+
+  <section class="step">
+    <h2>Add-ons</h2>
+    <div class="row" id="hrrow">
+      <div><b id="hrl">Additional hour</b><div class="d" id="hrrate"></div></div>
+      <div class="step-n" data-k="hours"><button type="button" data-d="-1" aria-label="Fewer hours">−</button><output id="o-hours">0</output><button type="button" data-d="1" aria-label="More hours">+</button></div>
+    </div>
+    <div id="adds"></div>
+    <div class="row" id="rushrow"><label class="tog"><input type="checkbox" id="rush"><span><b>Quicker turnaround</b><div class="d" id="rushd"></div></span></label></div>
+  </section>
+
+  <section class="step">
+    <h2>Almost done</h2>
+    <div class="grid2">
+      <div><label class="f" for="needby">Need photos by</label><input type="date" id="needby"><div class="hint" style="margin:6px 0 0" id="needh"></div></div>
+      <div><label class="f" for="heard">How did you find us?</label><select id="heard"><option value="">Choose one</option><option>Instagram</option><option>Referral from a friend</option><option>Google</option><option>Facebook</option><option>Zola or WedSociety</option><option>Other</option></select></div>
+      <div class="full"><label class="f" for="notes">Anything we should know?</label><textarea id="notes" placeholder="Your vision, schedule of events, traditions or customs we should know about, outfit changes…"></textarea></div>
+    </div>
+    <label class="check"><input type="checkbox" id="ack"><span id="ackt"></span></label>
+    <div style="margin-top:20px"><button class="btn" type="submit">Request this date</button></div>
+    <div class="err" id="err" aria-live="polite"></div>
+  </section>
+</div>
+</form>
+
+<aside id="side" hidden>
+  <div class="rc" id="rc">
+    <h3>Your quote</h3>
+    <div id="lines"></div>
+    <div class="tot"><span>Total</span><span class="big" id="total">$0</span></div>
+    <div class="dep"><span id="depl">Deposit to reserve (50%)</span><span id="dep">$0</span></div>
+    <div class="dep"><span id="ball">Balance due on session day</span><span id="bal">$0</span></div>
+    <div class="up" id="ups"></div>
+    <p class="demo">Travel is estimated from your city. We confirm your date and final price before sending your contract.</p>
+  </div>
+</aside>
+</div>
+</div>
+
+<div class="bar" id="bar" hidden><div><div style="font-size:12px;color:var(--mute)">Total</div><div class="big" id="btot">$0</div></div><a class="btn ghost" href="#rc">View quote</a></div>
+
+<script>
+{
+const CFG={deposit:.5,freeMiles:35,perMile:1,roadFactor:1.2,customOver:250,
+  bases:[['Houston',29.7604,-95.3698],['Dallas',32.7767,-96.797]]};
+const STUDIO=125,MOBILE=150;
+const PROMO={pkg:'fullframe',year:'2027',price:2000,label:'2027 launch offer'};
+const SV={
+ wedding:{tab:'Weddings',title:'Wedding collections',deposit:.3,plan:3,offpeak:.1,partner:true,dateLbl:'Wedding date',
+  lede:'Choose your photography, film, or both, and your price updates as you go, including travel outside Houston and Dallas. We confirm our calendar, then send your contract and deposit link to reserve your date.',
+  pkhint:'Choose photography, film, or both. Need more time on the day? Add hours below.',
+  setting:false,wedding:true,cov:[['half','Half day','Up to 6 hours'],['full','Full day','8 hours or more'],['all','Not sure yet','Show every collection']],people:false,looks:false,name:'Your full name',partner:true,school:false,
+  needHint:'For thank-you cards or an after-party',notice:'Fridays, Sundays and off-season dates (January, February, July and August) save 10% on your collection.',
+  ack:'I understand my date is reserved only once the contract is signed and the deposit is paid.',
+  pk:[{id:'sigstory',tiers:['half'],group:'Photography',kind:'Photo',name:'The Signature Story',price:1900,hrs:6,rate:150,shooters:1,turn:30,rush:[95,'Photos expedited to 5 business days'],sub:'6 hours · 250+ edited images',
+      li:['Up to 6 hours, 1 photographer','250+ edited high-resolution images','Sneak peek within 48 hours','Consultation + timeline planning','Complimentary drone photos (venue and weather permitting)','25% off court wedding coverage','Full gallery in 4–8 weeks']},
+    {id:'fullframe',tiers:['full'],group:'Photography',kind:'Photo',name:'The Full Frame Experience',price:2500,hrs:8,rate:150,tag:'2027 dates: $2,000',shooters:1,turn:30,rush:[95,'Photos expedited to 5 business days'],sub:'8 hours · 350+ edited images',
+      li:['Up to 8 hours, 1 photographer','350+ edited high-resolution images','Sneak peek within 48 hours','Engagement session + timeline planning','Complimentary drone photos (venue and weather permitting)','25% off court wedding coverage','Full gallery in 4–8 weeks']},
+    {id:'vow',tiers:['half','full'],group:'Videography',kind:'Video',name:'The Vow Package',price:3000,hrs:8,rate:150,shooters:1,rush:null,sub:'8 hours · cinematic film',
+      li:['Up to 8 hours, 1 videographer','3–5 minute cinematic highlight film','Full ceremony film','2 social media reels','4K, edited and color-graded','Timeline planning + drone (venue and weather permitting)','Delivered in 4–8 weeks']},
+    {id:'essence',tiers:['half'],group:'Photo + video',kind:'Photo + video',name:'Essence',price:4200,hrs:6,rate:250,shooters:1,rush:null,sub:'6 hours · photo + film',
+      li:['Up to 6 hours','1 photographer + 1 videographer','300+ edited images, sneak peek in 48 hours','3–5 minute highlight film + full ceremony film','2 social media reels, 4K','Engagement session + timeline planning','BTS interviews + custom social trailer']},
+    {id:'jcvhl',tiers:['full'],group:'Photo + video',kind:'Photo + video',name:'JCV Highlights',price:4300,hrs:8,rate:250,shooters:1,rush:null,sub:'8 hours · photo + highlight films',
+      li:['8 hours of coverage','1 photographer + 1 videographer','400+ edited images, sneak peek in 48 hours','Ceremony highlight film + reception highlight film','3 social media reels','Drone (venue and weather permitting)','Timeline planning','For couples who want highlights, not full-length films']},
+    {id:'jcv',tiers:['full'],group:'Photo + video',kind:'Photo + video',name:'The JCV Experience',price:4800,hrs:8,rate:250,shooters:1,rush:null,tag:'Most popular',sub:'8 hours · photo + full film',
+      li:['8 hours of coverage','1 photographer + 1 videographer','500+ edited images, sneak peek in 48 hours','$200 toward a custom luxury album','5–8 minute film + full ceremony and reception film','Trailer, 5 reels, drone, BTS interviews','Engagement session + priority timeline planning','Film delivered in 4 weeks']},
+    {id:'heritage',tiers:['full'],group:'Photo + video',kind:'Two ceremonies',name:'The Heritage Collection',price:5800,hrs:10,rate:250,shooters:1,rush:null,tag:'Two ceremonies, one day',sub:'10 hours · two ceremonies, photo + film',
+      li:['Two ceremonies in one day, up to 10 hours (for example cultural + church or civil)','1 photographer + 1 videographer','600+ edited images, sneak peek in 48 hours','$200 toward a custom luxury album','6–8 minute cinematic film + full films of both ceremonies','Trailer, 5 reels, drone, BTS interviews','Engagement session + priority timeline planning']}],
+  add:[{id:'second',name:'Second photographer or videographer',d:'A second angle so no moment is missed. Shoots your full coverage and hands the footage to us',price:100,perHour:true,max:2},
+    {id:'day2',name:'Additional event day',d:'Coverage for your second day, delivered with your wedding gallery and film',price:0,day:true,min:4,max:8,onlyCer:'Multi-day celebration'},
+    {id:'fullfilms',name:'Full ceremony and reception films',d:'Add the complete, edited ceremony and reception films · $450',price:450,max:1,only:['jcvhl']},
+    {id:'cinematic',name:'Cinematic upgrade',d:'Turn your film into the full story · $700',price:700,max:1,only:['vow'],
+      li:['5–8 minute cinematic highlight film (instead of 3–5 minutes)','Full reception film, from entrances to the last dance','Custom social media trailer','3 extra social media reels (5 in total)','Behind-the-scenes interviews with the two of you and your family']},
+    {id:'engsess',name:'Engagement session',d:'1-hour photo session before the wedding, perfect for save-the-dates · $300',price:300,max:1,only:['sigstory','vow']},
+    {id:'creator',name:'Content creator',d:'Dedicated creator for BTS clips, TikToks, Instagram stories and raw social clips · $650',price:650,max:1},
+    {id:'album',name:'Custom hardcover album',d:'Premium hardbound legacy album, 8×8 or 10×10',price:800,max:1,byPkg:{jcv:600,heritage:600},why:'$200 album credit applied',skip:['vow']},
+    {id:'interview',name:'“Love Story” couple interview',d:'Shown at your reception or online · $250',price:250,max:1},
+    {id:'stream',name:'Livestream',d:"Your ceremony and key reception moments, live on a private event page for loved ones who can't be there. One click to watch, live guestbook, replay and an HD download. Choose how many hours to stream",price:800,tier:{base:800,extra:150},min:3,max:10},
+    {id:'court',name:'Court wedding coverage',d:'Up to 2 hours, 20+ edited images, 1.5–2 min 4K highlight video',price:600,max:1,byPkg:{sigstory:450,fullframe:450},why:'25% package discount applied'}]},
+ engagement:{tab:'Engagement & Proposal',title:'Engagement & proposal sessions',setting:true,partner:true,dateLbl:'Session date',looksLbl:'Looks',looksHint:'Outfit changes during your session',
+  lede:'From the moment they say yes to the photos for your save-the-dates. Choose your session and your price updates as you go, including travel outside Houston and Dallas.',
+  pkhint:'Choose an engagement session or proposal coverage. Need more time? Add hours below.',
+  cov:[['eng','Engagement session','Photos and film of the two of you'],['prop','Proposal','We capture the moment they say yes']],
+  needHint:'For save-the-dates or an announcement',notice:'Sessions outside Houston and Dallas include a travel fee, shown in your quote.',
+  ack:'I understand my session is reserved once the deposit is paid, and that studio time is only included if selected above.',
+  pk:[{id:'keepsake',tiers:['eng'],kind:'Photo only',name:'The KeepSake',price:300,hrs:1,rate:150,looks:2,turn:12,rush:[120,'Guaranteed within 5 business days'],sub:'1 hour · 20 retouched images',
+      li:['1 photographer, 1 hour','20 retouched images','2 looks, 1 location','Watermarked proofs to choose from','8–12 business days after your selections']},
+    {id:'sweetheart',tiers:['eng'],kind:'Video only',name:'Sweetheart Moments',price:400,hrs:1,rate:150,looks:2,turn:10,rush:null,sub:'1 hour · cinematic film',
+      li:['1 videographer, 1 hour','3–5 minute cinematic highlight film','1-minute social media teaser','4K digital download','Private online gallery, 10-year access']},
+    {id:'sigeng',tiers:['eng'],kind:'Photo + video',name:'The Signature Engagement Experience',price:900,hrs:2.5,rate:250,looks:3,turn:10,rush:[120,'Guaranteed within 5 business days'],tag:'Best value',sub:'2.5 hours · photo + film',
+      li:['Up to 2.5 hours, guided photo + video','1 photographer + 1 cinematographer','Multiple outfits, up to 2 scouted locations','20 edited images','3–4 minute cinematic film + 30–60 minute extended cut','Drone footage if location and weather allow','Delivery in 2 weeks']},
+    {id:'secret',tiers:['prop'],kind:'Photo',name:'The Secret Moment',price:350,hrs:1,rate:150,turn:10,rush:[95,'Full gallery in 3–5 business days'],sub:'1 hour · the proposal + couple session',
+      li:['Hidden-photographer coverage of the proposal','30-minute couple session right after','Help planning the spot and the timing','30+ edited images','Sneak peeks within 48 hours, so you can announce','$100 credit toward your engagement session']},
+    {id:'secretfilm',tiers:['prop'],kind:'Photo + video',name:'The Secret Moment + Film',price:650,hrs:1,rate:250,turn:10,rush:[95,'Full gallery in 3–5 business days'],tag:'Relive the reaction',sub:'1 hour · photo + film',
+      li:['Everything in The Secret Moment','Hidden videographer capturing every reaction','60-second reel to share','2–3 minute proposal film','$100 credit toward your engagement session']}],
+  add:[{id:'album',name:'Fine art print box or album',d:'Curated prints in linen or leather, or 8×8 / 10×10 hardcover album (20 pages) · $350',price:350,max:3,skip:['sweetheart']},
+    {id:'retouch',name:'Additional photo retouch',d:'$35 per photo',price:35,max:30,skip:['sweetheart']},
+    {id:'court',name:'Court wedding coverage',d:'Up to 2 hours, 20+ edited images, 1.5–2 min 4K highlight video · $600',price:600,max:1,only:['keepsake','sweetheart','sigeng']}]},
+ portraits:{tab:'Portraits',title:'Portrait sessions',setting:true,org:'School (graduates only)',dateLbl:'Session date',looksLbl:'Outfits',looksHint:'Outfit changes during your session',
+  lede:'Graduation, maternity, family, solo and personal brand portraits. Choose your session and your price updates as you go, including travel and studio time.',
+  pkhint:'Pick the type of session, then the package that fits.',
+  cov:[['grad','Graduation','Student pricing for seniors and graduates'],['mat','Maternity','Best at 28–34 weeks'],['port','Portrait & family','Solo, family and personal brand']],
+  needHint:'For announcements, a party or a launch',notice:'Please arrive on time. Late arrivals cut into your session time.',
+  ack:'I understand that late arrivals cut into my session time, and that studio time is only included if selected above.',
+  pk:[{id:'campus',tiers:['grad'],kind:'Campus mini day',name:'Campus Mini Session',price:75,hrs:.25,rate:null,looks:1,turn:14,rush:[75,'Guaranteed within 5 business days'],tag:'Lowest price',sub:'15 minutes · 5 edited photos',
+      li:['15-minute slot on one of our campus mini days','Cap and gown portraits','5 professionally edited photos','Online gallery','Dates and campuses announced on our Instagram']},
+    {id:'gradgroup',tiers:['grad'],kind:'Student organizations',name:'Student Group Mini Day',price:60,hrs:null,rate:null,heads:{label:'Graduates in your group',hint:'$60 per graduate, 10-graduate minimum',min:10,start:10,max:200,each:60},turn:14,rush:null,sub:'per graduate · 5 edited photos each',
+      li:['A mini day just for your club, team or organization','Back-to-back 10-minute slots at one campus spot','5 edited photos per graduate','Group photo of everyone included','10-graduate minimum']},
+    {id:'gradmini',tiers:['grad'],half:true,kind:'Photo',name:'The Grad Mini',price:150,hrs:.5,rate:150,looks:1,people:0,turn:14,rush:[75,'Guaranteed within 5 business days'],tag:'Student pricing',sub:'30 minutes · 10 edited photos',
+      li:['30 minutes, 1 location','1 outfit (cap and gown welcome)','10 professionally edited photos','Individual portraits','Online gallery','7–14 business day turnaround']},
+    {id:'classic',tiers:['grad'],half:true,kind:'Photo',name:'The Classic Graduate',price:250,hrs:1,rate:150,looks:1,people:0,turn:14,rush:[75,'Guaranteed within 5 business days'],tag:'Student pricing',sub:'1 hour · 15 edited photos',
+      li:['1 location, 1 outfit','15 professionally edited photos','Individual portraits','Online gallery','7–14 business day turnaround']},
+    {id:'signature',tiers:['grad'],half:true,kind:'Photo + reel',name:'The Signature Graduate',price:350,hrs:1,rate:150,looks:2,people:2,turn:14,rush:[75,'Guaranteed within 5 business days'],tag:'Student pricing · includes reel',sub:'1 hour · 25 edited photos + reel',
+      li:['1 location, up to 2 outfits','25 professionally edited photos','Cinematic vertical reel (15–30 sec)','Group photos with up to 2 additional people','Online gallery','7–14 business day turnaround']},
+    {id:'matclassic',tiers:['mat'],kind:'Photo',name:'Maternity Classic',price:350,hrs:1,rate:150,looks:2,turn:10,rush:[120,'Guaranteed within 5 business days'],sub:'1 hour · 20 edited images',
+      li:['1 hour, 1 location','2 looks','Partner and kids welcome','20 edited images','Delivered in 2 weeks']},
+    {id:'matsig',tiers:['mat'],kind:'Photo + reel',name:'Maternity Signature',price:550,hrs:1.5,rate:150,looks:3,turn:10,rush:[120,'Guaranteed within 5 business days'],tag:'Includes reel',sub:'1.5 hours · 35 images + reel',
+      li:['1.5 hours, up to 2 locations or studio','3 looks','Partner and kids welcome','35 edited images','30-second cinematic reel','Delivered in 2 weeks']},
+    {id:'portrait',tiers:['port'],kind:'Photo',name:'Portrait Session',price:300,hrs:1,rate:150,looks:2,turn:10,rush:[120,'Guaranteed within 5 business days'],sub:'1 hour · 15 edited images',
+      li:['1 hour, 1 location','2 outfits','15 edited images','Birthdays, milestones and solo portraits','Delivered in 2 weeks']},
+    {id:'family',tiers:['port'],kind:'Photo',name:'Family Lifestyle',price:450,hrs:1,rate:150,looks:1,heads:{label:'Family members',hint:'Up to 6 included, $25 for each extra person',incl:6,start:4,min:1,max:30,extra:25},turn:10,rush:[120,'Guaranteed within 5 business days'],sub:'1 hour · 25 edited images',
+      li:['1 hour, 1 location','Up to 6 people (+$25 per extra person)','25 edited images','Candid and posed family moments','Delivered in 2 weeks']},
+    {id:'brand',tiers:['port'],kind:'Photo + reels',name:'Personal Brand',price:750,hrs:2,rate:150,looks:2,turn:10,rush:[120,'Guaranteed within 5 business days'],tag:'For business owners',sub:'2 hours · 40 images + 2 reels',
+      li:['2 hours, up to 2 locations','2 outfits','40 edited images for your website and socials','2 short reels','Delivered in 2 weeks']}],
+  add:[{id:'friend',name:'Add a friend',d:'Graduating together? Each friend joins your session and gets 8 edited portraits of their own · $100 each',price:100,max:4,only:['classic','signature']},
+    {id:'reel',name:'Highlight reel',d:'35-second reel, 30 minutes of filming · $75 each',price:75,max:3,only:['gradmini','classic','signature','portrait','family']},
+    {id:'retouch',name:'Additional photo retouch',d:'$35 per photo',price:35,max:30},
+    {id:'album',name:'Fine art print box or album',d:'Curated prints in linen or leather, or 8×8 / 10×10 hardcover album (20 pages) · $350',price:350,max:3,only:['matclassic','matsig','portrait','family']}]},
+ events:{tab:'Events',title:'Event coverage',setting:false,dateLbl:'Event date',gateSel:['Type of event',['Birthday','Anniversary','Baby shower','Bridal shower','Graduation party','Wedding ceremony','Religious service or celebration','Memorial service','Conference or corporate event','Gala','Other']],
+  cov:[['cover','Photo & video coverage','Photos, films and reels of your event'],['live','Livestream only','Share it live with loved ones anywhere']],
+  lede:'Birthdays, anniversaries, showers, galas and every celebration in between. Choose your coverage and your price updates as you go, including travel.',
+  pkhint:'Choose coverage or livestream. Need more time? Add hours below.',
+  needHint:'For thank-you cards or a recap post',notice:'Events outside Houston and Dallas include a travel fee, shown in your quote.',
+  ack:'I understand my date is reserved once the deposit is paid.',
+  pk:[{id:'evphoto',tiers:['cover'],kind:'Photo',name:'Event Photography',price:400,hrs:2,rate:150,turn:10,rush:[95,'Photos in 3–5 business days'],sub:'2 hours · edited gallery',
+      li:['2 hours, 1 photographer','Portraits of the celebrant and guests','Close-ups and wide shots of every detail','Color-corrected, edited online gallery','Delivered in 2 weeks']},
+    {id:'evvideo',tiers:['cover'],kind:'Video',name:'Event Videography',price:450,hrs:2,rate:150,turn:10,rush:null,sub:'2 hours · highlight video + reels',
+      li:['2 hours, 1 videographer','1–5 minute highlight video','2–3 social media reels','Full event recording on request','Delivered in 2 weeks']},
+    {id:'evboth',tiers:['cover'],kind:'Photo + video',name:'Event Photo + Video',price:750,hrs:2,rate:250,turn:10,rush:[95,'Photos in 3–5 business days'],tag:'Most complete',sub:'2 hours · photo + film',
+      li:['2 hours, photographer + videographer','Everything in photo and video','1–5 minute highlight video + 30–60 minute extended cut','Edited online gallery','Delivered in 2 weeks']},
+    {id:'live',tiers:['live'],kind:'Livestream',name:'Single-Camera Livestream',price:650,hrs:3,rate:150,turn:2,rush:null,sub:'3 hours · 1 camera',
+      li:['Up to 3 hours live, 1 operator, 1 camera','Clear audio from the mic or DJ feed','A private event page with your names, photo and welcome message','One click to watch on any device, no app or account needed, unlimited guests','Live guestbook where guests leave messages and photos, plus a keepsake PDF of them afterwards','Automatic reminders sent to your guests before you go live','Ad-free, and your music is never muted','Instant replay after the event and a full HD download','We test the venue internet beforehand']},
+    {id:'liveplus',tiers:['live'],kind:'Livestream',name:'Multi-Camera Livestream',price:1200,hrs:3,rate:250,turn:2,rush:null,tag:'2–3 cameras',sub:'3 hours · 2–3 cameras, 2 operators',
+      li:['Up to 3 hours live, 2 operators, 2–3 cameras','Close-ups and wide shots switched live','Name and title slides on screen','Everything in Single-Camera: private event page, unlimited guests, live guestbook with a keepsake PDF, guest reminders, no ads','Instant replay after the event and a full HD download']}],
+  add:[{id:'second',name:'Second photographer or videographer',d:'A second angle so no moment is missed',price:100,perHour:true,max:2,skip:['live','liveplus']},
+    {id:'stream',name:'Livestream',d:"Share the key moments live on a private event page with loved ones who can't be there. One click to watch, live guestbook, replay and an HD download. Choose how many hours to stream",price:800,tier:{base:800,extra:150},min:3,max:10,skip:['live','liveplus']},
+    {id:'album',name:'Fine art print box or album',d:'Curated prints in linen or leather, or 8×8 / 10×10 hardcover album (20 pages) · $350',price:350,max:3,skip:['evvideo','live','liveplus']},
+    {id:'livehl',name:'Highlight video from your stream',d:'A 2–3 minute edited highlight made from your livestream footage · $250',price:250,max:1,only:['live','liveplus']}]},
+ corporate:{tab:'Corporate',title:'Corporate headshots',setting:false,org:'Company',dateLbl:'Shoot date',
+  lede:'Polished, consistent headshots for individuals and whole teams, at our Gessner Road studio or your office. Trusted by teams at Texas Southern University.',
+  pkhint:'Book one person or your whole team. Prices update as you go.',
+  needHint:'For a website launch, LinkedIn or a directory',notice:'On-site sessions outside Houston and Dallas include a travel fee, shown in your quote.',
+  ack:'I understand our date is reserved once the deposit is paid.',
+  pk:[{id:'hsind',kind:'Individual',name:'Individual Headshot',price:195,hrs:.5,rate:null,turn:5,rush:[95,'Retouched images within 48 hours'],sub:'30 minutes · 3 retouched images',
+      li:['30-minute session','At our Gessner Road studio or your office','2 outfits or backgrounds','3 retouched images','LinkedIn-ready crops','Delivered in 5 business days']},
+    {id:'hsteam',kind:'Team',name:'Team Headshots',price:95,hrs:null,rate:null,heads:{label:'People to photograph',hint:'$95 per person, 5-person minimum',min:5,start:5,max:200,each:95},turn:5,rush:[95,'Retouched images within 48 hours'],sub:'per person · 1 retouched image each',
+      li:['Portable studio set up at your office','Matching backgrounds for the whole team','1 retouched image per person','LinkedIn-ready crops','5-person minimum','Delivered in 5 business days']},
+    {id:'hshalf',kind:'Team day',name:'Headshot Half Day',price:1200,hrs:4,rate:150,turn:5,rush:[95,'Retouched images within 48 hours'],tag:'Best for 15+ people',sub:'4 hours on site · unlimited people',
+      li:['Up to 4 hours on site','Unlimited people (usually 30–40)','1 retouched image per person','Matching backgrounds and lighting','Delivered in 5 business days']},
+    {id:'hsfull',kind:'Team day',name:'Headshot Full Day',price:2000,hrs:8,rate:null,turn:5,rush:[95,'Retouched images within 48 hours'],sub:'8 hours on site · unlimited people',
+      li:['Up to 8 hours on site','Unlimited people','1 retouched image per person','Matching backgrounds and lighting','Delivered in 5 business days']}],
+  add:[{id:'retouch',name:'Extra retouched image',d:'$35 per image',price:35,max:50},
+    {id:'group',name:'Team group photo',d:'One polished photo of the whole team · $150',price:150,max:1,skip:['hsind']}]}
+};
+const CITIES=[['Houston',29.76,-95.37],['Katy',29.79,-95.82],['Sugar Land',29.62,-95.63],['Missouri City',29.62,-95.54],['Pearland',29.56,-95.29],['Pasadena',29.69,-95.21],['Cypress',29.97,-95.69],['Spring',30.08,-95.42],['Humble',30.0,-95.26],['Tomball',30.1,-95.62],['The Woodlands',30.17,-95.46],['Conroe',30.31,-95.46],['Baytown',29.74,-94.98],['League City',29.51,-95.09],['Richmond',29.58,-95.76],['Galveston',29.3,-94.8],['Prairie View',30.09,-95.99],['Huntsville',30.72,-95.55],['College Station',30.63,-96.33],['Bryan',30.67,-96.37],['Beaumont',30.08,-94.13],['Victoria',28.81,-97.0],['Austin',30.27,-97.74],['San Marcos',29.88,-97.94],['San Antonio',29.42,-98.49],['Waco',31.55,-97.15],['Temple',31.1,-97.34],['Killeen',31.12,-97.73],['Nacogdoches',31.6,-94.66],['Lufkin',31.34,-94.73],['Tyler',32.35,-95.3],['Longview',32.5,-94.74],['Corpus Christi',27.8,-97.4],['Dallas',32.78,-96.8],['Irving',32.81,-96.95],['Grand Prairie',32.75,-97.0],['Arlington',32.74,-97.11],['Fort Worth',32.76,-97.33],['Mansfield',32.56,-97.14],['Garland',32.91,-96.64],['Plano',33.02,-96.7],['Frisco',33.15,-96.82],['McKinney',33.2,-96.62],['Denton',33.21,-97.13]].sort((a,b)=>a[0].localeCompare(b[0]));
+
+const $=id=>document.getElementById(id),f=$('f');
+const money=n=>(n<0?'−$':'$')+Math.abs(Math.round(n)).toLocaleString('en-US');
+const iso=d=>d.toISOString().slice(0,10);
+const today=new Date();today.setHours(12,0,0,0);
+const BOOKED=[];
+const HOOK='https://hooks.zapier.com/hooks/catch/29677720/DkH5wQefgmRHIaXU/';
+function sendToStudio(obj){try{const body=new URLSearchParams({payload:JSON.stringify(obj)});if(navigator.sendBeacon&&navigator.sendBeacon(HOOK,body))return;fetch(HOOK,{method:'POST',mode:'no-cors',body}).catch(()=>{})}catch(e){}}
+const fmt=m=>{const h=Math.floor(m/60)%24,mm=Math.round(m%60);return ((h+11)%12+1)+':'+String(mm).padStart(2,'0')+(h<12?' AM':' PM')};
+const hrs=n=>(n%1?n:n.toFixed(0))+' hr';
+let sv='graduation',S,A;
+const LIM={hours:[0,6],people:[0,8],looks:[1,5]};
+
+$('city').innerHTML='<option value="">Choose your city</option>'+CITIES.map(c=>`<option>${c[0]}</option>`).join('')+'<option value="other">Other city (we\'ll quote travel)</option>';
+const T=[];for(let m=7*60;m<=19*60;m+=30)T.push(m);
+$('time').innerHTML='<option value="">Choose a time</option>'+T.map(m=>`<option value="${m}">${fmt(m)}</option>`).join('');
+$('date').min=iso(today);$('needby').min=iso(today);
+$('tabs').innerHTML=Object.keys(SV).map(k=>`<a href="#${k}" data-sv="${k}">${SV[k].tab}</a>`).join('');
+
+const off=(a,p)=>!!((a.skip&&a.skip.includes(p.id))||(a.only&&!a.only.includes(p.id))||(a.onlyCer&&(!f.cer||f.cer.value!==a.onlyCer)));
+let LEN=1;
+const pf=(a,p)=>a.day?p.rate:a.perHour?a.price*LEN:(a.byPkg&&a.byPkg[p.id])||a.price;
+const C=()=>SV[sv],PKG=()=>C().pk.find(p=>p.id===f.pkg.value)||C().pk[0];
+function setService(k){if(!$('pk'))return;touched=false;if(k==='graduation')k='portraits';sv=SV[k]?k:'wedding';const c=C();
+  S={hours:0,people:0,looks:1,heads:1};A={};lastPk=null;
+  document.querySelectorAll('#tabs a').forEach(a=>{if(a.dataset.sv===sv)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  $('h1').textContent=c.title;$('lede').textContent=c.lede;$('pkhint').textContent=c.pkhint;$('notice').textContent=c.notice;
+  $('pk').innerHTML=c.pk.map((p,i)=>`${p.group&&(!i||c.pk[i-1].group!==p.group)?`<div class="pkg-h">${p.group}</div>`:''}<label class="pkc" data-tiers="${(p.tiers||[]).join(' ')}"><input type="radio" name="pkg" value="${p.id}"${i?'':' checked'}><span class="tag rectag" hidden>Recommended for you</span> ${p.tag?`<span class="tag">${p.tag}</span>`:''}
+    <div class="kind">${p.kind}</div><h3>${p.name}</h3><div class="price">${money(p.price)} <small>${p.heads&&p.heads.each?'/ person':'· '+(p.hrs<1?p.hrs*60+' min':hrs(p.hrs))}</small></div><ul>${p.li.map(l=>`<li>${l}</li>`).join('')}</ul></label>`).join('');
+  $('adds').innerHTML=c.add.map(a=>a.max>1?`<div class="row" data-add="${a.id}"><div><b>${a.name}</b><div class="d" id="ad-${a.id}">${a.d}</div>${a.li?`<ul class="ali">${a.li.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}</div><div class="step-n" data-k="a:${a.id}"><button type="button" data-d="-1" aria-label="Fewer">−</button><output id="o-a-${a.id}">0</output><button type="button" data-d="1" aria-label="More">+</button></div></div>`
+    :`<div class="row" data-add="${a.id}"><label class="tog"><input type="checkbox" data-a="${a.id}"><span><b>${a.name}</b><div class="d" id="ad-${a.id}">${a.d}</div>${a.li?`<ul class="ali">${a.li.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}</span></label></div>`).join('');
+  $('covbox').hidden=!c.cov;$('cov').innerHTML=(c.cov||[]).map((o,i,arr)=>`<label><input type="radio" name="cov" value="${o[0]}"${(arr.some(x=>x[0]==='all')?o[0]==='all':!i)?' checked':''}><b>${o[1]}</b><span>${o[2]||''}</span></label>`).join('');$('covbox').querySelector('.f').textContent=c.wedding?'How much coverage do you need?':'What would you like?';
+  $('wedsec').hidden=!c.wedding;$('etypebox').hidden=!c.gateSel;if(c.gateSel){$('etypel').textContent=c.gateSel[0];$('etype').innerHTML='<option value="">Choose one</option>'+c.gateSel[1].map(o=>`<option>${o}</option>`).join('')}
+  $('segbox').hidden=$('sethint').hidden=c.setting===false;$('seth').textContent=c.setting===false?'Venue':'Setting';
+  f.querySelectorAll('[name=cer]').forEach(r=>r.checked=false);$('guests').value='';
+  $('lkl').textContent=c.looksLbl||'Outfits';$('lkh').textContent=c.looksHint||'';
+  $('namel').firstChild.textContent='Your full name ';$('partbox').hidden=!c.partner;$('schoolbox').hidden=!c.org;if(c.org)$('orgl').textContent=c.org;$('school').placeholder=c.org==='Company'?'Company name':'e.g. Texas Southern University';
+  $('needh').textContent=c.needHint;$('ackt').innerHTML=c.ack+' <b style="color:var(--gold)">*</b>';
+  $('rush').checked=false;$('datel').firstChild.textContent=(c.dateLbl||'Session date')+' ';unlock();render()}
+
+function miles(la,lo){let best=null;for(const b of CFG.bases){const r=Math.PI/180,dLa=(la-b[1])*r,dLo=(lo-b[2])*r;
+  const a=Math.sin(dLa/2)**2+Math.cos(b[1]*r)*Math.cos(la*r)*Math.sin(dLo/2)**2,d=3958.8*2*Math.asin(Math.sqrt(a))*CFG.roadFactor;
+  if(!best||d<best.d)best={d,base:b[0]}}return best}
+function bizDays(a,b){let n=0;const d=new Date(a);while(d<b){d.setDate(d.getDate()+1);const w=d.getDay();if(w&&w<6)n++}return n}
+
+function read(){LEN=(PKG().hrs||0)+S.hours;const p=PKG();if(!p.rate)S.hours=0;if(p.heads){const n=parseInt($('heads').value,10);S.heads=Math.min(p.heads.max,Math.max(p.heads.min,isNaN(n)?p.heads.start:n))}const setting=C().setting===false?'venue':f.setting.value,city=$('city').value,len=(p.hrs||0)+S.hours;let travel={fee:0,txt:'',custom:false};
+  if(setting!=='studio'&&city&&city!=='other'){const c=CITIES.find(x=>x[0]===city),m=miles(c[1],c[2]),extra=Math.max(0,m.d-CFG.freeMiles);
+    travel={fee:Math.round(extra*CFG.perMile/5)*5,mi:Math.round(m.d),base:m.base,custom:m.d>CFG.customOver};
+    travel.txt=travel.custom?`About ${travel.mi} miles from ${m.base}. We'll confirm travel and lodging with you.`:travel.fee?`About ${travel.mi} miles from ${m.base}. Travel fee: ${money(travel.fee)}`:`Within our ${m.base} service area. No travel fee.`}
+  else if(city==='other'&&setting!=='studio')travel={fee:0,txt:"We'll calculate travel for your city and confirm it with you.",custom:true};
+  for(const a of C().add)if(off(a,p))A[a.id]=0;
+  const dt=$('date').value?new Date($('date').value+'T12:00'):null,promo=!!(C().wedding&&p.id===PROMO.pkg&&$('date').value.startsWith(PROMO.year)),offpeak=!promo&&!!(C().offpeak&&dt&&(dt.getDay()!==6||[0,1,6,7].includes(dt.getMonth())));
+  return{p,setting,city,len,travel,offpeak,promo,etype:$('etype').value,cer:f.cer.value,guests:$('guests').value,rush:$('rush').checked,date:$('date').value,time:$('time').value,needby:$('needby').value,...S,A:{...A}}}
+
+function lines(s){const p=s.p,L=[[p.name,p.heads&&p.heads.each?`${Math.max(p.heads.min,s.heads)} ${p.id==='gradgroup'?'graduates':'people'} × ${money(p.heads.each)}`:p.sub,base(p,s)]];
+  if(p.heads&&p.heads.extra&&s.heads>p.heads.incl)L[0][1]=`${p.sub} · includes ${s.heads-p.heads.incl} extra ${s.heads-p.heads.incl>1?'people':'person'} at ${money(p.heads.extra)}`;
+  if(s.promo)L.push([PROMO.label,`Full Frame for ${money(PROMO.price)} on ${PROMO.year} dates`,PROMO.price-p.price]);
+  if(s.offpeak)L.push(['Off-peak date savings',`${C().offpeak*100}% off your collection`,-Math.round(base(p,s)*C().offpeak)]);
+  if(s.hours)L.push(['Additional time',p.half?`${Math.round(s.hours*60)} min (${s.hours*2} × ${money(p.rate/2)})`:`${s.hours} hr × ${money(p.rate)}`,s.hours*p.rate]);
+  if(s.setting==='studio')L.push(['Studio session (Gessner Rd)',`${hrs(Math.ceil(s.len))} × ${money(STUDIO)}`,Math.ceil(s.len)*STUDIO]);
+  if(s.setting==='mobile')L.push(['Mobile studio','Styled home setup',MOBILE]);
+  for(const a of C().add)if(s.A[a.id]){const pr=pf(a,p);if(a.tier){const q=s.A[a.id];L.push([a.name,`${q} hours live${q>a.min?` (${a.min} included + ${q-a.min} × ${money(a.tier.extra)})`:''}`,a.tier.base+(q-a.min)*a.tier.extra]);continue}L.push([a.name,a.day?`${s.A[a.id]} hr × ${money(pr)}`:a.max>1?`${s.A[a.id]} × ${money(pr)}`:pr<a.price?a.why:'Added',s.A[a.id]*pr])}
+  if(s.rush&&p.rush)L.push(['Quicker turnaround',p.rush[1],p.rush[0]]);
+  if(s.travel.fee&&!s.travel.custom)L.push(['Travel',`${s.travel.mi} mi from ${s.travel.base}`,s.travel.fee]);
+  else if(s.travel.custom)L.push(['Travel & lodging','To be confirmed',null]);
+  return L}
+
+function rushUp(s,U){if(s.p.rush&&s.date&&s.needby&&!s.rush){const n=bizDays(new Date(s.date+'T12:00'),new Date(s.needby+'T12:00'));
+  if(n<s.p.turn&&n>=4)U.push(['rush',`You need photos ${n} business days after your session, sooner than our standard turnaround.`,`Speed it up · ${money(s.p.rush[0])}`])}}
+const UPS={
+ wedding(s){const U=[],id=s.p.id,a=s.A,big=s.guests==='800+',combo=['essence','jcv','heritage'].includes(id);
+  const multi=['Two ceremonies, same day','Multi-day celebration'].includes(s.cer);
+  if(s.cer==='Multi-day celebration'&&!a.day2)U.push(['set:day2:4',`Celebrating over more than one day? Choose your package for the main wedding day, then add your other day at ${money(s.p.rate)} per hour (4-hour minimum).`,`Add 4 hours · ${money(4*s.p.rate)}`]);
+  if(s.cer==='Two ceremonies, same day'&&id!=='heritage')U.push(['pk:heritage','Two ceremonies in one day? The Heritage Collection covers both with 10 hours of photo and film for $5,800.','See Heritage · $5,800']);
+  const SW={sigstory:['essence','Want film too? The Signature Story plus the Vow Package is $4,900. Essence gives you a photographer and a videographer for $4,200.'],
+    vow:['essence','Want photos too? The Vow Package plus the Signature Story is $4,900. Essence gives you a photographer and a videographer for $4,200.'],
+    fullframe:['jcv','Want film too? Full Frame plus the Vow Package is $5,500. The JCV Experience gives you photos and full film for $4,800, with a $200 album credit.']};
+  if(id==='jcvhl'&&!a.fullfilms)U.push(['pk:jcv','For $500 more, The JCV Experience adds your full ceremony and reception films, 5 reels, BTS interviews, an engagement session and a $200 album credit.','Switch to JCV · $4,800']);
+  if(id==='essence'&&!multi)U.push(['pk:jcvhl','Need a full day? JCV Highlights gives you 8 hours of photo and highlight films for just $100 more than Essence.','See JCV Highlights · $4,300']);
+  if(SW[id]&&!multi)U.push(['pk:'+SW[id][0],SW[id][1],'Switch to '+(SW[id][0]==='jcv'?'JCV Experience':'Essence')]);
+  if(id==='vow'&&!a.cinematic)U.push(['a:cinematic','Want the full story? The Cinematic upgrade adds a 5–8 minute film, your full reception, a trailer and behind-the-scenes interviews.','Add for $700']);
+  if(s.cer==='Two ceremonies, same day'&&id!=='heritage'&&s.len<10)U.push(['hour',`Two-ceremony days usually run 10+ hours. You have ${hrs(s.len)} right now.`,`Add 1 hour · ${money(s.p.rate)}`]);
+  if(big&&s.p.shooters===1&&!a.second)U.push(combo?['set:second:2','With 800+ guests, we recommend adding a second photographer and a second videographer so every entrance, dance and table is covered.',`Add both · ${money(2*100*s.len)}`]:['a:second','With 800+ guests, a second shooter makes sure every entrance, dance and table is covered.',`Add for ${money(100*s.len)}`]);
+  if(['jcv','heritage'].includes(id)&&!a.album)U.push(['a:album','Your $200 album credit brings the custom hardcover album to $600.','Add album · $600']);
+  if(['sigstory','vow'].includes(id)&&!a.engsess)U.push(['a:engsess','Add an engagement session for your save-the-dates and welcome sign.','Add for $300']);
+  if(['sigstory','fullframe'].includes(id)&&!a.court)U.push(['a:court','Planning a court wedding too? Your package gets 25% off: $450.','Add for $450']);
+  rushUp(s,U);return U.slice(0,3)},
+ engagement(s){const U=[],id=s.p.id;
+  if(id==='secret')U.push(['pk:secretfilm','Want to relive their reaction? Add a hidden videographer, a reel and a proposal film for $300 more.','Add film · $650 total']);
+  if(['keepsake','sweetheart'].includes(id)){const cur=s.p.price+s.hours*s.p.rate;
+    U.push(['pk:sigeng',`Want photos and film? One hour of each is $700. The Signature Experience gives you 2.5 hours with a photographer and a cinematographer, drone and an extended film for $900.${s.hours?` You're at ${money(cur)} before add-ons now.`:''}`,'Switch to Signature']);}
+  if(id==='keepsake'&&s.looks>2&&!s.hours)U.push(['hour','More than 2 looks needs extra time for changes.','Add 1 hour · $150']);
+  if(id==='sigeng'&&s.looks>3&&!s.hours)U.push(['hour','4 or more looks across 2 locations fits best with an extra hour.','Add 1 hour · $250']);
+  if(['keepsake','sigeng'].includes(id)&&!s.A.album)U.push(['a:album','Turn your favorites into a linen or leather print box, or a 20-page hardcover album.','Add for $350']);
+  rushUp(s,U);return U.slice(0,3)},
+ portraits(s){const U=[],id=s.p.id,cl=id==='classic';
+  if(id==='campus')U.push(['pk:gradmini','Want more time? The Grad Mini gives you 30 minutes and 10 edited photos, on the date you choose.','Switch · $150']);
+  if(id==='gradmini')U.push(['pk:classic','For $100 more, the Classic gives you a full hour and 5 more edited photos, with time to bring friends.','Switch to Classic · $250']);
+  if(['classic','signature'].includes(id)&&!s.A.friend)U.push(['a:friend','Graduating with friends? Add a friend to your session for $100. They get 8 edited portraits of their own.','Add a friend · $100']);
+  if(cl&&s.people>0)U.push(['pk:signature','Classic covers individual portraits only. Signature includes group photos with up to 2 people, for $100 more.','Switch to Signature']);
+  else if(cl&&s.looks>1)U.push(['pk:signature','Signature includes 2 outfits, 10 more photos and a cinematic reel, for $100 more.','Switch to Signature']);
+  else if(cl&&s.A.reel>0)U.push(['pk:signature:reel','Classic plus a reel is $325. Signature is $350 and adds 10 more photos and a second outfit.','Switch to Signature']);
+  else if(cl&&s.A.retouch>=3)U.push(['pk:signature',`${s.A.retouch} extra retouches cost ${money(s.A.retouch*35)}. Signature adds 10 more edited photos for $100.`,'Switch to Signature']);
+  if(cl&&!s.A.reel&&!U.length)U.push(['a:reel','Add a 35-second highlight reel for social media.','Add for $75']);
+  if(id==='signature'&&s.people>2)U.push(['half','Bigger group? An extra 30 minutes gives everyone their moment without rushing.','Add 30 min · $75']);
+  if(id==='matclassic')U.push(['pk:matsig','Maternity Signature adds 30 more minutes, a third look, 15 more images and a cinematic reel for $200 more.','Switch to Signature']);
+  if(id==='portrait'&&s.looks>2)U.push(['pk:brand','Shooting for your business? Personal Brand gives you 2 hours, 40 images and 2 reels.','See Personal Brand · $750']);
+  if(['matclassic','matsig','family'].includes(id)&&!s.A.album)U.push(['a:album','Keep these in a linen or leather print box, or a 20-page hardcover album.','Add for $350']);
+  if(s.looks>=3&&!s.hours&&s.p.hrs<=1)U.push(['hour','3 or more outfits usually needs extra time for changes.',`Add 1 hour · ${money(s.p.rate)}`]);
+  rushUp(s,U);return U.slice(0,3)},
+ events(s){const U=[],id=s.p.id;
+  if(id==='live'&&(s.etype==='Wedding ceremony'||s.etype==='Conference or corporate event'||s.etype==='Gala'))U.push(['pk:liveplus','For ceremonies and stages, the Multi-Camera package switches between 2–3 cameras live, so viewers see close-ups and the full room.','Switch · $1,200']);
+  if(['live','liveplus'].includes(id)&&!s.A.livehl)U.push(['a:livehl','Get a 2–3 minute edited highlight from your stream to share afterwards.','Add for $250']);
+  if(id==='evphoto')U.push(['pk:evboth','Add video for $350 more. Photo + Video includes a highlight film and a 30–60 minute extended cut.','Switch · $750 total']);
+  if(id==='evvideo')U.push(['pk:evboth','Add photos for $300 more. Photo + Video includes an edited gallery too.','Switch · $750 total']);
+  if(!s.hours&&!['live','liveplus'].includes(id))U.push(['hour','Most celebrations run longer than 2 hours once you count arrivals, speeches and dancing.',`Add 1 hour · ${money(s.p.rate)}`]);
+  rushUp(s,U);return U.slice(0,3)},
+ corporate(s){const U=[],id=s.p.id;
+  if(id==='hsteam'&&s.heads*95>1200)U.push(['pk:hshalf',`${s.heads} people at $95 is ${money(s.heads*95)}. The Half Day covers everyone for $1,200.`,'Switch to Half Day']);
+  if(id!=='hsind'&&!s.A.group)U.push(['a:group','Add a polished group photo of the whole team for your website.','Add for $150']);
+  rushUp(s,U);return U.slice(0,3)}};
+
+function filterPk(){const v=f.cov&&f.cov.value||'all';if(!C().cov)return;
+  const cards=[...$('pk').querySelectorAll('.pkc')];cards.forEach(c=>c.hidden=v!=='all'&&!c.dataset.tiers.split(' ').includes(v));
+  $('pk').querySelectorAll('.pkg-h').forEach(h=>{let n=h.nextElementSibling,vis=false;while(n&&n.classList.contains('pkc')){if(!n.hidden)vis=true;n=n.nextElementSibling}h.hidden=!vis});
+  const cur=cards.find(c=>c.querySelector('input').checked);if(cur&&cur.hidden){const first=cards.find(c=>!c.hidden);if(first)first.querySelector('input').checked=true}}
+let touched=false,lastPk=null;
+function syncPk(){const p=PKG();if(p.id===lastPk)return;lastPk=p.id;S.looks=p.looks||1;S.people=0;if(p.heads){S.heads=p.heads.start;$('heads').value=p.heads.start}}
+const base=(p,s)=>p.heads?(p.heads.each?p.heads.each*Math.max(p.heads.min,s.heads):p.price+p.heads.extra*Math.max(0,s.heads-p.heads.incl)):p.price;
+function recId(){const c=C();if(!c.wedding)return null;const cer=f.cer.value,g=$('guests').value,cov=f.cov.value;
+  if(!cer&&!g&&cov==='all')return null;if(cer==='Two ceremonies, same day')return 'heritage';if(cov==='half')return 'essence';return 'jcv'}
+function render(){filterPk();const rid=recId();
+  if(rid&&!touched){const inp=$('pk').querySelector(`input[value="${rid}"]`);if(inp&&!inp.closest('.pkc').hidden)inp.checked=true}
+  $('pk').querySelectorAll('.pkc').forEach(c=>{c.querySelector('.rectag').hidden=c.querySelector('input').value!==rid});syncPk();const s=read(),p=s.p;
+  $('peoplerow').hidden=p.people===undefined;$('looksrow').hidden=p.looks===undefined;$('headsrow').hidden=!p.heads;$('plsec').hidden=$('peoplerow').hidden&&$('looksrow').hidden&&$('headsrow').hidden;
+  $('plh').textContent=p.heads?(p.heads.each?(p.id==='gradgroup'?'Your group':'Your team'):'Your family'):p.people!==undefined?'People and outfits':(C().looksLbl||'Outfits');
+  if(p.heads){$('hdl').textContent=p.heads.label;$('hdh').textContent=p.heads.hint;$('heads').min=p.heads.min;$('heads').max=p.heads.max}
+  $('hrrow').hidden=!p.rate;
+  for(const k of ['people','looks'])$('o-'+k).textContent=S[k];$('o-hours').textContent=S.hours;
+  for(const a of C().add){const row=document.querySelector(`[data-add="${a.id}"]`),hide=off(a,p);row.hidden=hide;
+    if(a.max>1)$('o-a-'+a.id).textContent=A[a.id]||0;else row.querySelector('input').checked=!!A[a.id]}
+  const dur=h=>h<1?Math.round(h*60)+' min':h%1?Math.floor(h)+' hr '+Math.round(h%1*60)+' min':hrs(h);
+  $('hrl').textContent=p.half?'Extra time':'Additional hour';if(p.half)$('o-hours').textContent=Math.round(S.hours*60)+'m';
+  if(p.rate)$('hrrate').textContent=p.half?`Need more time? ${money(p.rate/2)} per extra 30 minutes · your session would be ${dur(p.hrs+S.hours)}`:`Need extra time? ${money(p.rate)} per hour · your package includes ${hrs(p.hrs)}, you'd have ${hrs(p.hrs+S.hours)}`;
+  $('rushrow').hidden=!p.rush;if(!p.rush)$('rush').checked=false;else $('rushd').textContent=`${p.rush[1]} · ${money(p.rush[0])}`;
+  for(const a of C().add)if(a.tier)$('ad-'+a.id).textContent=`${a.d} · ${money(a.tier.base)} for up to ${a.min} hours, then ${money(a.tier.extra)} per hour`;else if(a.day)$('ad-'+a.id).textContent=`${a.d} · ${money(p.rate)} per hour (${p.kind.includes('+')||p.id==='heritage'?'photo + video':p.kind.toLowerCase()+' only'}), ${a.min}-hour minimum`;else if(a.perHour)$('ad-'+a.id).textContent=`${a.d} · ${hrs(LEN)} × ${money(a.price)} = ${money(pf(a,p))} each`;else if(a.byPkg){const pr=pf(a,p);$('ad-'+a.id).textContent=`${a.d} · ${money(pr)}`+(pr<a.price?` (was ${money(a.price)}, ${a.why.replace(' applied','')})`:'')}
+  const L=lines(s),tot=L.reduce((a,l)=>a+(l[2]||0),0);
+  $('lines').innerHTML=L.map(l=>`<div class="ln"><span>${l[0]}<span class="s">${l[1]}</span></span><span>${l[2]==null?'TBD':money(l[2])}</span></div>`).join('');
+  $('total').textContent=$('btot').textContent=money(tot);
+  const dp=C().deposit||CFG.deposit,pl=C().plan;$('depl').textContent=`Deposit to reserve (${dp*100}%)`;$('dep').textContent=money(tot*dp);
+  if(pl){$('ball').textContent=`Then ${pl} monthly payments of`;$('bal').textContent=money((tot-tot*dp)/pl)}else{$('ball').textContent='Balance due on session day';$('bal').textContent=money(tot-tot*dp)}
+  $('ups').innerHTML=UPS[sv](s).map(u=>`<div class="upc"><p>${u[1]}</p><button type="button" class="btn ghost" data-act="${u[0]}">${u[2]}</button></div>`).join('');
+  $('locbox').hidden=s.setting==='studio';
+  const t=$('trav');t.textContent=s.travel.txt;t.className='full status '+(s.travel.custom?'warn':'ok');
+  const a=$('avail');if(!s.date){a.textContent='';a.className='status'}
+  else if(BOOKED.includes(s.date)){a.textContent='Already booked. Please choose another date.';a.className='status bad'}
+  else{a.textContent="Great choice. We'll confirm availability within 24 hours of your request."+(C().offpeak?(s.offpeak?' Off-peak date: 10% off your collection.':' Peak-season Saturday.'):'');a.className='status ok'}
+  $('ends').textContent=s.time&&p.hrs?`Ends around ${fmt(+s.time+s.len*60)} (${hrs(s.len)})`:'';
+  return{s,L,tot}}
+
+f.addEventListener('click',e=>{const b=e.target.closest('.step-n button');if(!b)return;const k=b.closest('.step-n').dataset.k,d=+b.dataset.d;
+  if(k.startsWith('a:')){const a=C().add.find(x=>x.id===k.slice(2)),cur=A[a.id]||0;let n=cur+d;if(a.min){if(d>0&&cur===0)n=a.min;if(d<0&&cur===a.min)n=0}A[a.id]=Math.min(a.max,Math.max(0,n))}
+  else{const[lo,hi]=LIM[k],st=k==='hours'&&PKG().half?.5:1;S[k]=Math.min(hi,Math.max(lo,S[k]+d*st))}render()});
+f.addEventListener('change',e=>{if(e.target.name==='pkg')touched=true;if(e.target.dataset.a)A[e.target.dataset.a]=e.target.checked?1:0;render()});
+f.addEventListener('input',e=>{if(e.target.name==='pkg')touched=true;if(e.target.dataset.a)A[e.target.dataset.a]=e.target.checked?1:0;render()});
+$('ups').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act.split(':');
+  if(a[0]==='pk'){touched=true;if(f.cov&&C().cov){const c=$('pk').querySelector(`input[value="${a[1]}"]`).closest('.pkc');if(f.cov.value!=='all'&&!c.dataset.tiers.split(' ').includes(f.cov.value))f.cov.value='all'}filterPk();f.pkg.value=a[1];if(a[2])A[a[2]]=Math.max(0,(A[a[2]]||0)-1)}
+  if(a[0]==='a'){const x=C().add.find(y=>y.id===a[1]);A[a[1]]=x.min&&!A[a[1]]?x.min:Math.min(x.max,(A[a[1]]||0)+1)}if(a[0]==='hour')S.hours=Math.min(6,S.hours+1);if(a[0]==='half')S.hours=Math.min(6,S.hours+.5);if(a[0]==='rush')$('rush').checked=true;if(a[0]==='cov')f.cov.value=a[1];if(a[0]==='set')A[a[1]]=+a[2];render()});
+let open=false;
+$('go').addEventListener('click',()=>{const v=id=>$(id).value.trim(),miss=[];
+  if(!v('name'))miss.push('your name');if(!/^\S+@\S+\.\S+$/.test(v('email')))miss.push('a valid email');
+  if(v('phone').replace(/\D/g,'').length<10)miss.push('a phone number');if(!v('date'))miss.push('your date');
+  if(miss.length){$('gerr').textContent='Please add '+miss.join(', ')+'.';return}
+  if(BOOKED.includes(v('date'))){$('gerr').textContent='That date is already booked. Please choose another date.';return}
+  $('gerr').textContent='';open=true;
+  window.LEAD={status:'lead_started',service:C().tab,name:v('name'),partner:C().partner?v('partner'):null,email:v('email'),phone:v('phone'),date:v('date'),
+    event_type:C().gateSel?$('etype').value||null:null,ceremony:C().wedding?f.cer.value||null:null,guest_count:C().wedding?$('guests').value||null:null,captured_at:new Date().toISOString()};sendToStudio(window.LEAD);
+  unlock();$('pkstart').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+function unlock(){$('rest').hidden=$('side').hidden=$('bar').hidden=!open;$('go').parentElement.hidden=open}
+window.addEventListener('hashchange',()=>setService(location.hash.slice(1)));
+
+f.addEventListener('submit',e=>{e.preventDefault();const{s,L,tot}=render(),v=id=>$(id).value.trim(),miss=[];
+  if(!v('name'))miss.push('your name');if(!/^\S+@\S+\.\S+$/.test(v('email')))miss.push('a valid email');
+  if(v('phone').replace(/\D/g,'').length<10)miss.push('a phone number');if(!s.date)miss.push('a date');if(!s.time)miss.push('a start time');
+  if(s.setting!=='studio'&&!s.city)miss.push('your city');if(!$('ack').checked)miss.push('the policy checkbox');
+  if(miss.length){$('err').textContent='Please add '+miss.join(', ')+'.';return}
+  if(BOOKED.includes(s.date)){$('err').textContent='That date is already booked. Please choose another.';return}
+  const id=sv.slice(0,4).toUpperCase()+'-'+Date.now().toString(36).toUpperCase().slice(-6);
+  const payload={quote_id:id,service:C().tab,package:s.p.name,session_date:s.date,start_time:fmt(+s.time),end_time:fmt(+s.time+s.len*60),hours:s.len,
+    setting:s.setting,city:s.setting==='studio'?'Studio':s.city,location:v('addr'),looks:s.p.looks!==undefined?s.looks:null,additional_people:s.p.people!==undefined?s.people:null,headcount:s.p.heads?s.heads:null,event_type:s.etype||null,
+    coverage_need:C().cov?(f.cov.value||'all'):null,ceremony:s.cer||null,needs_custom_quote:!!s.travel.custom,guest_count:s.guests||null,add_ons:{extra_hours:s.hours,...s.A,quick_turnaround:s.rush},
+    travel:{miles:s.travel.mi||null,from:s.travel.base||null,fee:s.travel.fee,needs_review:!!s.travel.custom},
+    line_items:L.map(l=>({item:l[0],detail:l[1],amount:l[2]})),total:tot,deposit:tot*(C().deposit||CFG.deposit),payment_plan:C().plan?`${C().plan} monthly payments of ${money((tot-tot*C().deposit)/C().plan)}`:null,off_peak:s.offpeak,promo:s.promo?PROMO.label:null,
+    client:{name:v('name'),partner:C().partner?v('partner'):null,email:v('email'),phone:v('phone'),organization:C().org?v('school'):null},
+    need_photos_by:s.needby||null,heard_from:v('heard'),notes:v('notes'),lead_captured_at:window.LEAD?window.LEAD.captured_at:null,status:'pending_review',start_minutes:+s.time,submitted_at:new Date().toISOString()};
+  sendToStudio(payload);
+  const first=v('name').split(' ')[0];const app=$('app');app.style.display='block';$('tabs').hidden=true;
+  app.innerHTML=`<div class="done"><p class="brand">Request received</p><h2 id="dh"></h2><p class="lede" id="dmsg"></p>
+    <div class="rc" style="margin-top:24px"><div class="ln"><span>Quote</span><span>${id}</span></div><div class="ln"><span>Session</span><span id="dses"></span></div>
+    <div class="tot"><span>Total</span><span class="big">${money(tot)}</span></div><div class="dep"><span>Deposit to reserve</span><span>${money(tot*(C().deposit||CFG.deposit))}</span></div></div>
+    <details hidden><summary>Quote data</summary><button type="button" class="btn ghost" id="cp">Copy</button><pre id="pl"></pre></details>
+    <p style="margin-top:20px"><button type="button" class="btn ghost" id="again">Start a new quote</button></p></div>`;
+  $('dh').textContent='Thank you, '+first+'.';
+  $('dmsg').textContent=`Your price of ${money(tot)} is held for 7 days. We're confirming our calendar for ${new Date(s.date+'T12:00').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})} and will text or email you within 24 hours. Once confirmed, you'll get your contract and deposit link to secure your date.`;
+  $('dses').textContent=`${s.date} · ${fmt(+s.time)}`;
+  const json=JSON.stringify(payload,null,2);$('pl').textContent=json;
+  $('cp').onclick=()=>navigator.clipboard.writeText(json).then(()=>$('cp').textContent='Copied',()=>$('cp').textContent='Copy failed');
+  $('again').onclick=()=>location.reload();$('bar').style.display='none';window.scrollTo(0,0)});
+
+setService(location.hash.slice(1));
+}
+</script>
+</body>
+</html>
