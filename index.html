@@ -27,6 +27,11 @@ h1{font-size:clamp(34px,5vw,52px);margin:0 0 12px}
 .tabs a{flex:none;padding:12px 18px;min-height:44px;color:var(--mute);text-decoration:none;border:1px solid transparent;border-bottom:0;border-radius:10px 10px 0 0;font-weight:500}
 .tabs a[aria-current=page]{color:var(--ink);background:var(--bg);border-color:var(--line);box-shadow:0 1px 0 var(--bg)}
 .tabs a:focus-visible{outline:2px solid var(--gold2)}
+.tabs.choose{flex-wrap:wrap;gap:10px;padding-bottom:32px}
+.tabs.choose a{border:1px solid var(--line);border-radius:10px;color:var(--ink);background:var(--card)}
+.tabs.choose a:hover{border-color:var(--gold)}
+.chg{margin:14px 0 0;font-size:14px}.chg a{color:var(--gold2)}
+.top:has(#tabs[hidden]){padding-bottom:28px}
 .wrap{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:40px;align-items:start}
 section.step{border-top:1px solid var(--line);padding:28px 0}
 section.step:first-child{border-top:0;padding-top:0}
@@ -114,6 +119,7 @@ details summary{cursor:pointer;color:var(--gold2);margin:20px 0 10px}
   <p class="brand">JC Visualz</p>
   <h1 id="h1">Graduation sessions</h1>
   <p class="lede" id="lede"></p>
+  <p class="chg" id="chg" hidden><a href="#">Booking something else? Choose a different service</a></p>
   <nav class="tabs" aria-label="Service" id="tabs"></nav>
 </header>
 
@@ -526,7 +532,8 @@ $('go').addEventListener('click',()=>{const v=id=>$(id).value.trim(),miss=[];
     event_type:C().gateSel?$('etype').value||null:null,ceremony:C().wedding?f.cer.value||null:null,guest_count:C().wedding?$('guests').value||null:null,captured_at:new Date().toISOString()};sendToStudio(window.LEAD);
   unlock();$('pkstart').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
 function unlock(){$('rest').hidden=$('side').hidden=$('bar').hidden=!open;$('go').parentElement.hidden=open}
-window.addEventListener('hashchange',()=>setService(location.hash.slice(1)));
+function gate(){const k=location.hash.slice(1),ok=!!(SV[k]||k==='graduation');$('tabs').hidden=ok;$('tabs').classList.toggle('choose',!ok);$('app').hidden=!ok;$('chg').hidden=!ok;if(ok)setService(k);else{$('h1').textContent='Get your instant quote';$('lede').textContent='Choose what you are booking to see its packages and pricing.';window.scrollTo(0,0)}}
+window.addEventListener('hashchange',gate);
 
 f.addEventListener('submit',e=>{e.preventDefault();const{s,L,tot}=render(),v=id=>$(id).value.trim(),miss=[];
   if(!v('name'))miss.push('your name');if(!/^\S+@\S+\.\S+$/.test(v('email')))miss.push('a valid email');
@@ -556,7 +563,7 @@ f.addEventListener('submit',e=>{e.preventDefault();const{s,L,tot}=render(),v=id=
   $('cp').onclick=()=>navigator.clipboard.writeText(json).then(()=>$('cp').textContent='Copied',()=>$('cp').textContent='Copy failed');
   $('again').onclick=()=>location.reload();$('bar').style.display='none';window.scrollTo(0,0)});
 
-setService(location.hash.slice(1));
+setService(location.hash.slice(1));gate();
 }
 </script>
 </body>
