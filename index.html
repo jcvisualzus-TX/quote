@@ -289,15 +289,13 @@ const SV={
   cov:[['grad','Graduation','Student pricing for seniors and graduates'],['mat','Maternity','Best at 28–34 weeks'],['port','Portrait & family','Solo, family and personal brand']],
   needHint:'For announcements, a party or a launch',notice:'Please arrive on time. Late arrivals cut into your session time.',
   ack:'I understand that late arrivals cut into my session time, and that studio time is only included if selected above.',
-  pk:[{id:'campus',tiers:['grad'],kind:'Campus mini day',name:'Campus Mini Session',price:75,hrs:.25,rate:null,looks:1,turn:14,rush:[75,'Guaranteed within 5 business days'],tag:'Lowest price',sub:'15 minutes · 5 edited photos',
-      li:['15-minute slot on one of our campus mini days','Cap and gown portraits','5 professionally edited photos','Online gallery','Dates and campuses announced on our Instagram']},
-    {id:'gradgroup',tiers:['grad'],kind:'Student organizations',name:'Student Group Mini Day',price:60,hrs:null,rate:null,heads:{label:'Graduates in your group',hint:'$60 per graduate, 10-graduate minimum',min:10,start:10,max:200,each:60},turn:14,rush:null,sub:'per graduate · 5 edited photos each',
+  pk:[{id:'gradgroup',tiers:['grad'],kind:'Student organizations',name:'Student Group Mini Day',price:60,hrs:null,rate:null,heads:{label:'Graduates in your group',hint:'$60 per graduate, 10-graduate minimum',min:10,start:10,max:200,each:60},turn:14,rush:null,sub:'per graduate · 5 edited photos each',
       li:['A mini day just for your club, team or organization','Back-to-back 10-minute slots at one campus spot','5 edited photos per graduate','Group photo of everyone included','10-graduate minimum']},
-    {id:'gradmini',tiers:['grad'],half:true,kind:'Photo',name:'The Grad Mini',price:150,hrs:.5,rate:150,looks:1,people:0,turn:14,rush:[75,'Guaranteed within 5 business days'],tag:'Student pricing',sub:'30 minutes · 10 edited photos',
+    {id:'gradmini',tiers:['grad'],half:true,kind:'Photo',name:'The Grad Mini',price:150,hrs:.5,rate:100,looks:1,people:0,turn:14,rush:[75,'Guaranteed within 5 business days'],tag:'Student pricing',sub:'30 minutes · 10 edited photos',
       li:['30 minutes, 1 location','1 outfit (cap and gown welcome)','10 professionally edited photos','Individual portraits','Online gallery','7–14 business day turnaround']},
-    {id:'classic',tiers:['grad'],half:true,kind:'Photo',name:'The Classic Graduate',price:250,hrs:1,rate:150,looks:1,people:0,turn:14,rush:[75,'Guaranteed within 5 business days'],tag:'Student pricing',sub:'1 hour · 15 edited photos',
+    {id:'classic',tiers:['grad'],half:true,kind:'Photo',name:'The Classic Graduate',price:250,hrs:1,rate:100,looks:1,people:0,turn:14,rush:[75,'Guaranteed within 5 business days'],tag:'Student pricing',sub:'1 hour · 15 edited photos',
       li:['1 location, 1 outfit','15 professionally edited photos','Individual portraits','Online gallery','7–14 business day turnaround']},
-    {id:'signature',tiers:['grad'],half:true,kind:'Photo + reel',name:'The Signature Graduate',price:350,hrs:1,rate:150,looks:2,people:2,turn:14,rush:[75,'Guaranteed within 5 business days'],tag:'Student pricing · includes reel',sub:'1 hour · 25 edited photos + reel',
+    {id:'signature',tiers:['grad'],half:true,kind:'Photo + reel',name:'The Signature Graduate',price:350,hrs:1,rate:100,looks:2,people:2,turn:14,rush:[75,'Guaranteed within 5 business days'],tag:'Student pricing · includes reel',sub:'1 hour · 25 edited photos + reel',
       li:['1 location, up to 2 outfits','25 professionally edited photos','Cinematic vertical reel (15–30 sec)','Group photos with up to 2 additional people','Online gallery','7–14 business day turnaround']},
     {id:'matclassic',tiers:['mat'],kind:'Photo',name:'Maternity Classic',price:350,hrs:1,rate:150,looks:2,turn:10,rush:[120,'Guaranteed within 5 business days'],sub:'1 hour · 20 edited images',
       li:['1 hour, 1 location','2 looks','Partner and kids welcome','20 edited images','Delivered in 2 weeks']},
@@ -446,7 +444,6 @@ const UPS={
   if(['keepsake','sigeng'].includes(id)&&!s.A.album)U.push(['a:album','Turn your favorites into a linen or leather print box, or a 20-page hardcover album.','Add for $350']);
   rushUp(s,U);return U.slice(0,3)},
  portraits(s){const U=[],id=s.p.id,cl=id==='classic';
-  if(id==='campus')U.push(['pk:gradmini','Want more time? The Grad Mini gives you 30 minutes and 10 edited photos, on the date you choose.','Switch · $150']);
   if(id==='gradmini')U.push(['pk:classic','For $100 more, the Classic gives you a full hour and 5 more edited photos, with time to bring friends.','Switch to Classic · $250']);
   if(['classic','signature'].includes(id)&&!s.A.friend)U.push(['a:friend','Graduating with friends? Add a friend to your session for $100. They get 8 edited portraits of their own.','Add a friend · $100']);
   if(cl&&s.people>0)U.push(['pk:signature','Classic covers individual portraits only. Signature includes group photos with up to 2 people, for $100 more.','Switch to Signature']);
@@ -454,7 +451,7 @@ const UPS={
   else if(cl&&s.A.reel>0)U.push(['pk:signature:reel','Classic plus a reel is $325. Signature is $350 and adds 10 more photos and a second outfit.','Switch to Signature']);
   else if(cl&&s.A.retouch>=3)U.push(['pk:signature',`${s.A.retouch} extra retouches cost ${money(s.A.retouch*35)}. Signature adds 10 more edited photos for $100.`,'Switch to Signature']);
   if(cl&&!s.A.reel&&!U.length)U.push(['a:reel','Add a 35-second highlight reel for social media.','Add for $75']);
-  if(id==='signature'&&s.people>2)U.push(['half','Bigger group? An extra 30 minutes gives everyone their moment without rushing.','Add 30 min · $75']);
+  if(id==='signature'&&s.people>2)U.push(['half','Bigger group? An extra 30 minutes gives everyone their moment without rushing.','Add 30 min · $50']);
   if(id==='matclassic')U.push(['pk:matsig','Maternity Signature adds 30 more minutes, a third look, 15 more images and a cinematic reel for $200 more.','Switch to Signature']);
   if(id==='portrait'&&s.looks>2)U.push(['pk:brand','Shooting for your business? Personal Brand gives you 2 hours, 40 images and 2 reels.','See Personal Brand · $750']);
   if(['matclassic','matsig','family'].includes(id)&&!s.A.album)U.push(['a:album','Keep these in a linen or leather print box, or a 20-page hardcover album.','Add for $350']);
