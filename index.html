@@ -6,109 +6,108 @@
 <title>JC Visualz Instant Quote</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: warm, confident, premium studio booking — calm, not salesy
-   IDEA: a printed studio price sheet that totals itself like a receipt as you choose
-   PICTURE: the live quote receipt, large gold total, beside a one-column booking form
-   COLOUR and TYPE: JC Visualz brand — near-black, champagne gold, ivory ink; Cormorant Garamond + Inter
+/* JC Visualz brand, matched to jcvisualz.com: warm ivory page, white cards, charcoal ink,
+   Montserrat uppercase headings and buttons, Lora body text, gold accents from the logo.
    LAYOUT: service tabs, form left, sticky receipt right; on phones form then receipt with a fixed total bar */
-:root{color-scheme:dark;--bg:#0f0e0c;--card:#171511;--card2:#1e1b16;--line:#2e2a22;--ink:#f2ecdf;--mute:#a89e8a;--gold:#c9a45c;--gold2:#e3c88f;--ok:#7fb48a;--warn:#e0a458;--bad:#d9776b}
-:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#f6f4f2;--card:#fff;--card2:#f1ede8;--line:#e3ddd5;--ink:#373737;--head:#131313;--mute:#6e6962;--gold:#b8935a;--gold2:#8a6a34;--sel:#fbf6ee;--dark:#363636;--ok:#3f7a4c;--warn:#9a6212;--bad:#b0453a}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;text-wrap:balance}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Lora,Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;font-weight:500;line-height:1.2;text-transform:uppercase;letter-spacing:.06em;color:var(--head);text-wrap:balance}
 .band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
-.top{border-bottom:1px solid var(--line);background:radial-gradient(120% 140% at 85% -20%,#2a2215 0%,transparent 60%);padding-bottom:0}
-.brand{font-family:"Cormorant Garamond",serif;font-size:22px;color:var(--gold2);margin:0 0 18px}
-h1{font-size:clamp(34px,5vw,52px);margin:0 0 12px}
+.top{border-bottom:1px solid var(--line);background:#fff;padding-bottom:0}
+.brand{display:inline-block;margin:0 0 22px}
+.brand img{display:block;width:78px;height:78px;object-fit:cover}
+h1{font-size:clamp(26px,3.6vw,38px);margin:0 0 12px}
 .lede{max-width:64ch;color:var(--mute);margin:0}
 .tabs{display:flex;gap:6px;margin-top:28px;overflow-x:auto}
-.tabs a{flex:none;padding:12px 18px;min-height:44px;color:var(--mute);text-decoration:none;border:1px solid transparent;border-bottom:0;border-radius:10px 10px 0 0;font-weight:500}
-.tabs a[aria-current=page]{color:var(--ink);background:var(--bg);border-color:var(--line);box-shadow:0 1px 0 var(--bg)}
-.tabs a:focus-visible{outline:2px solid var(--gold2)}
+.tabs a{flex:none;padding:12px 18px;min-height:44px;color:var(--mute);text-decoration:none;border:1px solid transparent;border-bottom:0;font:500 12px/20px Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.12em}
+.tabs a[aria-current=page]{color:var(--head);background:var(--bg);border-color:var(--line);box-shadow:0 1px 0 var(--bg)}
+.tabs a:focus-visible{outline:2px solid var(--gold)}
 .tabs.choose{flex-wrap:wrap;gap:10px;padding-bottom:32px}
-.tabs.choose a{border:1px solid var(--line);border-radius:10px;color:var(--ink);background:var(--card)}
-.tabs.choose a:hover{border-color:var(--gold)}
+.tabs.choose a{border:1px solid var(--line);color:var(--head);background:var(--bg)}
+.tabs.choose a:hover{border-color:var(--gold);background:var(--sel)}
 .chg{margin:14px 0 0;font-size:14px}.chg a{color:var(--gold2)}
 .top:has(#tabs[hidden]){padding-bottom:28px}
 .wrap{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:40px;align-items:start}
 section.step{border-top:1px solid var(--line);padding:28px 0}
 section.step:first-child{border-top:0;padding-top:0}
-h2{font-size:28px;margin:0 0 4px}
+h2{font-size:20px;margin:0 0 6px}
 .hint{color:var(--mute);font-size:14px;margin:0 0 18px}
 .pk{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
-.pkg-h{grid-column:1/-1;font:600 15px Inter,sans-serif;color:var(--gold2);margin:10px 0 -4px}
+.pkg-h{grid-column:1/-1;font:600 12px Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.14em;color:var(--gold2);margin:10px 0 -4px}
 .pkg-h:first-child{margin-top:0}
-.pkc{position:relative;display:block;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;transition:border-color .2s}
-.pkc:hover{border-color:#4a4132}
+.pkc{position:relative;display:block;cursor:pointer;background:var(--card);border:1px solid var(--line);padding:20px;transition:border-color .2s,box-shadow .2s}
+.pkc:hover{border-color:#cfc5b8}
 .pkc input{position:absolute;opacity:0}
-.pkc:has(input:checked){border-color:var(--gold);background:linear-gradient(180deg,#221d14,var(--card))}
-.pkc:has(input:focus-visible){outline:2px solid var(--gold2);outline-offset:3px}
-.pkc .kind{font-size:13px;color:var(--mute)}
-.pkc h3{font-size:24px;margin:2px 0 4px}
-.price{font-family:"Cormorant Garamond",serif;font-size:34px;color:var(--gold2);white-space:nowrap}
-.price small{font:500 13px Inter,sans-serif;color:var(--mute)}
-.pkc ul{margin:12px 0 0;padding-left:18px;color:#d8d0bf;font-size:14px}
+.pkc:has(input:checked){border-color:var(--gold);background:var(--sel);box-shadow:inset 0 0 0 1px var(--gold)}
+.pkc:has(input:focus-visible){outline:2px solid var(--gold);outline-offset:3px}
+.pkc .kind{font:500 11px Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.12em;color:var(--mute)}
+.pkc h3{font-size:16px;margin:6px 0 6px}
+.price{font:500 28px Montserrat,sans-serif;color:var(--head);white-space:nowrap}
+.price small{font:500 12px Montserrat,sans-serif;color:var(--mute);letter-spacing:.04em}
+.pkc ul{margin:12px 0 0;padding-left:18px;color:var(--ink);font-size:14px}
 .pkc li{margin:3px 0}
-.tag{display:inline-block;font-size:12px;color:#1a150c;background:var(--gold);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+.tag{display:inline-block;font:600 10px Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.12em;color:#fff;background:var(--dark);padding:4px 10px;margin-bottom:10px}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
 .full{grid-column:1/-1}
-label.f{display:block;font-size:14px;color:#d8d0bf;margin-bottom:6px}
-label.f b{color:var(--gold)}
-input[type=text],input[type=email],input[type=tel],input[type=date],select,textarea{width:100%;min-height:46px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:16px Inter,sans-serif}
+label.f{display:block;font:500 12px Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--head);margin-bottom:6px}
+label.f b{color:var(--gold2)}
+input[type=text],input[type=email],input[type=tel],input[type=date],select,textarea{width:100%;min-height:46px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:0;padding:10px 12px;font:16px Lora,Georgia,serif}
 textarea{min-height:90px;resize:vertical}
-input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.seg label{position:relative;display:block;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;min-height:44px}
-.seg label b{display:block;font-size:15px;font-weight:600}
+.seg label{position:relative;display:block;cursor:pointer;background:var(--card);border:1px solid var(--line);padding:12px;min-height:44px}
+.seg label b{display:block;font:600 13px Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--head)}
 .seg label span{color:var(--mute);font-size:13px}
 .seg input{position:absolute;opacity:0}
-.seg label:has(input:checked){border-color:var(--gold);background:#221d14}
-.seg label:has(input:focus-visible){outline:2px solid var(--gold2)}
-.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px}
-.row b{font-weight:600}
+.seg label:has(input:checked){border-color:var(--gold);background:var(--sel);box-shadow:inset 0 0 0 1px var(--gold)}
+.seg label:has(input:focus-visible){outline:2px solid var(--gold)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);padding:14px 16px;margin-bottom:10px}
+.row b{font:600 14px Montserrat,sans-serif;color:var(--head)}
 .row .d{color:var(--mute);font-size:13px}
-.step-n{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.step-n button{width:44px;height:44px;background:var(--card2);color:var(--ink);border:0;font-size:20px;cursor:pointer}
-.step-n output{width:44px;text-align:center;font-weight:600}
+.step-n{display:flex;align-items:center;border:1px solid var(--line);overflow:hidden;background:var(--card)}
+.step-n button{width:44px;height:44px;background:var(--card2);color:var(--head);border:0;font-size:20px;cursor:pointer}
+.step-n output{width:44px;text-align:center;font:600 15px Montserrat,sans-serif}
 .tog{display:flex;align-items:center;gap:12px;cursor:pointer;width:100%}
-.ali{margin:8px 0 0;padding-left:18px;font-size:13px;color:#d8d0bf}.ali li{margin:2px 0}
-.tog input{width:22px;height:22px;flex:none;accent-color:var(--gold)}
+.ali{margin:8px 0 0;padding-left:18px;font-size:13px;color:var(--ink)}.ali li{margin:2px 0}
+.tog input{width:22px;height:22px;flex:none;accent-color:var(--dark)}
 .status{margin-top:8px;font-size:14px;min-height:22px}
 .status.ok{color:var(--ok)}.status.bad{color:var(--bad)}.status.warn{color:var(--warn)}
-.notice{font-size:14px;color:#d8d0bf;background:#1b1812;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:14px 0 0}
-.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#d8d0bf;margin-top:14px;cursor:pointer}
-.check input{width:22px;height:22px;flex:none;accent-color:var(--gold);margin-top:1px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:10px;border:0;background:var(--gold);color:#17120a;font:600 16px Inter,sans-serif;cursor:pointer;text-decoration:none}
-.btn:hover{background:var(--gold2)}
-.btn.ghost{background:transparent;color:var(--gold2);border:1px solid #4a4132;min-height:38px;font-size:14px;padding:0 14px}
+.notice{font-size:14px;color:var(--ink);background:var(--sel);border:1px solid #eadfcd;padding:12px 14px;margin:14px 0 0}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--ink);margin-top:14px;cursor:pointer}
+.check input{width:22px;height:22px;flex:none;accent-color:var(--dark);margin-top:1px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 30px;border-radius:0;border:0;background:var(--dark);color:#fff;font:500 12px Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.14em;cursor:pointer;text-decoration:none}
+.btn:hover{background:#000}
+.btn.ghost{background:transparent;color:var(--head);border:1px solid var(--dark);min-height:38px;font-size:11px;padding:0 16px}
+.btn.ghost:hover{background:var(--dark);color:#fff}
 .err{color:var(--bad);font-size:14px;margin-top:10px;min-height:20px}
 aside{position:sticky;top:20px}
 .wrap:has(#side[hidden]){grid-template-columns:minmax(0,800px)}
-.rc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 20px 50px -30px #000}
-.rc h3{font-size:24px;margin:0 0 14px}
+.rc{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);padding:22px;box-shadow:0 18px 40px -28px rgba(0,0,0,.25)}
+.rc h3{font-size:15px;margin:0 0 14px}
 .ln{display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:7px 0;border-bottom:1px dashed var(--line)}
 .ln>span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
 .ln .s{display:block;color:var(--mute);font-size:12px}
-.tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px}
-.tot .big{font-family:"Cormorant Garamond",serif;font-size:clamp(40px,5vw,52px);color:var(--gold2);line-height:1;white-space:nowrap}
-.dep{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:#d8d0bf;margin-top:8px}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;font:600 12px Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.12em}
+.tot .big{font:500 clamp(34px,4vw,44px) Montserrat,sans-serif;letter-spacing:0;color:var(--head);line-height:1;white-space:nowrap}
+.dep{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--ink);margin-top:8px}
 .dep span:last-child{white-space:nowrap}
 .up{margin-top:18px;display:grid;gap:10px}
-.upc{border:1px solid #4a4132;background:#1f1a12;border-radius:12px;padding:12px 14px;font-size:14px;animation:in .35s ease}
+.upc{border:1px solid #eadfcd;background:var(--sel);padding:12px 14px;font-size:14px;animation:in .35s ease}
 .upc p{margin:0 0 8px}
 @keyframes in{from{opacity:0;transform:translateY(6px)}}
 .demo{font-size:12px;color:var(--mute);margin-top:14px}
 .bar{display:none}
 .done{max-width:640px}
-.done h2{font-size:clamp(32px,4vw,44px)}
-pre{overflow-x:auto;background:#0b0a08;border:1px solid var(--line);border-radius:10px;padding:14px;font-size:12.5px;color:#cfc6b3;max-height:340px}
+.done h2{font-size:clamp(24px,3vw,32px)}
+pre{overflow-x:auto;background:var(--card2);border:1px solid var(--line);padding:14px;font-size:12.5px;color:var(--ink);max-height:340px}
 details summary{cursor:pointer;color:var(--gold2);margin:20px 0 10px}
 [hidden]{display:none!important}
 @media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}aside{position:static}
- .bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:5;justify-content:space-between;align-items:center;gap:12px;padding:12px max(5vw,16px);background:#14120ecc;backdrop-filter:blur(10px);border-top:1px solid var(--line)}
- .bar .big{font-family:"Cormorant Garamond",serif;font-size:30px;color:var(--gold2)}
+ .bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:5;justify-content:space-between;align-items:center;gap:12px;padding:12px max(5vw,16px);background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+ .bar .big{font:500 26px Montserrat,sans-serif;color:var(--head)}
  body{padding-bottom:84px}}
 @media(max-width:600px){.grid2,.seg{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.upc{animation:none}.pkc{transition:none}}
@@ -116,7 +115,7 @@ details summary{cursor:pointer;color:var(--gold2);margin:20px 0 10px}
 </head>
 <body>
 <header class="band top">
-  <p class="brand">JC Visualz</p>
+  <a class="brand" href="https://www.jcvisualz.com/" aria-label="JC Visualz home"><img src="https://images-pw.pixieset.com/profile/312891/4ac24145357add95e0ef010f540ff3136bfbe862ea71222e2d94f261741045ea.png" alt="JC Visualz" width="78" height="78"></a>
   <h1 id="h1">Graduation sessions</h1>
   <p class="lede" id="lede"></p>
   <p class="chg" id="chg" hidden><a href="#">Booking something else? Choose a different service</a></p>
@@ -187,7 +186,7 @@ details summary{cursor:pointer;color:var(--gold2);margin:20px 0 10px}
     <h2 id="plh">People and outfits</h2>
     <div class="row" id="peoplerow"><div><b>Additional people in photos</b><div class="d">Family or friends joining for group shots</div></div>
       <div class="step-n" data-k="people"><button type="button" data-d="-1" aria-label="Fewer people">−</button><output id="o-people">0</output><button type="button" data-d="1" aria-label="More people">+</button></div></div>
-    <div class="row" id="headsrow"><div><b id="hdl">People</b><div class="d" id="hdh"></div></div><input type="number" id="heads" min="1" inputmode="numeric" style="width:110px;min-height:46px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:16px Inter,sans-serif"></div>
+    <div class="row" id="headsrow"><div><b id="hdl">People</b><div class="d" id="hdh"></div></div><input type="number" id="heads" min="1" inputmode="numeric" style="width:110px;min-height:46px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:0;padding:10px 12px;font:16px Lora,Georgia,serif"></div>
     <div class="row" id="looksrow"><div><b id="lkl">Outfits</b><div class="d" id="lkh"></div></div>
       <div class="step-n" data-k="looks"><button type="button" data-d="-1" aria-label="Fewer outfits">−</button><output id="o-looks">1</output><button type="button" data-d="1" aria-label="More outfits">+</button></div></div>
   </section>
@@ -391,7 +390,7 @@ function setService(k){if(!$('pk'))return;touched=false;if(k==='graduation')k='p
   f.querySelectorAll('[name=cer]').forEach(r=>r.checked=false);$('guests').value='';
   $('lkl').textContent=c.looksLbl||'Outfits';$('lkh').textContent=c.looksHint||'';
   $('namel').firstChild.textContent='Your full name ';$('partbox').hidden=!c.partner;$('schoolbox').hidden=!c.org;if(c.org)$('orgl').textContent=c.org;$('school').placeholder=c.org==='Company'?'Company name':'e.g. Texas Southern University';
-  $('needh').textContent=c.needHint;$('ackt').innerHTML=c.ack+' <b style="color:var(--gold)">*</b>';
+  $('needh').textContent=c.needHint;$('ackt').innerHTML=c.ack+' <b style="color:var(--gold2)">*</b>';
   $('rush').checked=false;$('datel').firstChild.textContent=(c.dateLbl||'Session date')+' ';unlock();render()}
 
 function miles(la,lo){let best=null;for(const b of CFG.bases){const r=Math.PI/180,dLa=(la-b[1])*r,dLo=(lo-b[2])*r;
