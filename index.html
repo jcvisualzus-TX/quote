@@ -221,7 +221,7 @@ details summary{cursor:pointer;color:var(--gold2);margin:20px 0 10px}
     <div id="lines"></div>
     <div class="tot"><span>Total</span><span class="big" id="total">$0</span></div>
     <div class="dep"><span id="depl">Deposit to reserve (50%)</span><span id="dep">$0</span></div>
-    <div class="dep"><span id="ball">Balance due on session day</span><span id="bal">$0</span></div>
+    <div class="dep"><span id="ball">Balance due 7 days before your session</span><span id="bal">$0</span></div>
     <div class="up" id="ups"></div>
     <p class="demo">Travel is estimated from your city. We confirm your date and final price before sending your contract.</p>
   </div>
@@ -238,7 +238,7 @@ const CFG={deposit:.5,freeMiles:35,perMile:1,roadFactor:1.2,customOver:250,
 const STUDIO=125,MOBILE=150;
 const PROMO={pkg:'fullframe',year:'2027',price:2000,label:'2027 launch offer'};
 const SV={
- wedding:{tab:'Weddings',title:'Wedding collections',deposit:.3,plan:3,offpeak:.1,partner:true,dateLbl:'Wedding date',
+ wedding:{tab:'Weddings',title:'Wedding collections',deposit:.3,due:14,offpeak:.1,partner:true,dateLbl:'Wedding date',
   lede:'Choose your photography, film, or both, and your price updates as you go, including travel outside Houston and Dallas. We confirm our calendar, then send your contract and deposit link to reserve your date.',
   pkhint:'Choose photography, film, or both. Need more time on the day? Add hours below.',
   setting:false,wedding:true,cov:[['half','Half day','Up to 6 hours'],['full','Full day','8 hours or more'],['all','Not sure yet','Show every collection']],people:false,looks:false,name:'Your full name',partner:true,school:false,
@@ -359,6 +359,7 @@ const money=n=>(n<0?'−$':'$')+Math.abs(Math.round(n)).toLocaleString('en-US');
 const iso=d=>d.toISOString().slice(0,10);
 const today=new Date();today.setHours(12,0,0,0);
 const BOOKED=[];
+const balDays=()=>C().due||7,balWord=()=>sv==='wedding'?'wedding':/event|corp/.test(sv)?'event':'session',balLabel=()=>`Balance due ${balDays()} days before your ${balWord()}`;
 const HOOK='https://hooks.zapier.com/hooks/catch/29677720/DkH5wQefgmRHIaXU/';
 function sendToStudio(obj){try{const body=new URLSearchParams({payload:JSON.stringify(obj)});if(navigator.sendBeacon&&navigator.sendBeacon(HOOK,body))return;fetch(HOOK,{method:'POST',mode:'no-cors',body}).catch(()=>{})}catch(e){}}
 const fmt=m=>{const h=Math.floor(m/60)%24,mm=Math.round(m%60);return ((h+11)%12+1)+':'+String(mm).padStart(2,'0')+(h<12?' AM':' PM')};
@@ -501,8 +502,8 @@ function render(){filterPk();const rid=recId();
   const L=lines(s),tot=L.reduce((a,l)=>a+(l[2]||0),0);
   $('lines').innerHTML=L.map(l=>`<div class="ln"><span>${l[0]}<span class="s">${l[1]}</span></span><span>${l[2]==null?'TBD':money(l[2])}</span></div>`).join('');
   $('total').textContent=$('btot').textContent=money(tot);
-  const dp=C().deposit||CFG.deposit,pl=C().plan;$('depl').textContent=`Deposit to reserve (${dp*100}%)`;$('dep').textContent=money(tot*dp);
-  if(pl){$('ball').textContent=`Then ${pl} monthly payments of`;$('bal').textContent=money((tot-tot*dp)/pl)}else{$('ball').textContent='Balance due on session day';$('bal').textContent=money(tot-tot*dp)}
+  const dp=C().deposit||CFG.deposit;$('depl').textContent=`Deposit to reserve (${dp*100}%)`;$('dep').textContent=money(tot*dp);
+  $('ball').textContent=balLabel();$('bal').textContent=money(tot-tot*dp)
   $('ups').innerHTML=UPS[sv](s).map(u=>`<div class="upc"><p>${u[1]}</p><button type="button" class="btn ghost" data-act="${u[0]}">${u[2]}</button></div>`).join('');
   $('locbox').hidden=s.setting==='studio';
   const t=$('trav');t.textContent=s.travel.txt;t.className='full status '+(s.travel.custom?'warn':'ok');
@@ -545,7 +546,7 @@ f.addEventListener('submit',e=>{e.preventDefault();const{s,L,tot}=render(),v=id=
     setting:s.setting,city:s.setting==='studio'?'Studio':s.city,location:v('addr'),looks:s.p.looks!==undefined?s.looks:null,additional_people:s.p.people!==undefined?s.people:null,headcount:s.p.heads?s.heads:null,event_type:s.etype||null,
     coverage_need:C().cov?(f.cov.value||'all'):null,ceremony:s.cer||null,needs_custom_quote:!!s.travel.custom,guest_count:s.guests||null,add_ons:{extra_hours:s.hours,...s.A,quick_turnaround:s.rush},
     travel:{miles:s.travel.mi||null,from:s.travel.base||null,fee:s.travel.fee,needs_review:!!s.travel.custom},
-    line_items:L.map(l=>({item:l[0],detail:l[1],amount:l[2]})),total:tot,deposit:tot*(C().deposit||CFG.deposit),payment_plan:C().plan?`${C().plan} monthly payments of ${money((tot-tot*C().deposit)/C().plan)}`:null,off_peak:s.offpeak,promo:s.promo?PROMO.label:null,
+    line_items:L.map(l=>({item:l[0],detail:l[1],amount:l[2]})),total:tot,deposit:tot*(C().deposit||CFG.deposit),payment_plan:`Balance of ${money(tot-tot*(C().deposit||CFG.deposit))} due ${balDays()} days before the ${balWord()}`,off_peak:s.offpeak,promo:s.promo?PROMO.label:null,
     client:{name:v('name'),partner:C().partner?v('partner'):null,email:v('email'),phone:v('phone'),organization:C().org?v('school'):null},
     need_photos_by:s.needby||null,heard_from:v('heard'),notes:v('notes'),lead_captured_at:window.LEAD?window.LEAD.captured_at:null,status:'pending_review',start_minutes:+s.time,submitted_at:new Date().toISOString()};
   sendToStudio(payload);
