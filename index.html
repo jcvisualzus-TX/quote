@@ -112,6 +112,10 @@ details summary{cursor:pointer;color:var(--gold2);margin:20px 0 10px}
 @media(max-width:600px){.grid2,.seg{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.upc{animation:none}.pkc{transition:none}}
 </style>
+<!-- Meta Pixel -->
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','630596922334631');fbq('track','PageView');</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=630596922334631&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel -->
 </head>
 <body>
 <header class="band top">
@@ -529,7 +533,7 @@ $('go').addEventListener('click',()=>{const v=id=>$(id).value.trim(),miss=[];
   if(BOOKED.includes(v('date'))){$('gerr').textContent='That date is already booked. Please choose another date.';return}
   $('gerr').textContent='';open=true;
   window.LEAD={status:'lead_started',service:C().tab,name:v('name'),partner:C().partner?v('partner'):null,email:v('email'),phone:v('phone'),date:v('date'),
-    event_type:C().gateSel?$('etype').value||null:null,ceremony:C().wedding?f.cer.value||null:null,guest_count:C().wedding?$('guests').value||null:null,captured_at:new Date().toISOString()};sendToStudio(window.LEAD);
+    event_type:C().gateSel?$('etype').value||null:null,ceremony:C().wedding?f.cer.value||null:null,guest_count:C().wedding?$('guests').value||null:null,captured_at:new Date().toISOString()};sendToStudio(window.LEAD);try{fbq('track','Lead',{content_category:C().tab})}catch(e){}
   unlock();$('pkstart').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
 function unlock(){$('rest').hidden=$('side').hidden=$('bar').hidden=!open;$('go').parentElement.hidden=open}
 function gate(){const k=location.hash.slice(1),ok=!!(SV[k]||k==='graduation');$('tabs').hidden=ok;$('tabs').classList.toggle('choose',!ok);$('app').hidden=!ok;$('chg').hidden=!ok;if(ok)setService(k);else{$('h1').textContent='Get your instant quote';$('lede').textContent='Choose what you are booking to see its packages and pricing.';window.scrollTo(0,0)}}
@@ -550,6 +554,7 @@ f.addEventListener('submit',e=>{e.preventDefault();const{s,L,tot}=render(),v=id=
     client:{name:v('name'),partner:C().partner?v('partner'):null,email:v('email'),phone:v('phone'),organization:C().org?v('school'):null},
     need_photos_by:s.needby||null,heard_from:v('heard'),notes:v('notes'),lead_captured_at:window.LEAD?window.LEAD.captured_at:null,status:'pending_review',start_minutes:+s.time,submitted_at:new Date().toISOString()};
   sendToStudio(payload);
+  try{fbq('track','SubmitApplication',{content_category:C().tab,content_name:s.p.name,value:tot,currency:'USD'},{eventID:id})}catch(e){}
   const first=v('name').split(' ')[0];const app=$('app');app.style.display='block';$('tabs').hidden=true;
   app.innerHTML=`<div class="done"><p class="brand">Request received</p><h2 id="dh"></h2><p class="lede" id="dmsg"></p>
     <div class="rc" style="margin-top:24px"><div class="ln"><span>Quote</span><span>${id}</span></div><div class="ln"><span>Session</span><span id="dses"></span></div>
