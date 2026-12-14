@@ -117,8 +117,8 @@ document.getElementById('grid').addEventListener('click',e=>{const b=e.target.cl
 document.getElementById('count').textContent=`5.0 · ${REVIEWS.length+1} client reviews`;
 // Video review (streamed). Safari plays HLS natively; other browsers use hls.js.
 (function(){const v=document.getElementById('vid'),src='https://stream.mux.com/BxYhlIPoLMYPpu25pvQS5lZx5g02200mGplhjf5sZTknE.m3u8';
-  if(v.canPlayType('application/vnd.apple.mpegurl'))v.src=src;
-  else if(window.Hls&&Hls.isSupported()){const h=new Hls();h.loadSource(src);h.attachMedia(v)}})();
+  if(window.Hls&&Hls.isSupported()){const h=new Hls();h.loadSource(src);h.attachMedia(v)}
+  else if(v.canPlayType('application/vnd.apple.mpegurl'))v.src=src;})();
 </script>
 </body>
 </html>
