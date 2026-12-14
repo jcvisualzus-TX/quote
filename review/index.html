@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leave a review · JC Visualz</title>
+<meta name="description" content="Share your experience with JC Visualz.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f6f4f2;--card:#fff;--card2:#f1ede8;--line:#e3ddd5;--ink:#373737;--head:#131313;--mute:#6e6962;--gold:#b8935a;--gold2:#8a6a34;--dark:#363636;--ok:#3f7a4c;--bad:#b0453a;--sel:#fbf6ee}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Lora,Georgia,serif}
+h1,h2{font-family:Montserrat,system-ui,sans-serif;font-weight:500;line-height:1.2;text-transform:uppercase;letter-spacing:.06em;color:var(--head);text-wrap:balance}
+.top{background:#fff;border-bottom:1px solid var(--line);padding:clamp(28px,5vw,56px) max(5vw,16px) 28px;text-align:center}
+.brand img{width:72px;height:72px;object-fit:cover}
+h1{font-size:clamp(26px,4vw,38px);margin:18px 0 10px}
+.lede{max-width:54ch;margin:0 auto;color:var(--mute)}
+main{max-width:680px;margin:0 auto;padding:clamp(24px,4vw,44px) max(5vw,16px) 56px}
+.card{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);padding:clamp(20px,4vw,34px)}
+label.f{display:block;font:500 12px Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--head);margin:0 0 6px}
+label.f b{color:var(--gold2)}
+.field{margin-bottom:18px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+input[type=text],input[type=email],input[type=month],select,textarea{width:100%;min-height:48px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:0;padding:10px 12px;font:16px Lora,Georgia,serif}
+textarea{min-height:150px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.rate{display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:6px}
+.rate input{position:absolute;opacity:0;width:1px;height:1px}
+.rate label{font-size:38px;line-height:1;color:#d8d0c4;cursor:pointer;padding:2px}
+.rate label:hover,.rate label:hover~label,.rate input:checked~label{color:var(--gold)}
+.rate input:focus-visible+label{outline:2px solid var(--gold);outline-offset:2px}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;cursor:pointer}
+.check input{width:22px;height:22px;flex:none;accent-color:var(--dark);margin-top:1px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 30px;background:var(--dark);color:#fff;font:500 12px Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.14em;text-decoration:none;border:1px solid var(--dark);cursor:pointer}
+.btn:hover{background:#000}
+.btn.ghost{background:transparent;color:var(--head)}
+.btn.ghost:hover{background:var(--dark);color:#fff}
+.btn.g{background:#fff;color:var(--head);border-color:var(--gold);width:100%}
+.btn.g:hover{background:var(--sel)}
+.err{color:var(--bad);font-size:14px;margin-top:10px;min-height:20px}
+.hint{color:var(--mute);font-size:13px;margin:6px 0 0}
+.done h2{font-size:clamp(22px,3vw,28px);margin:0 0 8px}
+.steps{margin:18px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;display:flex;gap:12px;margin:0 0 10px;font-size:15px}
+.steps li::before{content:counter(s);flex:none;width:26px;height:26px;border-radius:50%;background:var(--dark);color:#fff;font:600 12px/26px Montserrat,sans-serif;text-align:center}
+.copied{color:var(--ok);font-size:14px;min-height:22px;margin-top:8px}
+@media(max-width:560px){.grid2{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="https://www.jcvisualz.com/" aria-label="JC Visualz home"><img src="https://images-pw.pixieset.com/profile/312891/4ac24145357add95e0ef010f540ff3136bfbe862ea71222e2d94f261741045ea.png" alt="JC Visualz" width="72" height="72"></a>
+  <h1>How did we do?</h1>
+  <p class="lede">Thank you for trusting JC Visualz with your moments. Your review takes about a minute and helps other couples and families find us.</p>
+</header>
+<main>
+<form class="card" id="f" novalidate>
+  <div class="field"><label class="f">Your rating <b>*</b></label>
+    <div class="rate" role="radiogroup" aria-label="Rating out of 5">
+      <input type="radio" name="rating" id="r5" value="5"><label for="r5" title="5 stars">★</label>
+      <input type="radio" name="rating" id="r4" value="4"><label for="r4" title="4 stars">★</label>
+      <input type="radio" name="rating" id="r3" value="3"><label for="r3" title="3 stars">★</label>
+      <input type="radio" name="rating" id="r2" value="2"><label for="r2" title="2 stars">★</label>
+      <input type="radio" name="rating" id="r1" value="1"><label for="r1" title="1 star">★</label>
+    </div></div>
+  <div class="field"><label class="f" for="review">Your review <b>*</b></label>
+    <textarea id="review" placeholder="What was it like working with us? How did you feel when you saw your photos or film?"></textarea></div>
+  <div class="grid2">
+    <div class="field"><label class="f" for="name">Your name <b>*</b></label><input type="text" id="name" autocomplete="name" placeholder="e.g. Ada & Tobi"></div>
+    <div class="field"><label class="f" for="email">Email <b>*</b></label><input type="email" id="email" autocomplete="email"><p class="hint">Never shown publicly.</p></div>
+    <div class="field"><label class="f" for="service">What we covered</label><select id="service"><option value="">Choose one</option><option>Wedding</option><option>Traditional wedding</option><option>Engagement or proposal</option><option>Graduation</option><option>Maternity</option><option>Portrait or family</option><option>Event</option><option>Corporate</option><option>Other</option></select></div>
+    <div class="field"><label class="f" for="when">When</label><input type="month" id="when"></div>
+  </div>
+  <label class="check"><input type="checkbox" id="consent" checked><span>JC Visualz may show my review and first name on its website and social media.</span></label>
+  <div style="margin-top:22px"><button class="btn" type="submit">Submit my review</button></div>
+  <div class="err" id="err" aria-live="polite"></div>
+</form>
+
+<section class="card done" id="done" hidden>
+  <h2 id="dh">Thank you!</h2>
+  <p>Your review is on its way to John. It really means a lot.</p>
+  <div id="gbox">
+    <p><b>One more favor?</b> Google only accepts reviews written on Google, so we can't post it there for you. Your review is already written, so it takes just two taps:</p>
+    <ol class="steps"><li>Tap the button below. We copy your review for you.</li><li>On Google, pick your stars, paste your review and tap Post.</li></ol>
+    <button class="btn g" type="button" id="gbtn">Copy my review and open Google</button>
+    <div class="copied" id="copied" aria-live="polite"></div>
+  </div>
+  <p style="margin-top:18px"><a class="btn ghost" href="/reviews/">See what others said</a></p>
+</section>
+</main>
+<script>
+{
+const HOOK='https://hooks.zapier.com/hooks/catch/29677720/IdPLuzI5byM6YWeH/';
+const GOOGLE='https://search.google.com/local/writereview?placeid=ChIJkQIW9lKGly0R8WiT_rOO8bc';
+const $=id=>document.getElementById(id),f=$('f');
+let sentText='';
+function send(obj){try{const body=new URLSearchParams({payload:JSON.stringify(obj)});if(navigator.sendBeacon&&navigator.sendBeacon(HOOK,body))return;fetch(HOOK,{method:'POST',mode:'no-cors',body}).catch(()=>{})}catch(e){}}
+f.addEventListener('submit',e=>{e.preventDefault();const v=id=>$(id).value.trim(),r=f.rating.value,miss=[];
+  if(!r)miss.push('a star rating');if(v('review').length<3)miss.push('your review');if(!v('name'))miss.push('your name');if(!/^\S+@\S+\.\S+$/.test(v('email')))miss.push('a valid email');
+  if(miss.length){$('err').textContent='Please add '+miss.join(', ')+'.';return}
+  $('err').textContent='';sentText=v('review');
+  send({name:v('name'),email:v('email'),service:v('service'),event_date:v('when'),rating:+r,review:sentText,consent:$('consent').checked,page:location.href,submitted_at:new Date().toISOString()});
+  try{fbq&&fbq('trackCustom','ReviewSubmitted',{rating:+r})}catch(e){}
+  f.hidden=true;$('done').hidden=false;$('dh').textContent='Thank you, '+v('name').split(/[ &+]/)[0]+'!';window.scrollTo(0,0)});
+$('gbtn').addEventListener('click',async()=>{
+  let ok=false;try{await navigator.clipboard.writeText(sentText);ok=true}catch(e){
+    try{const t=document.createElement('textarea');t.value=sentText;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();ok=document.execCommand('copy');t.remove()}catch(e2){}}
+  $('copied').textContent=ok?'Copied! Paste it into the review box on Google.':'Opening Google. You can type or paste your review there.';
+  window.open(GOOGLE,'_blank','noopener')});
+}
+</script>
+</body>
+</html>
