@@ -236,7 +236,7 @@ details summary{cursor:pointer;color:var(--gold2);margin:20px 0 10px}
   <section class="step">
     <h2>Almost done</h2>
     <div class="grid2">
-      <div><label class="f" for="needby">Need photos by</label><input type="date" id="needby"><div class="hint" style="margin:6px 0 0" id="needh"></div></div>
+      <div id="needbox"><label class="f" for="needby">Need photos by</label><input type="date" id="needby"><div class="hint" style="margin:6px 0 0" id="needh"></div></div>
       <div><label class="f" for="heard">How did you find us?</label><select id="heard"><option value="">Choose one</option><option>Instagram</option><option>Referral from a friend</option><option>Google</option><option>Facebook</option><option>Zola or WedSociety</option><option>Other</option></select></div>
       <div class="full"><label class="f" for="notes">Anything we should know?</label><textarea id="notes" placeholder="Your vision, schedule of events, traditions or customs we should know about, outfit changes…"></textarea></div>
     </div>
@@ -350,7 +350,7 @@ const SV={
   lede:'Graduation, maternity, family, solo and personal brand portraits. Choose your session and your price updates as you go, including travel and studio time.',
   pkhint:'Pick the type of session, then the package that fits.',
   cov:[['grad','Graduation','Student pricing for seniors and graduates'],['mat','Maternity','Best at 28–34 weeks'],['port','Portrait & family','Solo, family and personal brand']],
-  needHint:'For announcements, a party or a launch',notice:'Please arrive on time. Late arrivals cut into your session time.',
+  needHint:'For graduation announcements, a party or thank-you cards',notice:'Please arrive on time. Late arrivals cut into your session time.',
   ack:'I understand that late arrivals cut into my session time, and that studio time is only included if selected above.',
   pk:[{id:'gradgroup',tiers:['grad'],kind:'Student organizations',name:'Student Group Mini Day',price:60,hrs:null,rate:null,heads:{label:'Graduates in your group',hint:'$60 per graduate, 10-graduate minimum',min:10,start:10,max:200,each:60},turn:14,rush:null,sub:'per graduate · 5 edited photos each',
       li:['A mini day just for your club, team or organization','Back-to-back 10-minute slots at one campus spot','5 edited photos per graduate','Group photo of everyone included','10-graduate minimum']},
@@ -544,7 +544,9 @@ function recId(){const c=C();if(!c.wedding)return null;const cer=f.cer.value,g=$
   if(!cer&&!g&&cov==='all')return null;if(cer==='Two ceremonies, same day')return 'heritage';if(cov==='half')return 'essence';return 'jcv'}
 function render(){filterPk();const rid=recId();
   if(rid&&!touched){const inp=$('pk').querySelector(`input[value="${rid}"]`);if(inp&&!inp.closest('.pkc').hidden)inp.checked=true}
-  $('pk').querySelectorAll('.pkc').forEach(c=>{c.querySelector('.rectag').hidden=c.querySelector('input').value!==rid});syncPk();const s=read(),p=s.p;
+  $('pk').querySelectorAll('.pkc').forEach(c=>{c.querySelector('.rectag').hidden=c.querySelector('input').value!==rid});syncPk();
+  const grad=sv==='portraits'&&(PKG().tiers||[]).includes('grad');$('needbox').hidden=!grad;if(!grad)$('needby').value='';
+  const s=read(),p=s.p;
   $('peoplerow').hidden=p.people===undefined;$('looksrow').hidden=p.looks===undefined;$('headsrow').hidden=!p.heads;$('plsec').hidden=$('peoplerow').hidden&&$('looksrow').hidden&&$('headsrow').hidden;
   $('plh').textContent=p.heads?(p.heads.each?(p.id==='gradgroup'?'Your group':'Your team'):'Your family'):p.people!==undefined?'People and outfits':(C().looksLbl||'Outfits');
   if(p.heads){$('hdl').textContent=p.heads.label;$('hdh').textContent=p.heads.hint;$('heads').min=p.heads.min;$('heads').max=p.heads.max}
