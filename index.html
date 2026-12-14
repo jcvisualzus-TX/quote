@@ -253,14 +253,14 @@ details summary{cursor:pointer;color:var(--gold2);margin:20px 0 10px}
     <div class="dep"><span id="depl">Deposit to reserve (50%)</span><span id="dep">$0</span></div>
     <div class="dep"><span id="ball">Balance due 7 days before your session</span><span id="bal">$0</span></div>
     <div class="up" id="ups"></div>
-    <p class="demo">Travel is estimated from your city. We confirm your date and final price before sending your contract.</p>
+    <p class="demo">Prices do not include sales tax or the card processing fee, which will be added to your final invoice. Travel is estimated from your city. We confirm your date and final price before sending your contract.</p>
     <p style="margin:16px 0 0"><button type="button" class="btn" data-inv style="width:100%">View invoice &amp; submit</button></p>
   </div>
 </aside>
 </div>
 </div>
 
-<div class="bar" id="bar" hidden><div><div style="font-size:12px;color:var(--mute)">Total</div><div class="big" id="btot">$0</div></div><div class="acts"><button type="button" class="btn ghost" data-inv>View invoice</button><button type="button" class="btn" data-inv="submit">Submit request</button></div></div>
+<div class="bar" id="bar" hidden><div><div style="font-size:12px;color:var(--mute)">Total <span style="font-size:11px">+ tax &amp; fees</span></div><div class="big" id="btot">$0</div></div><div class="acts"><button type="button" class="btn ghost" data-inv>View invoice</button><button type="button" class="btn" data-inv="submit">Submit request</button></div></div>
 
 <dialog id="inv" aria-labelledby="invh">
   <div class="inv">
@@ -276,10 +276,11 @@ details summary{cursor:pointer;color:var(--gold2);margin:20px 0 10px}
     <table><thead><tr><th>Item</th><th>Amount</th></tr></thead><tbody id="inv-lines"></tbody></table>
     <div class="sum">
       <div class="t"><span>Total</span><span id="inv-tot"></span></div>
+      <div style="color:var(--mute);font-size:13px"><span>Sales tax and card processing fee</span><span>Added to final invoice</span></div>
       <div><span id="inv-depl"></span><span id="inv-dep"></span></div>
       <div><span id="inv-ball"></span><span id="inv-bal"></span></div>
     </div>
-    <p class="note">This is your quote, not a bill. Submitting sends it to us. Nothing is charged today: we confirm your date, then send your contract and deposit link.</p>
+    <p class="note">This is your quote, not a bill. Sales tax and a card processing fee will be added to your final invoice. Submitting sends this quote to us. Nothing is charged today: we confirm your date, then send your contract and deposit link.</p>
     <div class="inv-f">
       <label class="check" style="margin-top:0"><input type="checkbox" id="ack"><span id="ackt"></span></label>
       <div class="inv-acts"><button class="btn" type="button" id="inv-go">Submit request</button><button type="button" class="btn ghost" id="inv-back">Keep editing</button></div>
@@ -633,7 +634,7 @@ f.addEventListener('submit',e=>{e.preventDefault();if(!open)return;if(!$('inv').
     <details hidden><summary>Quote data</summary><button type="button" class="btn ghost" id="cp">Copy</button><pre id="pl"></pre></details>
     <p style="margin-top:20px"><button type="button" class="btn ghost" id="again">Start a new quote</button></p></div>`;
   $('dh').textContent='Thank you, '+first+'.';
-  $('dmsg').textContent=`Your price of ${money(tot)} is held for 7 days. We're confirming our calendar for ${new Date(s.date+'T12:00').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})} and will text or email you within 24 hours. Once confirmed, you'll get your contract and deposit link to secure your date.`;
+  $('dmsg').textContent=`Your price of ${money(tot)} (plus sales tax and card processing fee) is held for 7 days. We're confirming our calendar for ${new Date(s.date+'T12:00').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})} and will text or email you within 24 hours. Once confirmed, you'll get your contract and deposit link to secure your date.`;
   $('dses').textContent=`${s.date} · ${hasT?fmt(+s.time):'start time to confirm'}`;
   const json=JSON.stringify(payload,null,2);$('pl').textContent=json;
   $('cp').onclick=()=>navigator.clipboard.writeText(json).then(()=>$('cp').textContent='Copied',()=>$('cp').textContent='Copy failed');
