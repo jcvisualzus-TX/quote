@@ -127,6 +127,9 @@ dialog#inv::backdrop{background:rgba(19,19,19,.55)}
 .inv .sum .t span:last-child{font-size:22px;letter-spacing:0}
 .inv .note{font-size:13px;color:var(--mute);margin:16px 0 0}
 .inv-f{border-top:1px solid var(--line);margin-top:18px;padding-top:16px}
+.ackp{font-size:14px;color:var(--ink);margin:0}
+.guide{background:var(--card);border-left:3px solid var(--gold2);padding:12px 14px;font-size:14px;margin:0 0 18px}
+.guide b{color:var(--head)}
 .inv-acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
 .inv-x{position:absolute;top:12px;right:14px;background:none;border:0;font-size:28px;line-height:1;color:var(--mute);cursor:pointer;padding:4px 8px}
 .done{max-width:640px}
@@ -188,6 +191,7 @@ details summary{cursor:pointer;color:var(--gold2);margin:20px 0 10px}
 <div id="rest" hidden>
   <section class="step" id="pkstart" style="border-top:1px solid var(--line);padding-top:28px">
     <h2>Your package</h2>
+    <p class="guide"><b>Almost there.</b> Pick a package below. Everything after that is optional. When you are ready, tap <b>Submit request</b> at the bottom of your screen to send us your quote. Nothing is charged today.</p>
     <p class="hint" id="pkhint"></p>
     <div id="covbox"><label class="f">How much coverage do you need?</label><div class="seg" role="radiogroup" aria-label="Coverage" id="cov" style="margin-bottom:22px"></div></div>
     <div class="pk" id="pk"></div>
@@ -195,7 +199,7 @@ details summary{cursor:pointer;color:var(--gold2);margin:20px 0 10px}
 
   <section class="step">
     <h2>Start time</h2>
-    <div class="grid2"><div><label class="f" for="time">Start time <b>*</b></label><select id="time"></select><div class="status" id="ends"></div></div></div>
+    <div class="grid2"><div><label class="f" for="time">Start time <span style="font-weight:400;text-transform:none;letter-spacing:0">(optional)</span></label><select id="time"></select><div class="status" id="ends"></div></div></div>
     <div class="notice" id="notice"></div>
   </section>
 
@@ -208,7 +212,7 @@ details summary{cursor:pointer;color:var(--gold2);margin:20px 0 10px}
       <label><input type="radio" name="setting" value="mobile"><b>Mobile studio</b><span>$150, styled setup at your home</span></label>
     </div>
     <div class="grid2" id="locbox" style="margin-top:16px">
-      <div><label class="f" for="city">City <b>*</b></label><select id="city"></select></div>
+      <div><label class="f" for="city">City</label><select id="city"></select></div>
       <div><label class="f" for="addr">Location or address</label><input type="text" id="addr" placeholder="Park, venue, campus or home address"></div>
       <div class="full status" id="trav"></div>
     </div>
@@ -240,7 +244,7 @@ details summary{cursor:pointer;color:var(--gold2);margin:20px 0 10px}
       <div><label class="f" for="heard">How did you find us?</label><select id="heard"><option value="">Choose one</option><option>Instagram</option><option>Referral from a friend</option><option>Google</option><option>Facebook</option><option>Zola or WedSociety</option><option>Other</option></select></div>
       <div class="full"><label class="f" for="notes">Anything we should know?</label><textarea id="notes" placeholder="Your vision, schedule of events, traditions or customs we should know about, outfit changes…"></textarea></div>
     </div>
-    <div style="margin-top:20px"><button class="btn" type="button" data-inv>View invoice &amp; submit</button></div>
+    <div style="margin-top:20px"><button class="btn" type="button" data-inv="submit">Review &amp; submit my request</button></div>
   </section>
 </div>
 </form>
@@ -254,7 +258,7 @@ details summary{cursor:pointer;color:var(--gold2);margin:20px 0 10px}
     <div class="dep"><span id="ball">Balance due 7 days before your session</span><span id="bal">$0</span></div>
     <div class="up" id="ups"></div>
     <p class="demo">Prices do not include sales tax or the card processing fee, which will be added to your final invoice. Travel is estimated from your city. We confirm your date and final price before sending your contract.</p>
-    <p style="margin:16px 0 0"><button type="button" class="btn" data-inv style="width:100%">View invoice &amp; submit</button></p>
+    <p style="margin:16px 0 0"><button type="button" class="btn" data-inv="submit" style="width:100%">Review &amp; submit my request</button></p>
   </div>
 </aside>
 </div>
@@ -282,9 +286,9 @@ details summary{cursor:pointer;color:var(--gold2);margin:20px 0 10px}
     </div>
     <p class="note">This is your quote, not a bill. Sales tax and a card processing fee will be added to your final invoice. Submitting sends this quote to us. Nothing is charged today: we confirm your date, then send your contract and deposit link.</p>
     <div class="inv-f">
-      <label class="check" style="margin-top:0"><input type="checkbox" id="ack"><span id="ackt"></span></label>
-      <div class="inv-acts"><button class="btn" type="button" id="inv-go">Submit request</button><button type="button" class="btn ghost" id="inv-back">Keep editing</button></div>
+      <p class="ackp" id="ackt"></p>
       <div class="err" id="err" aria-live="polite"></div>
+      <div class="inv-acts"><button class="btn" type="button" id="inv-go">Submit request</button><button type="button" class="btn ghost" id="inv-back">Keep editing</button></div>
     </div>
   </div>
 </dialog>
@@ -449,7 +453,7 @@ function setService(k){if(!$('pk'))return;touched=false;if(k==='graduation')k='p
   f.querySelectorAll('[name=cer]').forEach(r=>r.checked=false);$('guests').value='';
   $('lkl').textContent=c.looksLbl||'Outfits';$('lkh').textContent=c.looksHint||'';
   $('namel').firstChild.textContent='Your full name ';$('partbox').hidden=!c.partner;$('schoolbox').hidden=!c.org;if(c.org)$('orgl').textContent=c.org;$('school').placeholder=c.org==='Company'?'Company name':'e.g. Texas Southern University';
-  $('needh').textContent=c.needHint;$('ackt').innerHTML=c.ack+' <b style="color:var(--gold2)">*</b>';
+  $('needh').textContent=c.needHint;$('ackt').textContent='By tapping Submit request, '+c.ack.replace(/^I understand/,'you understand').replace(/\b(my|our)\b/g,'your')+' Nothing is charged today.';
   $('rush').checked=false;$('datel').firstChild.textContent=(c.dateLbl||'Session date')+' ';unlock();render()}
 
 function miles(la,lo){let best=null;for(const b of CFG.bases){const r=Math.PI/180,dLa=(la-b[1])*r,dLo=(lo-b[2])*r;
@@ -616,9 +620,9 @@ $('inv-go').onclick=()=>f.requestSubmit?f.requestSubmit():f.dispatchEvent(new Ev
 f.addEventListener('submit',e=>{e.preventDefault();if(!open)return;if(!$('inv').open){openInv('submit');return}const{s,L,tot}=render(),v=id=>$(id).value.trim(),miss=[];
   if(!v('name'))miss.push('your name');if(!/^\S+@\S+\.\S+$/.test(v('email')))miss.push('a valid email');
   if(v('phone').replace(/\D/g,'').length<10)miss.push('a phone number');if(!s.date)miss.push('a date');
-  if(!$('ack').checked)miss.push('a tick in the box above');
-  if(miss.length){$('err').textContent='Please add '+miss.join(', ')+'.';return}
-  if(BOOKED.includes(s.date)){$('err').textContent='That date is already booked. Please choose another.';return}
+  const bad=m=>{$('err').textContent=m;$('err').scrollIntoView({block:'center'})};
+  if(miss.length){bad('Please add '+miss.join(', ')+'. Tap Keep editing to fix it.');return}
+  if(BOOKED.includes(s.date)){bad('That date is already booked. Tap Keep editing to choose another date.');return}
   const id=QID||sv.slice(0,4).toUpperCase()+'-'+Date.now().toString(36).toUpperCase().slice(-6);const hasT=!!s.time;closeInv();
   const payload={quote_id:id,service:C().tab,package:s.p.name,session_date:s.date,start_time:hasT?fmt(+s.time):'To confirm',end_time:hasT?fmt(+s.time+s.len*60):'To confirm',hours:s.len,
     setting:s.setting,city:s.setting==='studio'?'Studio':(s.city||'To confirm'),location:v('addr'),looks:s.p.looks!==undefined?s.looks:null,additional_people:s.p.people!==undefined?s.people:null,headcount:s.p.heads?s.heads:null,event_type:s.etype||null,
