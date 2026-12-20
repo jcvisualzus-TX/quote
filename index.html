@@ -121,8 +121,10 @@ dialog#inv::backdrop{background:rgba(19,19,19,.55)}
 .inv th:last-child,.inv td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .inv td{padding:9px 0;border-bottom:1px dashed var(--line);vertical-align:top}
 .inv td .s{display:block;color:var(--mute);font-size:12px}
+.inv tr.st td{border-bottom:0;padding:5px 0;color:var(--ink)}
 .inv .sum{margin-top:14px;margin-left:auto;max-width:340px}
 .inv .sum div{display:flex;justify-content:space-between;gap:12px;padding:5px 0;font-size:14px}
+.inv .sum div>span:first-child{flex:1 1 auto}.inv .sum div>span:last-child{flex:none;white-space:nowrap;text-align:right}
 .inv .sum .t{border-top:1px solid var(--head);margin-top:6px;padding-top:10px;font:600 14px Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--head)}
 .inv .sum .t span:last-child{font-size:22px;letter-spacing:0}
 .inv .note{font-size:13px;color:var(--mute);margin:16px 0 0}
@@ -257,14 +259,14 @@ details summary{cursor:pointer;color:var(--gold2);margin:20px 0 10px}
     <div class="dep"><span id="depl">Deposit to reserve (50%)</span><span id="dep">$0</span></div>
     <div class="dep"><span id="ball">Balance due 7 days before your session</span><span id="bal">$0</span></div>
     <div class="up" id="ups"></div>
-    <p class="demo">Prices do not include sales tax or the card processing fee, which will be added to your final invoice. Travel is estimated from your city. We confirm your date and final price before sending your contract.</p>
+    <p class="demo">Your total includes sales tax estimated at 8.25%. A card processing fee is added when you pay. Travel is estimated from your city. We confirm your date and final price before sending your contract.</p>
     <p style="margin:16px 0 0"><button type="button" class="btn" data-inv="submit" style="width:100%">Review &amp; submit my request</button></p>
   </div>
 </aside>
 </div>
 </div>
 
-<div class="bar" id="bar" hidden><div><div style="font-size:12px;color:var(--mute)">Total <span style="font-size:11px">+ tax &amp; fees</span></div><div class="big" id="btot">$0</div></div><div class="acts"><button type="button" class="btn ghost" data-inv>View invoice</button><button type="button" class="btn" data-inv="submit">Submit request</button></div></div>
+<div class="bar" id="bar" hidden><div><div style="font-size:12px;color:var(--mute)">Total <span style="font-size:11px">incl. est. tax</span></div><div class="big" id="btot">$0</div></div><div class="acts"><button type="button" class="btn ghost" data-inv>View invoice</button><button type="button" class="btn" data-inv="submit">Submit request</button></div></div>
 
 <dialog id="inv" aria-labelledby="invh">
   <div class="inv">
@@ -280,11 +282,11 @@ details summary{cursor:pointer;color:var(--gold2);margin:20px 0 10px}
     <table><thead><tr><th>Item</th><th>Amount</th></tr></thead><tbody id="inv-lines"></tbody></table>
     <div class="sum">
       <div class="t"><span>Total</span><span id="inv-tot"></span></div>
-      <div style="color:var(--mute);font-size:13px"><span>Sales tax and card processing fee</span><span>Added to final invoice</span></div>
+      <div style="color:var(--mute);font-size:13px"><span>Card processing fee</span><span>Added when you pay</span></div>
       <div><span id="inv-depl"></span><span id="inv-dep"></span></div>
       <div><span id="inv-ball"></span><span id="inv-bal"></span></div>
     </div>
-    <p class="note">This is your quote, not a bill. Sales tax and a card processing fee will be added to your final invoice. Submitting sends this quote to us. Nothing is charged today: we confirm your date, then send your contract and deposit link.</p>
+    <p class="note">This is your quote, not a bill. The total includes sales tax estimated at 8.25%. A card processing fee is added when you pay. Submitting sends this quote to us. Nothing is charged today: we confirm your date, then send your contract and deposit link.</p>
     <div class="inv-f">
       <p class="ackp" id="ackt"></p>
       <div class="err" id="err" aria-live="polite"></div>
@@ -418,6 +420,8 @@ const CITIES=[['Houston',29.76,-95.37],['Katy',29.79,-95.82],['Sugar Land',29.62
 
 const $=id=>document.getElementById(id),f=$('f');
 const money=n=>(n<0?'−$':'$')+Math.abs(Math.round(n)).toLocaleString('en-US');
+const r2=n=>Math.round(n*100)/100,depOf=(t,dp)=>r2(t*dp),TAX=.0825,money2=n=>'$'+(Math.round(n*100)/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const taxRows=(sub,tax,tr)=>tr?`<tr class="st"><td>Subtotal</td><td>${money2(sub)}</td></tr><tr class="st"><td>Sales tax<span class="s">Estimated at 8.25%</span></td><td>${money2(tax)}</td></tr>`:`<div class="ln"><span>Subtotal</span><span>${money2(sub)}</span></div><div class="ln"><span>Sales tax<span class="s">Estimated at 8.25%</span></span><span>${money2(tax)}</span></div>`;
 const iso=d=>d.toISOString().slice(0,10);
 const today=new Date();today.setHours(12,0,0,0);
 const BOOKED=[];
@@ -563,11 +567,11 @@ function render(){filterPk();const rid=recId();
   if(p.rate)$('hrrate').textContent=p.half?`Need more time? ${money(p.rate/2)} per extra 30 minutes · your session would be ${dur(p.hrs+S.hours)}`:`Need extra time? ${money(p.rate)} per hour · your package includes ${hrs(p.hrs)}, you'd have ${hrs(p.hrs+S.hours)}`;
   $('rushrow').hidden=!p.rush;if(!p.rush)$('rush').checked=false;else $('rushd').textContent=`${p.rush[1]} · ${money(p.rush[0])}`;
   for(const a of C().add)if(a.tier)$('ad-'+a.id).textContent=`${a.d} · ${money(a.tier.base)} for up to ${a.min} hours, then ${money(a.tier.extra)} per hour`;else if(a.day)$('ad-'+a.id).textContent=`${a.d} · ${money(p.rate)} per hour (${p.kind.includes('+')||p.id==='heritage'?'photo + video':p.kind.toLowerCase()+' only'}), ${a.min}-hour minimum`;else if(a.perHour)$('ad-'+a.id).textContent=`${a.d} · ${hrs(LEN)} × ${money(a.price)} = ${money(pf(a,p))} each`;else if(a.byPkg){const pr=pf(a,p);$('ad-'+a.id).textContent=`${a.d} · ${money(pr)}`+(pr<a.price?` (was ${money(a.price)}, ${a.why.replace(' applied','')})`:'')}
-  const L=lines(s),tot=L.reduce((a,l)=>a+(l[2]||0),0);
-  $('lines').innerHTML=L.map(l=>`<div class="ln"><span>${l[0]}<span class="s">${l[1]}</span></span><span>${l[2]==null?'TBD':money(l[2])}</span></div>`).join('');
-  $('total').textContent=$('btot').textContent=money(tot);
-  const dp=C().deposit||CFG.deposit;$('depl').textContent=`Deposit to reserve (${dp*100}%)`;$('dep').textContent=money(tot*dp);
-  $('ball').textContent=balLabel();$('bal').textContent=money(tot-tot*dp)
+  const L=lines(s),sub=L.reduce((a,l)=>a+(l[2]||0),0),tax=Math.round(sub*TAX*100)/100,tot=sub+tax;
+  $('lines').innerHTML=L.map(l=>`<div class="ln"><span>${l[0]}<span class="s">${l[1]}</span></span><span>${l[2]==null?'TBD':money(l[2])}</span></div>`).join('')+taxRows(sub,tax);
+  $('total').textContent=$('btot').textContent=money2(tot);
+  const dp=C().deposit||CFG.deposit;$('depl').textContent=`Deposit to reserve (${dp*100}%)`;$('dep').textContent=money2(depOf(tot,dp));
+  $('ball').textContent=balLabel();$('bal').textContent=money2(r2(tot)-depOf(tot,dp))
   $('ups').innerHTML=UPS[sv](s).map(u=>`<div class="upc"><p>${u[1]}</p><button type="button" class="btn ghost" data-act="${u[0]}">${u[2]}</button></div>`).join('');
   $('locbox').hidden=s.setting==='studio';
   const t=$('trav');t.textContent=s.travel.txt;t.className='full status '+(s.travel.custom?'warn':'ok');
@@ -575,7 +579,7 @@ function render(){filterPk();const rid=recId();
   else if(BOOKED.includes(s.date)){a.textContent='Already booked. Please choose another date.';a.className='status bad'}
   else{a.textContent="Great choice. We'll confirm availability within 24 hours of your request."+(C().offpeak?(s.offpeak?' Off-peak date: 10% off your collection.':' Peak-season Saturday.'):'');a.className='status ok'}
   $('ends').textContent=s.time&&p.hrs?`Ends around ${fmt(+s.time+s.len*60)} (${hrs(s.len)})`:'';
-  return{s,L,tot}}
+  return{s,L,tot,sub,tax}}
 
 f.addEventListener('click',e=>{const b=e.target.closest('.step-n button');if(!b)return;const k=b.closest('.step-n').dataset.k,d=+b.dataset.d;
   if(k.startsWith('a:')){const a=C().add.find(x=>x.id===k.slice(2)),cur=A[a.id]||0;let n=cur+d;if(a.min){if(d>0&&cur===0)n=a.min;if(d<0&&cur===a.min)n=0}A[a.id]=Math.min(a.max,Math.max(0,n))}
@@ -601,15 +605,15 @@ window.addEventListener('hashchange',gate);
 
 let QID=null;const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
 const longDate=d=>d?new Date(d+'T12:00').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'}):'To confirm';
-function openInv(mode){if(!open)return;const{s,L,tot}=render(),v=id=>$(id).value.trim(),dp=C().deposit||CFG.deposit;
+function openInv(mode){if(!open)return;const{s,L,tot,sub,tax}=render(),v=id=>$(id).value.trim(),dp=C().deposit||CFG.deposit;
   if(!QID)QID=sv.slice(0,4).toUpperCase()+'-'+Date.now().toString(36).toUpperCase().slice(-6);
   $('inv-id').textContent=QID;$('inv-dt').textContent=new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
   $('inv-to').innerHTML=[esc(v('name'))+(C().partner&&v('partner')?' &amp; '+esc(v('partner')):''),C().org&&v('school')?esc(v('school')):'',esc(v('email')),esc(v('phone'))].filter(Boolean).join('<br>');
   const where=s.setting==='studio'?'Studio, Gessner Rd, Houston':[v('addr'),s.city&&s.city!=='other'?s.city:s.city==='other'?'Other city':''].filter(Boolean).join(', ');
   $('inv-bk').innerHTML=[esc(C().tab)+' · '+esc(s.p.name),esc(longDate(s.date))+(s.time?' · '+fmt(+s.time)+(s.p.hrs?' to '+fmt(+s.time+s.len*60):''):' · start time to confirm'),where?esc(where):'Location to confirm'].join('<br>');
-  $('inv-lines').innerHTML=L.map(l=>`<tr><td>${esc(l[0])}<span class="s">${esc(l[1])}</span></td><td>${l[2]==null?'TBD':money(l[2])}</td></tr>`).join('');
-  $('inv-tot').textContent=money(tot);$('inv-depl').textContent=`Deposit to reserve (${dp*100}%)`;$('inv-dep').textContent=money(tot*dp);
-  $('inv-ball').textContent=balLabel();$('inv-bal').textContent=money(tot-tot*dp);$('err').textContent='';
+  $('inv-lines').innerHTML=L.map(l=>`<tr><td>${esc(l[0])}<span class="s">${esc(l[1])}</span></td><td>${l[2]==null?'TBD':money(l[2])}</td></tr>`).join('')+taxRows(sub,tax,1);
+  $('inv-tot').textContent=money2(tot);$('inv-depl').textContent=`Deposit to reserve (${dp*100}%)`;$('inv-dep').textContent=money2(depOf(tot,dp));
+  $('inv-ball').textContent=balLabel();$('inv-bal').textContent=money2(r2(tot)-depOf(tot,dp));$('err').textContent='';
   const d=$('inv');if(d.showModal){if(!d.open)d.showModal()}else d.setAttribute('open','');d.scrollTop=0;
   if(mode==='submit')setTimeout(()=>$('inv-go').scrollIntoView({block:'nearest'}),50);
   try{fbq('trackCustom','ViewInvoice',{content_category:C().tab,value:tot,currency:'USD'})}catch(e){}}
@@ -617,7 +621,7 @@ function closeInv(){const d=$('inv');if(d.close&&d.open)d.close();else d.removeA
 document.addEventListener('click',e=>{const b=e.target.closest('[data-inv]');if(b){e.preventDefault();openInv(b.dataset.inv)}});
 $('inv-x').onclick=$('inv-back').onclick=closeInv;
 $('inv-go').onclick=()=>f.requestSubmit?f.requestSubmit():f.dispatchEvent(new Event('submit',{cancelable:true}));
-f.addEventListener('submit',e=>{e.preventDefault();if(!open)return;if(!$('inv').open){openInv('submit');return}const{s,L,tot}=render(),v=id=>$(id).value.trim(),miss=[];
+f.addEventListener('submit',e=>{e.preventDefault();if(!open)return;if(!$('inv').open){openInv('submit');return}const{s,L,tot,sub,tax}=render(),v=id=>$(id).value.trim(),miss=[];
   if(!v('name'))miss.push('your name');if(!/^\S+@\S+\.\S+$/.test(v('email')))miss.push('a valid email');
   if(v('phone').replace(/\D/g,'').length<10)miss.push('a phone number');if(!s.date)miss.push('a date');
   const bad=m=>{$('err').textContent=m;$('err').scrollIntoView({block:'center'})};
@@ -628,7 +632,7 @@ f.addEventListener('submit',e=>{e.preventDefault();if(!open)return;if(!$('inv').
     setting:s.setting,city:s.setting==='studio'?'Studio':(s.city||'To confirm'),location:v('addr'),looks:s.p.looks!==undefined?s.looks:null,additional_people:s.p.people!==undefined?s.people:null,headcount:s.p.heads?s.heads:null,event_type:s.etype||null,
     coverage_need:C().cov?(f.cov.value||'all'):null,ceremony:s.cer||null,needs_custom_quote:!!s.travel.custom,guest_count:s.guests||null,add_ons:{extra_hours:s.hours,...s.A,quick_turnaround:s.rush},
     travel:{miles:s.travel.mi||null,from:s.travel.base||null,fee:s.travel.fee,needs_review:!!s.travel.custom},
-    line_items:L.map(l=>({item:l[0],detail:l[1],amount:l[2]})),total:tot,deposit:tot*(C().deposit||CFG.deposit),payment_plan:`Balance of ${money(tot-tot*(C().deposit||CFG.deposit))} due ${balDays()} days before the ${balWord()}`,off_peak:s.offpeak,promo:s.promo?PROMO.label:null,
+    line_items:L.map(l=>({item:l[0],detail:l[1],amount:l[2]})),subtotal:sub,sales_tax:tax,tax_rate:TAX,total:Math.round(tot*100)/100,deposit:depOf(tot,C().deposit||CFG.deposit),payment_plan:`Balance of ${money2(r2(tot)-depOf(tot,C().deposit||CFG.deposit))} due ${balDays()} days before the ${balWord()}`,off_peak:s.offpeak,promo:s.promo?PROMO.label:null,
     client:{name:v('name'),partner:C().partner?v('partner'):null,email:v('email'),phone:v('phone'),organization:C().org?v('school'):null},
     need_photos_by:s.needby||null,heard_from:v('heard'),notes:v('notes'),lead_captured_at:window.LEAD?window.LEAD.captured_at:null,status:'pending_review',start_minutes:hasT?+s.time:null,submitted_at:new Date().toISOString()};
   sendToStudio(payload);
@@ -636,11 +640,11 @@ f.addEventListener('submit',e=>{e.preventDefault();if(!open)return;if(!$('inv').
   const first=v('name').split(' ')[0];const app=$('app');app.style.display='block';$('tabs').hidden=true;
   app.innerHTML=`<div class="done"><p class="brand">Request received</p><h2 id="dh"></h2><p class="lede" id="dmsg"></p>
     <div class="rc" style="margin-top:24px"><div class="ln"><span>Quote</span><span>${id}</span></div><div class="ln"><span>Session</span><span id="dses"></span></div>
-    <div class="tot"><span>Total</span><span class="big">${money(tot)}</span></div><div class="dep"><span>Deposit to reserve</span><span>${money(tot*(C().deposit||CFG.deposit))}</span></div></div>
+    <div class="tot"><span>Total</span><span class="big">${money2(tot)}</span></div><div class="dep"><span>Includes est. sales tax (8.25%)</span><span>${money2(tax)}</span></div><div class="dep"><span>Deposit to reserve</span><span>${money2(depOf(tot,C().deposit||CFG.deposit))}</span></div></div>
     <details hidden><summary>Quote data</summary><button type="button" class="btn ghost" id="cp">Copy</button><pre id="pl"></pre></details>
     <p style="margin-top:20px"><button type="button" class="btn ghost" id="again">Start a new quote</button></p></div>`;
   $('dh').textContent='Thank you, '+first+'.';
-  $('dmsg').textContent=`Your price of ${money(tot)} (plus sales tax and card processing fee) is held for 7 days. We're confirming our calendar for ${new Date(s.date+'T12:00').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})} and will text or email you within 24 hours. Once confirmed, you'll get your contract and deposit link to secure your date.`;
+  $('dmsg').textContent=`Your price of ${money2(tot)} (including estimated sales tax, plus a card processing fee when you pay) is held for 7 days. We're confirming our calendar for ${new Date(s.date+'T12:00').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})} and will text or email you within 24 hours. Once confirmed, you'll get your contract and deposit link to secure your date.`;
   $('dses').textContent=`${s.date} · ${hasT?fmt(+s.time):'start time to confirm'}`;
   const json=JSON.stringify(payload,null,2);$('pl').textContent=json;
   $('cp').onclick=()=>navigator.clipboard.writeText(json).then(()=>$('cp').textContent='Copied',()=>$('cp').textContent='Copy failed');
