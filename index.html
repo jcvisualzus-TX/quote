@@ -259,7 +259,7 @@ details summary{cursor:pointer;color:var(--gold2);margin:20px 0 10px}
     <div class="dep"><span id="depl">Deposit to reserve (50%)</span><span id="dep">$0</span></div>
     <div class="dep"><span id="ball">Balance due 7 days before your session</span><span id="bal">$0</span></div>
     <div class="up" id="ups"></div>
-    <p class="demo">Your total includes sales tax estimated at 8.25%. A card processing fee is added when you pay. Travel is estimated from your city. We confirm your date and final price before sending your contract.</p>
+    <p class="demo">Your total includes estimated tax. A card processing fee is added when you pay. Travel is estimated from your city. We confirm your date and final price before sending your contract.</p>
     <p style="margin:16px 0 0"><button type="button" class="btn" data-inv="submit" style="width:100%">Review &amp; submit my request</button></p>
   </div>
 </aside>
@@ -286,7 +286,7 @@ details summary{cursor:pointer;color:var(--gold2);margin:20px 0 10px}
       <div><span id="inv-depl"></span><span id="inv-dep"></span></div>
       <div><span id="inv-ball"></span><span id="inv-bal"></span></div>
     </div>
-    <p class="note">This is your quote, not a bill. The total includes sales tax estimated at 8.25%. A card processing fee is added when you pay. Submitting sends this quote to us. Nothing is charged today: we confirm your date, then send your contract and deposit link.</p>
+    <p class="note">This is your quote, not a bill. The total includes estimated tax. A card processing fee is added when you pay. Submitting sends this quote to us. Nothing is charged today: we confirm your date, then send your contract and deposit link.</p>
     <div class="inv-f">
       <p class="ackp" id="ackt"></p>
       <div class="err" id="err" aria-live="polite"></div>
@@ -421,7 +421,7 @@ const CITIES=[['Houston',29.76,-95.37],['Katy',29.79,-95.82],['Sugar Land',29.62
 const $=id=>document.getElementById(id),f=$('f');
 const money=n=>(n<0?'−$':'$')+Math.abs(Math.round(n)).toLocaleString('en-US');
 const r2=n=>Math.round(n*100)/100,depOf=(t,dp)=>r2(t*dp),TAX=.0825,money2=n=>'$'+(Math.round(n*100)/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
-const taxRows=(sub,tax,tr)=>tr?`<tr class="st"><td>Subtotal</td><td>${money2(sub)}</td></tr><tr class="st"><td>Sales tax<span class="s">Estimated at 8.25%</span></td><td>${money2(tax)}</td></tr>`:`<div class="ln"><span>Subtotal</span><span>${money2(sub)}</span></div><div class="ln"><span>Sales tax<span class="s">Estimated at 8.25%</span></span><span>${money2(tax)}</span></div>`;
+const taxRows=(sub,tax,tr)=>tr?`<tr class="st"><td>Subtotal</td><td>${money2(sub)}</td></tr><tr class="st"><td>Estimated tax</td><td>${money2(tax)}</td></tr>`:`<div class="ln"><span>Subtotal</span><span>${money2(sub)}</span></div><div class="ln"><span>Estimated tax</span><span>${money2(tax)}</span></div>`;
 const iso=d=>d.toISOString().slice(0,10);
 const today=new Date();today.setHours(12,0,0,0);
 const BOOKED=[];
@@ -640,7 +640,7 @@ f.addEventListener('submit',e=>{e.preventDefault();if(!open)return;if(!$('inv').
   const first=v('name').split(' ')[0];const app=$('app');app.style.display='block';$('tabs').hidden=true;
   app.innerHTML=`<div class="done"><p class="brand">Request received</p><h2 id="dh"></h2><p class="lede" id="dmsg"></p>
     <div class="rc" style="margin-top:24px"><div class="ln"><span>Quote</span><span>${id}</span></div><div class="ln"><span>Session</span><span id="dses"></span></div>
-    <div class="tot"><span>Total</span><span class="big">${money2(tot)}</span></div><div class="dep"><span>Includes est. sales tax (8.25%)</span><span>${money2(tax)}</span></div><div class="dep"><span>Deposit to reserve</span><span>${money2(depOf(tot,C().deposit||CFG.deposit))}</span></div></div>
+    <div class="tot"><span>Total</span><span class="big">${money2(tot)}</span></div><div class="dep"><span>Includes estimated tax</span><span>${money2(tax)}</span></div><div class="dep"><span>Deposit to reserve</span><span>${money2(depOf(tot,C().deposit||CFG.deposit))}</span></div></div>
     <details hidden><summary>Quote data</summary><button type="button" class="btn ghost" id="cp">Copy</button><pre id="pl"></pre></details>
     <p style="margin-top:20px"><button type="button" class="btn ghost" id="again">Start a new quote</button></p></div>`;
   $('dh').textContent='Thank you, '+first+'.';
