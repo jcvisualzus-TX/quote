@@ -28,6 +28,7 @@ h1{font-size:clamp(26px,3.6vw,38px);margin:0 0 12px}
 .tabs.choose{flex-wrap:wrap;gap:10px;padding-bottom:32px}
 .tabs.choose a{border:1px solid var(--line);color:var(--head);background:var(--bg)}
 .tabs.choose a:hover{border-color:var(--gold);background:var(--sel)}
+.refbar{display:inline-block;margin:14px 0 0;padding:8px 14px;border:1px solid var(--gold);background:var(--sel);border-radius:999px;font-size:14px;color:var(--ink)}.refbar b{color:var(--gold2)}
 .chg{margin:14px 0 0;font-size:14px}.chg a{color:var(--gold2)}
 .top:has(#tabs[hidden]){padding-bottom:28px}
 .wrap{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:40px;align-items:start}
@@ -155,6 +156,7 @@ details summary{cursor:pointer;color:var(--gold2);margin:20px 0 10px}
   <a class="brand" href="https://www.jcvisualz.com/" aria-label="JC Visualz home"><img src="https://images-pw.pixieset.com/profile/312891/4ac24145357add95e0ef010f540ff3136bfbe862ea71222e2d94f261741045ea.png" alt="JC Visualz" width="78" height="78"></a>
   <h1 id="h1">Graduation sessions</h1>
   <p class="lede" id="lede"></p>
+  <p class="refbar" id="refbar" hidden></p>
   <p class="chg" id="chg" hidden><a href="#">Booking something else? Choose a different service</a></p>
   <nav class="tabs" aria-label="Service" id="tabs"></nav>
 </header>
@@ -243,7 +245,7 @@ details summary{cursor:pointer;color:var(--gold2);margin:20px 0 10px}
     <h2>Almost done</h2>
     <div class="grid2">
       <div id="needbox"><label class="f" for="needby">Need photos by</label><input type="date" id="needby"><div class="hint" style="margin:6px 0 0" id="needh"></div></div>
-      <div><label class="f" for="heard">How did you find us?</label><select id="heard"><option value="">Choose one</option><option>Instagram</option><option>Referral from a friend</option><option>Google</option><option>Facebook</option><option>Zola or WedSociety</option><option>Other</option></select></div>
+      <div><label class="f" for="heard">How did you find us?</label><select id="heard"><option value="">Choose one</option><option>Instagram</option><option>Referral from a friend</option><option>Planner or vendor referral</option><option>Google</option><option>Facebook</option><option>Zola or WedSociety</option><option>Other</option></select></div>
       <div class="full"><label class="f" for="notes">Anything we should know?</label><textarea id="notes" placeholder="Your vision, schedule of events, traditions or customs we should know about, outfit changes…"></textarea></div>
     </div>
     <div style="margin-top:20px"><button class="btn" type="button" data-inv="submit">Review &amp; submit my request</button></div>
@@ -426,6 +428,22 @@ const iso=d=>d.toISOString().slice(0,10);
 const today=new Date();today.setHours(12,0,0,0);
 const BOOKED=[];
 const balDays=()=>C().due||7,balWord=()=>sv==='wedding'?'wedding':/event|corp/.test(sv)?'event':'session',balLabel=()=>`Balance due ${balDays()} days before your ${balWord()}`;
+// Partner referrals: ?ref=CODE links from approved planners/vendors. The code is checked against the
+// public partner stats sheet; a valid one is remembered for 60 days and gives the client a thank-you discount.
+const PARTNER_SHEET='1xWwBcwDP9AZGtUc29t8lsYDRHYbpQry__QvgTiYLOdM',REF_DAYS=60;let REF=null;
+const refAmt=()=>C().wedding?100:50;
+function showRef(){const b=$('refbar');if(!b)return;if(!REF){b.hidden=true;return}b.innerHTML=`Referred by <b>${esc(REF.name)}</b> · ${money(refAmt())} off your booking`;b.hidden=false;const h=$('heard');if(h&&!h.value)h.value='Planner or vendor referral'}
+(function initRef(){let code=null;try{code=(new URLSearchParams(location.search).get('ref')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,16)}catch(e){}
+  let saved=null;try{saved=JSON.parse(localStorage.getItem('jcv_ref')||'null')}catch(e){}
+  if(saved&&(!saved.ts||Date.now()-saved.ts>REF_DAYS*864e5))saved=null;
+  if(!code&&saved){REF={code:saved.code,name:saved.name};return}
+  if(!code||code.length<3)return;
+  const q=encodeURIComponent(`select B,C where C='${code}'`);
+  fetch(`https://docs.google.com/spreadsheets/d/${PARTNER_SHEET}/gviz/tq?tqx=out:csv&sheet=Stats&tq=${q}`).then(r=>r.ok?r.text():'').then(t=>{
+    const rows=t.trim().split(/\r?\n/).slice(1).map(l=>l.match(/"((?:[^"]|"")*)"/g)||[]).filter(r=>r.length>=2);
+    const hit=rows.map(r=>r.map(x=>x.slice(1,-1).replace(/""/g,'"'))).find(r=>r[1]===code);if(!hit||!hit[0])return;
+    REF={code,name:hit[0]};try{localStorage.setItem('jcv_ref',JSON.stringify({...REF,ts:Date.now()}))}catch(e){}
+    try{render()}catch(e){}showRef()}).catch(()=>{})})();
 const HOOK='https://hooks.zapier.com/hooks/catch/29677720/DkH5wQefgmRHIaXU/';
 function sendToStudio(obj){try{const body=new URLSearchParams({payload:JSON.stringify(obj)});if(navigator.sendBeacon&&navigator.sendBeacon(HOOK,body))return;fetch(HOOK,{method:'POST',mode:'no-cors',body}).catch(()=>{})}catch(e){}}
 const fmt=m=>{const h=Math.floor(m/60)%24,mm=Math.round(m%60);return ((h+11)%12+1)+':'+String(mm).padStart(2,'0')+(h<12?' AM':' PM')};
@@ -485,6 +503,7 @@ function lines(s){const p=s.p,L=[[p.name,p.heads&&p.heads.each?`${Math.max(p.hea
   if(s.rush&&p.rush)L.push(['Quicker turnaround',p.rush[1],p.rush[0]]);
   if(s.travel.fee&&!s.travel.custom)L.push(['Travel',`${s.travel.mi} mi from ${s.travel.base}`,s.travel.fee]);
   else if(s.travel.custom)L.push(['Travel & lodging','To be confirmed',null]);
+  if(REF)L.push(['Partner referral thank-you',`Referred by ${REF.name}`,-refAmt()]);
   return L}
 
 function rushUp(s,U){if(s.p.rush&&s.date&&s.needby&&!s.rush){const n=bizDays(new Date(s.date+'T12:00'),new Date(s.needby+'T12:00'));
@@ -550,7 +569,7 @@ function syncPk(){const p=PKG();if(p.id===lastPk)return;lastPk=p.id;S.looks=p.lo
 const base=(p,s)=>p.heads?(p.heads.each?p.heads.each*Math.max(p.heads.min,s.heads):p.price+p.heads.extra*Math.max(0,s.heads-p.heads.incl)):p.price;
 function recId(){const c=C();if(!c.wedding)return null;const cer=f.cer.value,g=$('guests').value,cov=f.cov.value;
   if(!cer&&!g&&cov==='all')return null;if(cer==='Two ceremonies, same day')return 'heritage';if(cov==='half')return 'essence';return 'jcv'}
-function render(){filterPk();const rid=recId();
+function render(){filterPk();const rid=recId();try{showRef()}catch(e){}
   if(rid&&!touched){const inp=$('pk').querySelector(`input[value="${rid}"]`);if(inp&&!inp.closest('.pkc').hidden)inp.checked=true}
   $('pk').querySelectorAll('.pkc').forEach(c=>{c.querySelector('.rectag').hidden=c.querySelector('input').value!==rid});syncPk();
   const grad=sv==='portraits'&&(PKG().tiers||[]).includes('grad');$('needbox').hidden=!grad;if(!grad)$('needby').value='';
@@ -597,7 +616,7 @@ $('go').addEventListener('click',()=>{const v=id=>$(id).value.trim(),miss=[];
   if(BOOKED.includes(v('date'))){$('gerr').textContent='That date is already booked. Please choose another date.';return}
   $('gerr').textContent='';open=true;
   window.LEAD={status:'lead_started',service:C().tab,name:v('name'),partner:C().partner?v('partner'):null,email:v('email'),phone:v('phone'),date:v('date'),
-    event_type:C().gateSel?$('etype').value||null:null,ceremony:C().wedding?f.cer.value||null:null,guest_count:C().wedding?$('guests').value||null:null,captured_at:new Date().toISOString()};sendToStudio(window.LEAD);try{fbq('track','Lead',{content_category:C().tab})}catch(e){}
+    event_type:C().gateSel?$('etype').value||null:null,ceremony:C().wedding?f.cer.value||null:null,guest_count:C().wedding?$('guests').value||null:null,captured_at:new Date().toISOString(),referral:REF?{code:REF.code,partner:REF.name,discount:refAmt()}:null};sendToStudio(window.LEAD);try{fbq('track','Lead',{content_category:C().tab})}catch(e){}
   unlock();$('pkstart').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
 function unlock(){$('rest').hidden=$('side').hidden=$('bar').hidden=!open;$('go').parentElement.hidden=open}
 function gate(){const k=location.hash.slice(1),ok=!!(SV[k]||k==='graduation');$('tabs').hidden=ok;$('tabs').classList.toggle('choose',!ok);$('app').hidden=!ok;$('chg').hidden=!ok;if(ok)setService(k);else{$('h1').textContent='Get your instant quote';$('lede').textContent='Choose what you are booking to see its packages and pricing.';window.scrollTo(0,0)}}
@@ -634,7 +653,7 @@ f.addEventListener('submit',e=>{e.preventDefault();if(!open)return;if(!$('inv').
     travel:{miles:s.travel.mi||null,from:s.travel.base||null,fee:s.travel.fee,needs_review:!!s.travel.custom},
     line_items:L.map(l=>({item:l[0],detail:l[1],amount:l[2]})),subtotal:sub,sales_tax:tax,tax_rate:TAX,total:Math.round(tot*100)/100,deposit:depOf(tot,C().deposit||CFG.deposit),payment_plan:`Balance of ${money2(r2(tot)-depOf(tot,C().deposit||CFG.deposit))} due ${balDays()} days before the ${balWord()}`,off_peak:s.offpeak,promo:s.promo?PROMO.label:null,
     client:{name:v('name'),partner:C().partner?v('partner'):null,email:v('email'),phone:v('phone'),organization:C().org?v('school'):null},
-    need_photos_by:s.needby||null,heard_from:v('heard'),notes:v('notes'),lead_captured_at:window.LEAD?window.LEAD.captured_at:null,status:'pending_review',start_minutes:hasT?+s.time:null,submitted_at:new Date().toISOString()};
+    need_photos_by:s.needby||null,heard_from:v('heard'),notes:v('notes'),lead_captured_at:window.LEAD?window.LEAD.captured_at:null,status:'pending_review',start_minutes:hasT?+s.time:null,submitted_at:new Date().toISOString(),referral:REF?{code:REF.code,partner:REF.name,discount:refAmt()}:null};
   sendToStudio(payload);
   try{fbq('track','SubmitApplication',{content_category:C().tab,content_name:s.p.name,value:tot,currency:'USD'},{eventID:id})}catch(e){}
   const first=v('name').split(' ')[0];const app=$('app');app.style.display='block';$('tabs').hidden=true;
