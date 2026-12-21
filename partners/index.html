@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Partner program · JC Visualz</title>
+<meta name="description" content="The JC Visualz partner program for wedding and event planners and vendors.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<style>
+/* Same brand as quote.jcvisualz.com: ivory page, white cards, charcoal ink, Montserrat headings, Lora body, gold accents. */
+:root{color-scheme:light;--bg:#f6f4f2;--card:#fff;--line:#e3ddd5;--ink:#373737;--head:#131313;--mute:#6e6962;--gold:#b8935a;--gold2:#8a6a34;--sel:#fbf6ee;--dark:#1c1c1c;--ok:#3f7a4c;--bad:#b0453a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Lora,Georgia,serif}
+h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;font-weight:500;line-height:1.2;text-transform:uppercase;letter-spacing:.06em;color:var(--head);text-wrap:balance}
+.top{background:#fff;border-bottom:1px solid var(--line);padding:clamp(28px,5vw,56px) max(5vw,16px) 30px;text-align:center}
+.brand img{width:72px;height:72px;object-fit:cover}
+h1{font-size:clamp(26px,4vw,38px);margin:18px 0 10px}
+.lede{max-width:58ch;margin:0 auto;color:var(--mute)}
+main{max-width:960px;margin:0 auto;padding:clamp(24px,4vw,44px) max(5vw,16px) 64px}
+.card{background:var(--card);border:1px solid var(--line);padding:clamp(20px,3vw,32px);margin:0 0 20px}
+h2{font-size:18px;margin:0 0 14px}
+.muted{color:var(--mute);font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:0 0 20px}
+.stat{background:var(--card);border:1px solid var(--line);padding:18px 20px}
+.stat b{display:block;font:500 30px/1.1 Montserrat,sans-serif;color:var(--head)}
+.stat span{font:600 11px Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.14em;color:var(--mute)}
+.stat.gold{border-color:var(--gold);background:var(--sel)}.stat.gold b{color:var(--gold2)}
+.linkrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.link{flex:1 1 280px;font:15px/1.4 Montserrat,sans-serif;padding:13px 14px;border:1px solid var(--gold);background:var(--sel);word-break:break-all;color:var(--head)}
+.btn{display:inline-block;border:0;cursor:pointer;background:var(--dark);color:#e8b95a;text-decoration:none;padding:13px 20px;font:500 12px/1.2 Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;min-height:44px}
+.btn.ghost{background:#fff;color:var(--head);border:1px solid var(--line)}
+.btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.grid2{display:grid;grid-template-columns:1fr 260px;gap:28px;align-items:start}
+.qr{background:#fff;border:1px solid var(--line);padding:14px;text-align:center}
+.qr canvas{width:100%;max-width:220px;height:auto;display:block;margin:0 auto 12px}
+ul.perks{margin:0;padding-left:20px}ul.perks li{margin:0 0 8px}
+.blurb{background:var(--sel);border-left:3px solid var(--gold);padding:14px 16px;margin:0 0 12px;white-space:pre-line}
+.note{font-size:14px;color:var(--mute);margin-top:10px}
+.ok{color:var(--ok)}
+.center{text-align:center}
+.err{color:var(--bad)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;position:relative;padding-left:44px;margin:0 0 16px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border:1px solid var(--gold);color:var(--gold2);font:600 13px/28px Montserrat,sans-serif;text-align:center}
+@media(max-width:720px){.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="https://www.jcvisualz.com/" aria-label="JC Visualz home"><img src="https://images-pw.pixieset.com/profile/312891/4ac24145357add95e0ef010f540ff3136bfbe862ea71222e2d94f261741045ea.png" alt="JC Visualz" width="72" height="72"></a>
+  <h1 id="h1">Partner program</h1>
+  <p class="lede" id="lede">For wedding and event planners, venues and vendors. Send your clients to JC Visualz, and we'll take care of them and thank you for it.</p>
+</header>
+
+<main>
+  <!-- Shown when there is no private key in the link: what the program is and how to join. -->
+  <div id="info">
+    <div class="card">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><b>Apply.</b> Tell us about your business. Once you're approved, you get your own referral link and QR code.</li>
+        <li><b>Share your link.</b> Your clients open it, pick a package and see their price instantly, with your thank-you discount already applied. Then they book a quick call with us.</li>
+        <li><b>We handle the rest.</b> Contract, booking and the day itself, with you kept in the loop so your timeline stays on track.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h2>What everyone gets</h2>
+      <ul class="perks">
+        <li><b>Your clients:</b> $100 off a wedding, or $50 off any other booking.</li>
+        <li><b>You:</b> $100 for every booked wedding ($50 for other bookings), or a free behind-the-scenes reel of your setup if you'd rather have content.</li>
+        <li><b>Bonus:</b> send us 3 bookings in a year and we'll do a free brand shoot for your business.</li>
+      </ul>
+      <p style="margin:22px 0 0"><a class="btn" href="apply/">Become a partner</a></p>
+    </div>
+    <p class="muted center">Already a partner? Open the dashboard link from your welcome email.</p>
+  </div>
+
+  <!-- Partner dashboard, filled in from the private key in the link. -->
+  <div id="dash" hidden>
+    <p id="status" class="muted center" aria-live="polite">Loading your dashboard…</p>
+    <div id="dashbody" hidden>
+      <div class="stats">
+        <div class="stat"><b id="s-ref">0</b><span>Referrals</span></div>
+        <div class="stat"><b id="s-sub">0</b><span>Quotes sent</span></div>
+        <div class="stat"><b id="s-bk">0</b><span>Booked</span></div>
+        <div class="stat gold"><b id="s-earn">$0</b><span>Rewards earned</span></div>
+      </div>
+      <p class="muted" style="margin:-8px 0 20px">Paid out: <span id="s-paid">$0</span> · Coming to you: <span id="s-owed">$0</span></p>
+
+      <div class="card">
+        <div class="grid2">
+          <div>
+            <h2>Your referral link</h2>
+            <div class="linkrow"><div class="link" id="link"></div><button class="btn" type="button" id="copy">Copy link</button></div>
+            <p class="note">Your clients get <b>$100 off a wedding</b> (or $50 off other bookings) when they use this link. It's remembered for 60 days, so they can come back later and still get it.</p>
+            <h2 style="margin-top:26px">Ready-to-share message</h2>
+            <div class="blurb" id="blurb"></div>
+            <button class="btn ghost" type="button" id="copyblurb">Copy message</button>
+          </div>
+          <div class="qr">
+            <canvas id="qr" width="440" height="440" aria-label="QR code for your referral link"></canvas>
+            <a class="btn ghost" id="qrdl" download="JC-Visualz-referral-QR.png">Download QR code</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Your rewards</h2>
+        <ul class="perks">
+          <li>$100 for every booked wedding ($50 for other bookings), paid after the client's deposit clears.</li>
+          <li>Prefer content? Ask for a behind-the-scenes reel of your setup instead.</li>
+          <li>3 bookings in a year earns a free brand shoot for your business.</li>
+        </ul>
+        <p class="note">Numbers update as clients move through booking. Questions? Email <a href="mailto:jc.visualz.us@gmail.com" style="color:var(--gold2)">jc.visualz.us@gmail.com</a> or call (832) 302-0673.</p>
+      </div>
+      <p class="muted center">This dashboard is private to your business. Please don't share this page's link.</p>
+    </div>
+  </div>
+</main>
+
+<script>
+// Partner stats come from a numbers-only Google Sheet that shows no client names. Each partner's row
+// is found by the SHA-256 hash of the private key in their dashboard link, so the key itself never appears in the sheet.
+const STATS_SHEET='1xWwBcwDP9AZGtUc29t8lsYDRHYbpQry__QvgTiYLOdM';
+const QUOTE='https://quote.jcvisualz.com/';
+const $=id=>document.getElementById(id);
+const money=n=>'$'+Math.round(+n||0).toLocaleString('en-US');
+
+async function sha256(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function parseCSV(t){const rows=[];for(const line of t.trim().split(/\r?\n/)){const cells=line.match(/"((?:[^"]|"")*)"/g)||[];rows.push(cells.map(c=>c.slice(1,-1).replace(/""/g,'"')))}return rows}
+function copy(text,btn){const done=()=>{const o=btn.textContent;btn.textContent='Copied';setTimeout(()=>btn.textContent=o,1600)};
+  if(navigator.clipboard)navigator.clipboard.writeText(text).then(done,()=>{});else{const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}ta.remove()}}
+
+function drawQR(text){const c=$('qr'),ctx=c.getContext('2d');
+  if(typeof qrcode!=='function'){c.hidden=true;$('qrdl').hidden=true;return}
+  const q=qrcode(0,'M');q.addData(text);q.make();const n=q.getModuleCount(),pad=4,size=c.width,cell=Math.floor(size/(n+pad*2)),off=Math.floor((size-cell*n)/2);
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,size,size);ctx.fillStyle='#131313';
+  for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))ctx.fillRect(off+k*cell,off+r*cell,cell,cell);
+  $('qrdl').href=c.toDataURL('image/png')}
+
+async function load(){
+  const key=(new URLSearchParams(location.search).get('k')||'').trim();
+  if(!key)return;
+  $('info').hidden=true;$('dash').hidden=false;$('h1').textContent='Partner dashboard';$('lede').textContent='Loading…';
+  try{
+    const h=await sha256(key);
+    const q=encodeURIComponent(`select B,C,D,E,F,G,H,I where A='${h}'`);
+    const r=await fetch(`https://docs.google.com/spreadsheets/d/${STATS_SHEET}/gviz/tq?tqx=out:csv&sheet=Stats&tq=${q}`);
+    if(!r.ok)throw new Error('status '+r.status);
+    const rows=parseCSV(await r.text()).slice(1).filter(x=>x.length>=8&&x[1]);
+    if(!rows.length){$('status').innerHTML='We couldn\'t find this dashboard. Please use the link from your welcome email, or email <a href="mailto:jc.visualz.us@gmail.com">jc.visualz.us@gmail.com</a>.';$('status').classList.add('err');$('lede').textContent='';return}
+    const [company,code,refs,subs,booked,earned,paid,owed]=rows[0];
+    $('lede').textContent=company;
+    const link=`${QUOTE}?ref=${code}`;
+    $('link').textContent=link;
+    $('s-ref').textContent=+refs||0;$('s-sub').textContent=+subs||0;$('s-bk').textContent=+booked||0;
+    $('s-earn').textContent=money(earned);$('s-paid').textContent=money(paid);$('s-owed').textContent=money(owed);
+    const blurb=`Planning your wedding or event? I trust JC Visualz for photo and video. Use my link to see their packages and get an instant quote, with $100 off your wedding (or $50 off other bookings):\n${link}`;
+    $('blurb').textContent=blurb;
+    $('copy').onclick=()=>copy(link,$('copy'));$('copyblurb').onclick=()=>copy(blurb,$('copyblurb'));
+    drawQR(link);
+    $('status').hidden=true;$('dashbody').hidden=false;
+  }catch(e){$('status').textContent='Your dashboard couldn\'t load right now. Please refresh in a minute.';$('status').classList.add('err');$('lede').textContent=''}
+}
+load();
+</script>
+</body>
+</html>
