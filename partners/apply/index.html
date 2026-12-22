@@ -21,6 +21,8 @@ main{max-width:680px;margin:0 auto;padding:clamp(24px,4vw,44px) max(5vw,16px) 64
 .card{background:var(--card);border:1px solid var(--line);padding:clamp(20px,3vw,32px)}
 .perks{background:var(--sel);border-left:3px solid var(--gold);padding:14px 18px;margin:0 0 24px;font-size:15px}
 .perks ul{margin:6px 0 0;padding-left:20px}
+.sh{font-size:18px;margin:0 0 6px}
+.sub{color:var(--mute);margin:0 0 18px;font-size:15px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 label{display:block;font:600 11px Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.14em;color:var(--head);margin:0 0 6px}
 label b{color:var(--gold2)}
@@ -46,26 +48,38 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-of
 </header>
 <main>
   <div class="card" id="formcard">
-    <div class="perks"><b>What partners get</b>
-      <ul>
-        <li>$150 for every booked wedding and $90 for every other booked event, or a free behind-the-scenes reel of your setup.</li>
-        <li>3 bookings in a year earns a free brand shoot for your business.</li>
-      </ul>
-    </div>
     <form id="f" novalidate>
-      <div class="grid2">
-        <div class="full"><label for="company">Business name <b>*</b></label><input id="company" autocomplete="organization" maxlength="120"></div>
-        <div><label for="contact">Your name <b>*</b></label><input id="contact" autocomplete="name" maxlength="120"></div>
-        <div><label for="role">What you do</label><select id="role"><option value="">Choose one</option><option>Wedding planner</option><option>Event planner</option><option>Day-of coordinator</option><option>Venue</option><option>Florist or decor</option><option>Caterer</option><option>DJ or entertainment</option><option>Hair or makeup</option><option>Other vendor</option></select></div>
-        <div><label for="email">Email <b>*</b></label><input id="email" type="email" autocomplete="email" maxlength="160"></div>
-        <div><label for="phone">Phone</label><input id="phone" type="tel" autocomplete="tel" maxlength="40"></div>
-        <div><label for="instagram">Instagram</label><input id="instagram" placeholder="@yourbusiness" maxlength="80"></div>
-        <div><label for="website">Website</label><input id="website" placeholder="yourbusiness.com" maxlength="200"></div>
-        <div class="full"><label for="pref">Reward you'd prefer</label><select id="pref"><option value="">Choose one</option><option>Cash</option><option>Behind-the-scenes content</option><option>Either works</option></select></div>
-        <div class="full"><label for="notes">Anything else we should know?</label><textarea id="notes" maxlength="1000" placeholder="The kinds of events you plan, how many weddings a year, anything you'd like from us"></textarea></div>
-        <div class="hp" aria-hidden="true"><label for="hp">Leave this empty</label><input id="hp" tabindex="-1" autocomplete="off"></div>
+      <!-- Step 1: name and email only. What partners get is shown once these are in. -->
+      <div id="step1">
+        <h2 class="sh">Let's start with you</h2>
+        <p class="sub">Enter your name and email to see how our partner program works for you.</p>
+        <div class="grid2">
+          <div><label for="contact">Your name <b>*</b></label><input id="contact" autocomplete="name" maxlength="120"></div>
+          <div><label for="email">Email <b>*</b></label><input id="email" type="email" autocomplete="email" maxlength="160"></div>
+        </div>
+        <button class="btn" type="button" id="next">Continue</button>
       </div>
-      <button class="btn" type="submit" id="go">Send my application</button>
+      <!-- Step 2: the rewards and the rest of the application. -->
+      <div id="step2" hidden>
+        <div class="perks"><b>What partners get</b>
+          <ul>
+            <li>$150 for every booked wedding and $90 for every other booked event, or a free behind-the-scenes reel of your setup.</li>
+            <li>3 bookings in a year earns a free brand shoot for your business.</li>
+            <li>Your own referral link, QR code and private dashboard to track your referrals and rewards.</li>
+          </ul>
+        </div>
+        <div class="grid2">
+          <div class="full"><label for="company">Business name <b>*</b></label><input id="company" autocomplete="organization" maxlength="120"></div>
+          <div><label for="role">What you do</label><select id="role"><option value="">Choose one</option><option>Wedding planner</option><option>Event planner</option><option>Day-of coordinator</option><option>Venue</option><option>Florist or decor</option><option>Caterer</option><option>DJ or entertainment</option><option>Hair or makeup</option><option>Other vendor</option></select></div>
+          <div><label for="phone">Phone</label><input id="phone" type="tel" autocomplete="tel" maxlength="40"></div>
+          <div><label for="instagram">Instagram</label><input id="instagram" placeholder="@yourbusiness" maxlength="80"></div>
+          <div><label for="website">Website</label><input id="website" placeholder="yourbusiness.com" maxlength="200"></div>
+          <div class="full"><label for="pref">Reward you'd prefer</label><select id="pref"><option value="">Choose one</option><option>Cash</option><option>Behind-the-scenes content</option><option>Either works</option></select></div>
+          <div class="full"><label for="notes">Anything else we should know?</label><textarea id="notes" maxlength="1000" placeholder="The kinds of events you plan, how many weddings a year, anything you'd like from us"></textarea></div>
+          <div class="hp" aria-hidden="true"><label for="hp">Leave this empty</label><input id="hp" tabindex="-1" autocomplete="off"></div>
+        </div>
+        <button class="btn" type="submit" id="go">Send my application</button>
+      </div>
       <p class="err" id="err" aria-live="polite"></p>
     </form>
   </div>
@@ -79,9 +93,14 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-of
 <script>
 const HOOK='https://hooks.zapier.com/hooks/catch/29677720/C3JWAde9Vt9ArNVdc/';
 const $=id=>document.getElementById(id),v=id=>$(id).value.trim();
-$('f').addEventListener('submit',e=>{e.preventDefault();const miss=[];
-  if(!v('company'))miss.push('your business name');if(!v('contact'))miss.push('your name');if(!/^\S+@\S+\.\S+$/.test(v('email')))miss.push('a valid email');
-  if(miss.length){$('err').textContent='Please add '+miss.join(', ')+'.';return}
+const okEmail=()=>/^\S+@\S+\.\S+$/.test(v('email'));
+function next(){const miss=[];if(!v('contact'))miss.push('your name');if(!okEmail())miss.push('a valid email');
+  if(miss.length){$('err').textContent='Please add '+miss.join(' and ')+'.';return}
+  $('err').textContent='';$('step1').hidden=true;$('step2').hidden=false;$('company').focus()}
+$('next').addEventListener('click',next);
+['contact','email'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter'&&!$('step1').hidden){e.preventDefault();next()}}));
+$('f').addEventListener('submit',e=>{e.preventDefault();if(!$('step1').hidden){next();return}
+  if(!v('company')){$('err').textContent='Please add your business name.';return}
   $('err').textContent='';$('go').disabled=true;$('go').textContent='Sending…';
   const payload={company:v('company'),contact:v('contact'),email:v('email'),phone:v('phone'),instagram:v('instagram'),website:v('website'),role:v('role'),reward_pref:v('pref'),notes:v('notes'),hp:v('hp'),submitted_at:new Date().toISOString()};
   const body=new URLSearchParams({payload:JSON.stringify(payload)});
