@@ -100,6 +100,7 @@ aside{position:sticky;top:20px}
 .upc p{margin:0 0 8px}
 @keyframes in{from{opacity:0;transform:translateY(6px)}}
 .demo{font-size:12px;color:var(--mute);margin-top:14px}
+.callq{font-size:14px;color:var(--ink);text-align:center;margin:14px 0 0}.callq a{color:var(--gold2);font-weight:600}
 .bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;justify-content:space-between;align-items:center;gap:12px;padding:12px max(5vw,16px);background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);box-shadow:0 -10px 30px -24px rgba(0,0,0,.35)}
 .bar .big{font:500 26px Montserrat,sans-serif;color:var(--head)}
 .bar .acts{display:flex;gap:8px;align-items:center}
@@ -263,6 +264,7 @@ details summary{cursor:pointer;color:var(--gold2);margin:20px 0 10px}
     <div class="up" id="ups"></div>
     <p class="demo">Your total includes estimated tax. A card processing fee is added when you pay. Travel is estimated from your city. We confirm your date and final price before sending your contract.</p>
     <p style="margin:16px 0 0"><button type="button" class="btn" data-inv="submit" style="width:100%">Review &amp; submit my request</button></p>
+    <p class="callq">Have questions first? <a href="https://jcvisualzllc346622.hbportal.co/schedule/687ac7dec5411c002548bb21" target="_blank" rel="noopener" data-call>Schedule a quick call</a></p>
   </div>
 </aside>
 </div>
@@ -443,6 +445,7 @@ function showRef(){const b=$('refbar');if(!b)return;if(!REF){b.hidden=true;retur
     REF={code,name:String(j.name).slice(0,120)};try{localStorage.setItem('jcv_ref',JSON.stringify({...REF,ts:Date.now()}))}catch(e){}
     try{render()}catch(e){}showRef()}).catch(()=>{})})();
 const HOOK='https://hooks.zapier.com/hooks/catch/29677720/DkH5wQefgmRHIaXU/';
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-call]')){try{fbq('track','Schedule')}catch(err){}}});
 function sendToStudio(obj){try{const body=new URLSearchParams({payload:JSON.stringify(obj)});if(navigator.sendBeacon&&navigator.sendBeacon(HOOK,body))return;fetch(HOOK,{method:'POST',mode:'no-cors',body}).catch(()=>{})}catch(e){}}
 const fmt=m=>{const h=Math.floor(m/60)%24,mm=Math.round(m%60);return ((h+11)%12+1)+':'+String(mm).padStart(2,'0')+(h<12?' AM':' PM')};
 const hrs=n=>(n%1?n:n.toFixed(0))+' hr';
@@ -658,7 +661,8 @@ f.addEventListener('submit',e=>{e.preventDefault();if(!open)return;if(!$('inv').
     <div class="rc" style="margin-top:24px"><div class="ln"><span>Quote</span><span>${id}</span></div><div class="ln"><span>Session</span><span id="dses"></span></div>
     <div class="tot"><span>Total</span><span class="big">${money2(tot)}</span></div><div class="dep"><span>Includes estimated tax</span><span>${money2(tax)}</span></div><div class="dep"><span>Deposit to reserve</span><span>${money2(depOf(tot,C().deposit||CFG.deposit))}</span></div></div>
     <details hidden><summary>Quote data</summary><button type="button" class="btn ghost" id="cp">Copy</button><pre id="pl"></pre></details>
-    <p style="margin-top:20px"><button type="button" class="btn ghost" id="again">Start a new quote</button></p></div>`;
+    <div class="notice" style="margin-top:20px">Want to talk it through before your contract? Pick a time that works for you.</div>
+    <p style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="https://jcvisualzllc346622.hbportal.co/schedule/687ac7dec5411c002548bb21" target="_blank" rel="noopener" data-call>Schedule a call</a><button type="button" class="btn ghost" id="again">Start a new quote</button></p></div>`;
   $('dh').textContent='Thank you, '+first+'.';
   $('dmsg').textContent=`Your price of ${money2(tot)} (including estimated sales tax, plus a card processing fee when you pay) is held for 7 days. We're confirming our calendar for ${new Date(s.date+'T12:00').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})} and will text or email you within 24 hours. Once confirmed, you'll get your contract and deposit link to secure your date.`;
   $('dses').textContent=`${s.date} · ${hasT?fmt(+s.time):'start time to confirm'}`;
