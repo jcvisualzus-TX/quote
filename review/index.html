@@ -43,6 +43,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 .err{color:var(--bad);font-size:14px;margin-top:10px;min-height:20px}
 .hint{color:var(--mute);font-size:13px;margin:6px 0 0}
 .done h2{font-size:clamp(22px,3vw,28px);margin:0 0 8px}
+.refbox{margin-top:22px;padding:16px 18px;background:#fbf6ee;border-left:3px solid #b8935a}.refbox p{margin:0 0 12px}
 .steps{margin:18px 0 0;padding:0;list-style:none;counter-reset:s}
 .steps li{counter-increment:s;display:flex;gap:12px;margin:0 0 10px;font-size:15px}
 .steps li::before{content:counter(s);flex:none;width:26px;height:26px;border-radius:50%;background:var(--dark);color:#fff;font:600 12px/26px Montserrat,sans-serif;text-align:center}
@@ -87,6 +88,10 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
     <ol class="steps"><li>Tap the button below. We copy your review for you.</li><li>On Google, pick your stars, paste your review and tap Post.</li></ol>
     <button class="btn g" type="button" id="gbtn">Copy my review and open Google</button>
     <div class="copied" id="copied" aria-live="polite"></div>
+  </div>
+  <div class="refbox">
+    <p><b>Know someone planning a wedding or event?</b> Get your own referral link. Your friend gets <b>$100 off</b>, and when they book, you get <b>$100 or $100 off your next shoot</b>.</p>
+    <a class="btn" href="/refer/apply/">Get my referral link</a>
   </div>
   <p style="margin-top:18px"><a class="btn ghost" href="/reviews/">See what others said</a></p>
 </section>
