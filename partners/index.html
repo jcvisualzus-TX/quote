@@ -63,15 +63,14 @@ ul.perks{margin:0;padding-left:20px}ul.perks li{margin:0 0 8px}
       <h2>How it works</h2>
       <ol class="steps">
         <li><b>Apply.</b> Tell us about your business. Once you're approved, you get your own referral link and QR code.</li>
-        <li><b>Share your link.</b> Your clients open it, pick a package and see their price instantly, with your thank-you discount already applied. Then they book a quick call with us.</li>
+        <li><b>Share your link.</b> Your clients open it, pick a package, see their price instantly and book a quick call with us. Every booking that comes through your link is credited to you.</li>
         <li><b>We handle the rest.</b> Contract, booking and the day itself, with you kept in the loop so your timeline stays on track.</li>
       </ol>
     </div>
     <div class="card">
-      <h2>What everyone gets</h2>
+      <h2>What you get</h2>
       <ul class="perks">
-        <li><b>Your clients:</b> $100 off a wedding, or $50 off any other booking.</li>
-        <li><b>You:</b> $100 for every booked wedding ($50 for other bookings), or a free behind-the-scenes reel of your setup if you'd rather have content.</li>
+        <li><b>$150</b> for every booked wedding and <b>$90</b> for every other booked event, or a free behind-the-scenes reel of your setup if you'd rather have content.</li>
         <li><b>Bonus:</b> send us 3 bookings in a year and we'll do a free brand shoot for your business.</li>
       </ul>
       <p style="margin:22px 0 0"><a class="btn" href="apply/">Become a partner</a></p>
@@ -96,7 +95,7 @@ ul.perks{margin:0;padding-left:20px}ul.perks li{margin:0 0 8px}
           <div>
             <h2>Your referral link</h2>
             <div class="linkrow"><div class="link" id="link"></div><button class="btn" type="button" id="copy">Copy link</button></div>
-            <p class="note">Your clients get <b>$100 off a wedding</b> (or $50 off other bookings) when they use this link. It's remembered for 60 days, so they can come back later and still get it.</p>
+            <p class="note">Every quote and booking that comes through this link is credited to you. It's remembered for 60 days, so clients can come back later and it still counts.</p>
             <h2 style="margin-top:26px">Ready-to-share message</h2>
             <div class="blurb" id="blurb"></div>
             <button class="btn ghost" type="button" id="copyblurb">Copy message</button>
@@ -111,7 +110,7 @@ ul.perks{margin:0;padding-left:20px}ul.perks li{margin:0 0 8px}
       <div class="card">
         <h2>Your rewards</h2>
         <ul class="perks">
-          <li>$100 for every booked wedding ($50 for other bookings), paid after the client's deposit clears.</li>
+          <li>$150 for every booked wedding and $90 for every other booked event, paid after the client's deposit clears.</li>
           <li>Prefer content? Ask for a behind-the-scenes reel of your setup instead.</li>
           <li>3 bookings in a year earns a free brand shoot for your business.</li>
         </ul>
@@ -159,7 +158,7 @@ async function load(){
     $('link').textContent=link;
     $('s-ref').textContent=+refs||0;$('s-sub').textContent=+subs||0;$('s-bk').textContent=+booked||0;
     $('s-earn').textContent=money(earned);$('s-paid').textContent=money(paid);$('s-owed').textContent=money(owed);
-    const blurb=`Planning your wedding or event? I trust JC Visualz for photo and video. Use my link to see their packages and get an instant quote, with $100 off your wedding (or $50 off other bookings):\n${link}`;
+    const blurb=`Planning your wedding or event? I trust JC Visualz for photo and video. Use my link to see their packages and get an instant quote:\n${link}`;
     $('blurb').textContent=blurb;
     $('copy').onclick=()=>copy(link,$('copy'));$('copyblurb').onclick=()=>copy(blurb,$('copyblurb'));
     drawQR(link);
