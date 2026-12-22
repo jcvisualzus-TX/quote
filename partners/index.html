@@ -92,7 +92,7 @@ ul.perks{margin:0;padding-left:20px}ul.perks li{margin:0 0 8px}
           <div>
             <h2>Your referral link</h2>
             <div class="linkrow"><div class="link" id="link"></div><button class="btn" type="button" id="copy">Copy link</button></div>
-            <p class="note">Every quote and booking that comes through this link is credited to you. It's remembered for 60 days, so clients can come back later and it still counts.</p>
+            <p class="note" id="linknote">Every quote and booking that comes through this link is credited to you. It's remembered for 60 days, so clients can come back later and it still counts.</p>
             <h2 style="margin-top:26px">Ready-to-share message</h2>
             <div class="blurb" id="blurb"></div>
             <button class="btn ghost" type="button" id="copyblurb">Copy message</button>
@@ -106,14 +106,14 @@ ul.perks{margin:0;padding-left:20px}ul.perks li{margin:0 0 8px}
 
       <div class="card">
         <h2>Your rewards</h2>
-        <ul class="perks">
+        <ul class="perks" id="perks">
           <li>$150 for every booked wedding and $90 for every other booked event, paid after the client's deposit clears.</li>
           <li>Prefer content? Ask for a behind-the-scenes reel of your setup instead.</li>
           <li>3 bookings in a year earns a free brand shoot for your business.</li>
         </ul>
         <p class="note">Numbers update as clients move through booking. Questions? Email <a href="mailto:jc.visualz.us@gmail.com" style="color:var(--gold2)">jc.visualz.us@gmail.com</a> or call (832) 302-0673.</p>
       </div>
-      <p class="muted center">This dashboard is private to your business. Please don't share this page's link.</p>
+      <p class="muted center" id="privnote">This dashboard is private to your business. Please don't share this page's link.</p>
     </div>
   </div>
 </main>
@@ -151,7 +151,14 @@ async function load(){
     $('link').textContent=link;
     $('s-ref').textContent=+refs||0;$('s-sub').textContent=+subs||0;$('s-bk').textContent=+booked||0;
     $('s-earn').textContent=money(earned);$('s-paid').textContent=money(paid);$('s-owed').textContent=money(owed);
-    const blurb=`Planning your wedding or event? I trust JC Visualz for photo and video. Use my link to see their packages and get an instant quote:\n${link}`;
+    const friend=/100$/.test(code);
+    if(friend){
+      $('h1').textContent='Your referral page';
+      $('perks').innerHTML='<li>Your friends get <b>$100 off</b> their booking when they use your link.</li><li>When someone you refer books, you get <b>$100 or $100 off your next shoot</b>, your choice. Just reply to the email we send you.</li><li>There\'s no limit, so refer as many friends as you like.</li>';
+      $('linknote').textContent='Every friend who gets a quote or books through this link is credited to you. It\'s remembered for 60 days, so they can come back later and it still counts.';
+      $('privnote').textContent='This page is private to you. Please share your referral link, not this page\'s link.';
+    }
+    const blurb=friend?`Planning a wedding or event? JC Visualz did our photos and video and they were amazing. Use my link to see their packages and get $100 off:\n${link}`:`Planning your wedding or event? I trust JC Visualz for photo and video. Use my link to see their packages and get an instant quote:\n${link}`;
     $('blurb').textContent=blurb;
     $('copy').onclick=()=>copy(link,$('copy'));$('copyblurb').onclick=()=>copy(blurb,$('copyblurb'));
     drawQR(link);
