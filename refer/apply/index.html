@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get your referral link · JC Visualz</title>
+<meta name="description" content="Past JC Visualz clients: get your own referral link.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f6f4f2;--card:#fff;--line:#e3ddd5;--ink:#373737;--head:#131313;--mute:#6e6962;--gold:#b8935a;--gold2:#8a6a34;--sel:#fbf6ee;--dark:#1c1c1c;--ok:#3f7a4c;--bad:#b0453a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Lora,Georgia,serif}
+h1,h2{font-family:Montserrat,system-ui,sans-serif;font-weight:500;line-height:1.2;text-transform:uppercase;letter-spacing:.06em;color:var(--head);text-wrap:balance}
+.top{background:#fff;border-bottom:1px solid var(--line);padding:clamp(28px,5vw,56px) max(5vw,16px) 30px;text-align:center}
+.brand img{width:72px;height:72px;object-fit:cover}
+h1{font-size:clamp(26px,4vw,38px);margin:18px 0 10px}
+.lede{max-width:56ch;margin:0 auto;color:var(--mute)}
+main{max-width:680px;margin:0 auto;padding:clamp(24px,4vw,44px) max(5vw,16px) 64px}
+.card{background:var(--card);border:1px solid var(--line);padding:clamp(20px,3vw,32px)}
+.perks{background:var(--sel);border-left:3px solid var(--gold);padding:14px 18px;margin:0 0 24px;font-size:15px}
+.perks ul{margin:6px 0 0;padding-left:20px}
+.sh{font-size:18px;margin:0 0 6px}
+.sub{color:var(--mute);margin:0 0 18px;font-size:15px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:block;font:600 11px Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.14em;color:var(--head);margin:0 0 6px}
+label b{color:var(--gold2)}
+input,select,textarea{width:100%;font:16px Lora,Georgia,serif;color:var(--ink);background:#fff;border:1px solid var(--line);padding:12px 12px;min-height:46px}
+textarea{min-height:96px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:0;border-color:var(--gold)}
+.full{grid-column:1/-1}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.btn{display:inline-block;border:0;cursor:pointer;background:var(--dark);color:#e8b95a;padding:15px 24px;font:500 13px/1.2 Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;min-height:48px;margin-top:22px}
+.btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.err{color:var(--bad);margin:12px 0 0;min-height:1.6em}
+.done{text-align:center}
+.done h2{font-size:22px}
+.back{display:block;text-align:center;margin-top:18px;color:var(--gold2);font-size:14px}
+@media(max-width:560px){.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="https://www.jcvisualz.com/" aria-label="JC Visualz home"><img src="https://images-pw.pixieset.com/profile/312891/4ac24145357add95e0ef010f540ff3136bfbe862ea71222e2d94f261741045ea.png" alt="JC Visualz" width="72" height="72"></a>
+  <h1>Get your referral link</h1>
+  <p class="lede">For past JC Visualz clients who want to send friends and family our way.</p>
+</header>
+<main>
+  <div class="card" id="formcard">
+    <form id="f" novalidate>
+      <!-- Step 1: name and email only. What they get is shown once these are in. -->
+      <div id="step1">
+        <h2 class="sh">Let's start with you</h2>
+        <p class="sub">Enter your name and email to see how referrals work for you.</p>
+        <div class="grid2">
+          <div><label for="contact">Your full name <b>*</b></label><input id="contact" autocomplete="name" maxlength="120"></div>
+          <div><label for="email">Email <b>*</b></label><input id="email" type="email" autocomplete="email" maxlength="160"></div>
+        </div>
+        <button class="btn" type="button" id="next">Continue</button>
+      </div>
+      <!-- Step 2: the rewards and the rest of the sign-up. -->
+      <div id="step2" hidden>
+        <div class="perks"><b>What you and your friend get</b>
+          <ul>
+            <li>Your friend gets <b>$100 off</b> their booking when they use your link.</li>
+            <li>When they book, you get <b>$100 or $100 off your next shoot</b>, your choice.</li>
+            <li>Your own referral link, QR code and private page to track your referrals and rewards.</li>
+          </ul>
+        </div>
+        <div class="grid2">
+          <div><label for="phone">Phone</label><input id="phone" type="tel" autocomplete="tel" maxlength="40"></div>
+          <div><label for="pref">Your reward</label><select id="pref"><option value="">Choose later</option><option>$100</option><option>$100 off my next shoot</option></select></div>
+          <div class="full"><label for="notes">What did we shoot for you? (optional)</label><input id="notes" maxlength="300" placeholder="e.g. our wedding in October 2026"></div>
+          <div class="hp" aria-hidden="true"><label for="hp">Leave this empty</label><input id="hp" tabindex="-1" autocomplete="off"></div>
+        </div>
+        <button class="btn" type="submit" id="go">Get my referral link</button>
+      </div>
+      <p class="err" id="err" aria-live="polite"></p>
+    </form>
+  </div>
+  <div class="card done" id="done" hidden>
+    <h2>Thank you!</h2>
+    <p>You're all set. I'll confirm you as a past client and email you your personal referral link and your referral page, usually within a day.</p>
+    <p>John<br>JC Visualz</p>
+  </div>
+  <a class="back" href="../">How referrals work</a>
+</main>
+<script>
+const HOOK='https://hooks.zapier.com/hooks/catch/29677720/C3JWAde9Vt9ArNVdc/';
+const $=id=>document.getElementById(id),v=id=>$(id).value.trim();
+const okEmail=()=>/^\S+@\S+\.\S+$/.test(v('email'));
+function next(){const miss=[];if(!v('contact'))miss.push('your name');if(!okEmail())miss.push('a valid email');
+  if(miss.length){$('err').textContent='Please add '+miss.join(' and ')+'.';return}
+  $('err').textContent='';$('step1').hidden=true;$('step2').hidden=false;$('phone').focus()}
+$('next').addEventListener('click',next);
+['contact','email'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter'&&!$('step1').hidden){e.preventDefault();next()}}));
+$('f').addEventListener('submit',e=>{e.preventDefault();if(!$('step1').hidden){next();return}
+  $('err').textContent='';$('go').disabled=true;$('go').textContent='Sending…';
+  const payload={company:v('contact'),contact:v('contact'),email:v('email'),phone:v('phone'),instagram:'',website:'',role:'Past client',reward_pref:v('pref'),notes:v('notes'),hp:v('hp'),submitted_at:new Date().toISOString()};
+  const body=new URLSearchParams({payload:JSON.stringify(payload)});
+  const show=()=>{$('formcard').hidden=true;$('done').hidden=false;window.scrollTo(0,0)};
+  try{if(navigator.sendBeacon&&navigator.sendBeacon(HOOK,body)){show();return}}catch(err){}
+  fetch(HOOK,{method:'POST',mode:'no-cors',body}).then(show).catch(()=>{$('go').disabled=false;$('go').textContent='Get my referral link';$('err').textContent='That didn\'t send. Please try again, or email jc.visualz.us@gmail.com.'})});
+</script>
+</body>
+</html>
