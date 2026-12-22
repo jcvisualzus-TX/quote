@@ -429,10 +429,9 @@ const today=new Date();today.setHours(12,0,0,0);
 const BOOKED=[];
 const balDays=()=>C().due||7,balWord=()=>sv==='wedding'?'wedding':/event|corp/.test(sv)?'event':'session',balLabel=()=>`Balance due ${balDays()} days before your ${balWord()}`;
 // Partner referrals: ?ref=CODE links from approved planners/vendors. The code is checked against the
-// public partner stats sheet; a valid one is remembered for 60 days and gives the client a thank-you discount.
+// public partner stats sheet; a valid one is remembered for 60 days so the booking is credited to that partner.
 const PARTNER_SHEET='1xWwBcwDP9AZGtUc29t8lsYDRHYbpQry__QvgTiYLOdM',REF_DAYS=60;let REF=null;
-const refAmt=()=>C().wedding?100:50;
-function showRef(){const b=$('refbar');if(!b)return;if(!REF){b.hidden=true;return}b.innerHTML=`Referred by <b>${esc(REF.name)}</b> · ${money(refAmt())} off your booking`;b.hidden=false;const h=$('heard');if(h&&!h.value)h.value='Planner or vendor referral'}
+function showRef(){const b=$('refbar');if(!b)return;if(!REF){b.hidden=true;return}b.innerHTML=`Referred by <b>${esc(REF.name)}</b>`;b.hidden=false;const h=$('heard');if(h&&!h.value)h.value='Planner or vendor referral'}
 (function initRef(){let code=null;try{code=(new URLSearchParams(location.search).get('ref')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,16)}catch(e){}
   let saved=null;try{saved=JSON.parse(localStorage.getItem('jcv_ref')||'null')}catch(e){}
   if(saved&&(!saved.ts||Date.now()-saved.ts>REF_DAYS*864e5))saved=null;
@@ -503,7 +502,6 @@ function lines(s){const p=s.p,L=[[p.name,p.heads&&p.heads.each?`${Math.max(p.hea
   if(s.rush&&p.rush)L.push(['Quicker turnaround',p.rush[1],p.rush[0]]);
   if(s.travel.fee&&!s.travel.custom)L.push(['Travel',`${s.travel.mi} mi from ${s.travel.base}`,s.travel.fee]);
   else if(s.travel.custom)L.push(['Travel & lodging','To be confirmed',null]);
-  if(REF)L.push(['Partner referral thank-you',`Referred by ${REF.name}`,-refAmt()]);
   return L}
 
 function rushUp(s,U){if(s.p.rush&&s.date&&s.needby&&!s.rush){const n=bizDays(new Date(s.date+'T12:00'),new Date(s.needby+'T12:00'));
@@ -616,7 +614,7 @@ $('go').addEventListener('click',()=>{const v=id=>$(id).value.trim(),miss=[];
   if(BOOKED.includes(v('date'))){$('gerr').textContent='That date is already booked. Please choose another date.';return}
   $('gerr').textContent='';open=true;
   window.LEAD={status:'lead_started',service:C().tab,name:v('name'),partner:C().partner?v('partner'):null,email:v('email'),phone:v('phone'),date:v('date'),
-    event_type:C().gateSel?$('etype').value||null:null,ceremony:C().wedding?f.cer.value||null:null,guest_count:C().wedding?$('guests').value||null:null,captured_at:new Date().toISOString(),referral:REF?{code:REF.code,partner:REF.name,discount:refAmt()}:null};sendToStudio(window.LEAD);try{fbq('track','Lead',{content_category:C().tab})}catch(e){}
+    event_type:C().gateSel?$('etype').value||null:null,ceremony:C().wedding?f.cer.value||null:null,guest_count:C().wedding?$('guests').value||null:null,captured_at:new Date().toISOString(),referral:REF?{code:REF.code,partner:REF.name}:null};sendToStudio(window.LEAD);try{fbq('track','Lead',{content_category:C().tab})}catch(e){}
   unlock();$('pkstart').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
 function unlock(){$('rest').hidden=$('side').hidden=$('bar').hidden=!open;$('go').parentElement.hidden=open}
 function gate(){const k=location.hash.slice(1),ok=!!(SV[k]||k==='graduation');$('tabs').hidden=ok;$('tabs').classList.toggle('choose',!ok);$('app').hidden=!ok;$('chg').hidden=!ok;if(ok)setService(k);else{$('h1').textContent='Get your instant quote';$('lede').textContent='Choose what you are booking to see its packages and pricing.';window.scrollTo(0,0)}}
@@ -653,7 +651,7 @@ f.addEventListener('submit',e=>{e.preventDefault();if(!open)return;if(!$('inv').
     travel:{miles:s.travel.mi||null,from:s.travel.base||null,fee:s.travel.fee,needs_review:!!s.travel.custom},
     line_items:L.map(l=>({item:l[0],detail:l[1],amount:l[2]})),subtotal:sub,sales_tax:tax,tax_rate:TAX,total:Math.round(tot*100)/100,deposit:depOf(tot,C().deposit||CFG.deposit),payment_plan:`Balance of ${money2(r2(tot)-depOf(tot,C().deposit||CFG.deposit))} due ${balDays()} days before the ${balWord()}`,off_peak:s.offpeak,promo:s.promo?PROMO.label:null,
     client:{name:v('name'),partner:C().partner?v('partner'):null,email:v('email'),phone:v('phone'),organization:C().org?v('school'):null},
-    need_photos_by:s.needby||null,heard_from:v('heard'),notes:v('notes'),lead_captured_at:window.LEAD?window.LEAD.captured_at:null,status:'pending_review',start_minutes:hasT?+s.time:null,submitted_at:new Date().toISOString(),referral:REF?{code:REF.code,partner:REF.name,discount:refAmt()}:null};
+    need_photos_by:s.needby||null,heard_from:v('heard'),notes:v('notes'),lead_captured_at:window.LEAD?window.LEAD.captured_at:null,status:'pending_review',start_minutes:hasT?+s.time:null,submitted_at:new Date().toISOString(),referral:REF?{code:REF.code,partner:REF.name}:null};
   sendToStudio(payload);
   try{fbq('track','SubmitApplication',{content_category:C().tab,content_name:s.p.name,value:tot,currency:'USD'},{eventID:id})}catch(e){}
   const first=v('name').split(' ')[0];const app=$('app');app.style.display='block';$('tabs').hidden=true;
