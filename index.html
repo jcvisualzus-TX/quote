@@ -428,20 +428,19 @@ const iso=d=>d.toISOString().slice(0,10);
 const today=new Date();today.setHours(12,0,0,0);
 const BOOKED=[];
 const balDays=()=>C().due||7,balWord=()=>sv==='wedding'?'wedding':/event|corp/.test(sv)?'event':'session',balLabel=()=>`Balance due ${balDays()} days before your ${balWord()}`;
-// Partner referrals: ?ref=CODE links from approved planners/vendors. The code is checked against the
-// public partner stats sheet; a valid one is remembered for 60 days so the booking is credited to that partner.
-const PARTNER_SHEET='1xWwBcwDP9AZGtUc29t8lsYDRHYbpQry__QvgTiYLOdM',REF_DAYS=60;let REF=null;
+// Partner referrals: ?ref=CODE links from approved planners/vendors. The code is checked with the private
+// partner lookup (it only says which approved partner a code belongs to); a valid one is remembered for 60 days
+// so the booking is credited to that partner.
+const PARTNER_LOOKUP='https://script.google.com/macros/s/AKfycbykkem0A-Xq5iBmIzyYHjG4lcqCa0udTXoJwHvkItBNAUar-DjCKT4EWVp-48do1kco/exec',REF_DAYS=60;let REF=null;
 function showRef(){const b=$('refbar');if(!b)return;if(!REF){b.hidden=true;return}b.innerHTML=`Referred by <b>${esc(REF.name)}</b>`;b.hidden=false;const h=$('heard');if(h&&!h.value)h.value='Planner or vendor referral'}
 (function initRef(){let code=null;try{code=(new URLSearchParams(location.search).get('ref')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,16)}catch(e){}
   let saved=null;try{saved=JSON.parse(localStorage.getItem('jcv_ref')||'null')}catch(e){}
   if(saved&&(!saved.ts||Date.now()-saved.ts>REF_DAYS*864e5))saved=null;
   if(!code&&saved){REF={code:saved.code,name:saved.name};return}
   if(!code||code.length<3)return;
-  const q=encodeURIComponent(`select B,C where C='${code}'`);
-  fetch(`https://docs.google.com/spreadsheets/d/${PARTNER_SHEET}/gviz/tq?tqx=out:csv&sheet=Stats&tq=${q}`).then(r=>r.ok?r.text():'').then(t=>{
-    const rows=t.trim().split(/\r?\n/).slice(1).map(l=>l.match(/"((?:[^"]|"")*)"/g)||[]).filter(r=>r.length>=2);
-    const hit=rows.map(r=>r.map(x=>x.slice(1,-1).replace(/""/g,'"'))).find(r=>r[1]===code);if(!hit||!hit[0])return;
-    REF={code,name:hit[0]};try{localStorage.setItem('jcv_ref',JSON.stringify({...REF,ts:Date.now()}))}catch(e){}
+  fetch(`${PARTNER_LOOKUP}?ref=${encodeURIComponent(code)}`).then(r=>r.ok?r.json():null).then(j=>{
+    if(!j||!j.ok||j.code!==code||!j.name)return;
+    REF={code,name:String(j.name).slice(0,120)};try{localStorage.setItem('jcv_ref',JSON.stringify({...REF,ts:Date.now()}))}catch(e){}
     try{render()}catch(e){}showRef()}).catch(()=>{})})();
 const HOOK='https://hooks.zapier.com/hooks/catch/29677720/DkH5wQefgmRHIaXU/';
 function sendToStudio(obj){try{const body=new URLSearchParams({payload:JSON.stringify(obj)});if(navigator.sendBeacon&&navigator.sendBeacon(HOOK,body))return;fetch(HOOK,{method:'POST',mode:'no-cors',body}).catch(()=>{})}catch(e){}}
