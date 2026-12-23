@@ -164,7 +164,7 @@ details summary{cursor:pointer;color:var(--gold2);margin:20px 0 10px}
 
 <div class="band">
 <div class="wrap" id="app">
-<form id="f" novalidate>
+<form id="f" novalidate><div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label for="hp">Leave this empty</label><input id="hp" tabindex="-1" autocomplete="off"></div>
 <div id="gate">
   <section class="step">
     <h2>Let's start with you</h2>
@@ -618,7 +618,7 @@ $('go').addEventListener('click',()=>{const v=id=>$(id).value.trim(),miss=[];
   if(BOOKED.includes(v('date'))){$('gerr').textContent='That date is already booked. Please choose another date.';return}
   $('gerr').textContent='';open=true;
   window.LEAD={status:'lead_started',service:C().tab,name:v('name'),partner:C().partner?v('partner'):null,email:v('email'),phone:v('phone'),date:v('date'),
-    event_type:C().gateSel?$('etype').value||null:null,ceremony:C().wedding?f.cer.value||null:null,guest_count:C().wedding?$('guests').value||null:null,captured_at:new Date().toISOString(),referral:REF?{code:REF.code,partner:REF.name,discount:friendOff()||null}:null};sendToStudio(window.LEAD);try{fbq('track','Lead',{content_category:C().tab})}catch(e){}
+    hp:($('hp')||{}).value||'',event_type:C().gateSel?$('etype').value||null:null,ceremony:C().wedding?f.cer.value||null:null,guest_count:C().wedding?$('guests').value||null:null,captured_at:new Date().toISOString(),referral:REF?{code:REF.code,partner:REF.name,discount:friendOff()||null}:null};sendToStudio(window.LEAD);try{fbq('track','Lead',{content_category:C().tab})}catch(e){}
   unlock();$('pkstart').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
 function unlock(){$('rest').hidden=$('side').hidden=$('bar').hidden=!open;$('go').parentElement.hidden=open}
 function gate(){const k=location.hash.slice(1),ok=!!(SV[k]||k==='graduation');$('tabs').hidden=ok;$('tabs').classList.toggle('choose',!ok);$('app').hidden=!ok;$('chg').hidden=!ok;if(ok)setService(k);else{$('h1').textContent='Get your instant quote';$('lede').textContent='Choose what you are booking to see its packages and pricing.';window.scrollTo(0,0)}}
@@ -655,7 +655,7 @@ f.addEventListener('submit',e=>{e.preventDefault();if(!open)return;if(!$('inv').
     travel:{miles:s.travel.mi||null,from:s.travel.base||null,fee:s.travel.fee,needs_review:!!s.travel.custom},
     line_items:L.map(l=>({item:l[0],detail:l[1],amount:l[2]})),subtotal:sub,sales_tax:tax,tax_rate:TAX,total:Math.round(tot*100)/100,deposit:depOf(tot,C().deposit||CFG.deposit),payment_plan:`Balance of ${money2(r2(tot)-depOf(tot,C().deposit||CFG.deposit))} due ${balDays()} days before the ${balWord()}`,off_peak:s.offpeak,promo:s.promo?PROMO.label:null,
     client:{name:v('name'),partner:C().partner?v('partner'):null,email:v('email'),phone:v('phone'),organization:C().org?v('school'):null},
-    need_photos_by:s.needby||null,heard_from:v('heard'),notes:v('notes'),lead_captured_at:window.LEAD?window.LEAD.captured_at:null,status:'pending_review',start_minutes:hasT?+s.time:null,submitted_at:new Date().toISOString(),referral:REF?{code:REF.code,partner:REF.name,discount:friendOff()||null}:null};
+    need_photos_by:s.needby||null,heard_from:v('heard'),notes:v('notes'),lead_captured_at:window.LEAD?window.LEAD.captured_at:null,status:'pending_review',hp:($('hp')||{}).value||'',start_minutes:hasT?+s.time:null,submitted_at:new Date().toISOString(),referral:REF?{code:REF.code,partner:REF.name,discount:friendOff()||null}:null};
   sendToStudio(payload);
   try{fbq('track','SubmitApplication',{content_category:C().tab,content_name:s.p.name,value:tot,currency:'USD'},{eventID:id})}catch(e){}
   const first=v('name').split(' ')[0];const app=$('app');app.style.display='block';$('tabs').hidden=true;
