@@ -79,7 +79,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 .notice{font-size:14px;color:var(--ink);background:var(--sel);border:1px solid #eadfcd;padding:12px 14px;margin:14px 0 0}
 .check{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--ink);margin-top:14px;cursor:pointer}
 .check input{width:22px;height:22px;flex:none;accent-color:var(--dark);margin-top:1px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 30px;border-radius:0;border:0;background:var(--dark);color:#fff;font:500 12px Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.14em;cursor:pointer;text-decoration:none}
+.callcard{margin:22px 0 0;padding:22px;background:var(--sel);border:1px solid var(--gold)}.callcard h3{margin:0 0 6px;color:var(--head);font:600 19px Montserrat,sans-serif}.callcard p{margin:0 0 16px;font-size:15px}.callcard .callnote{margin:12px 0 0;font-size:13px;color:var(--mute)}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 30px;border-radius:0;border:0;background:var(--dark);color:#fff;font:500 12px Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.14em;cursor:pointer;text-decoration:none}
 .btn:hover{background:#000}
 .btn.ghost{background:transparent;color:var(--head);border:1px solid var(--dark);min-height:38px;font-size:11px;padding:0 16px}
 .btn.ghost:hover{background:var(--dark);color:#fff}
@@ -196,10 +196,10 @@ details summary{cursor:pointer;color:var(--gold2);margin:20px 0 10px}
 <div id="rest" hidden>
   <section class="step" id="pkstart" style="border-top:1px solid var(--line);padding-top:28px">
     <h2>Your package</h2>
-    <p class="guide"><b>Almost there.</b> Pick a package below. Everything after that is optional. When you are ready, tap <b>Submit request</b> at the bottom of your screen to send us your quote. Nothing is charged today.</p>
+    <p class="guide"><b>Almost there.</b> Pick a package below. Want to check your date first? Book a free call right under the packages. Or tap <b>Submit request</b> at the bottom of your screen to send us your quote. Nothing is charged today.</p>
     <p class="hint" id="pkhint"></p>
     <div id="covbox"><label class="f">How much coverage do you need?</label><div class="seg" role="radiogroup" aria-label="Coverage" id="cov" style="margin-bottom:22px"></div></div>
-    <div class="pk" id="pk"></div>
+    <div class="pk" id="pk"></div><div class="callcard"><h3>Is your date open? Let's talk first.</h3><p>Book a free 30-minute call with John. We'll check your date, hear your plans and make sure the package fits. No commitment, nothing to pay.</p><a class="btn" href="https://jcvisualzllc346622.hbportal.co/schedule/687ac7dec5411c002548bb21" target="_blank" rel="noopener" data-call>Book my free call</a><p class="callnote">Ready already? Add any extras below, then tap Submit request.</p></div>
   </section>
 
   <section class="step">
@@ -641,7 +641,7 @@ function openInv(mode){if(!open)return;const{s,L,tot,sub,tax}=render(),v=id=>$(i
 function closeInv(){const d=$('inv');if(d.close&&d.open)d.close();else d.removeAttribute('open')}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-inv]');if(b){e.preventDefault();openInv(b.dataset.inv)}});
 $('inv-x').onclick=$('inv-back').onclick=closeInv;
-$('inv-go').onclick=()=>f.requestSubmit?f.requestSubmit():f.dispatchEvent(new Event('submit',{cancelable:true}));
+document.addEventListener('click',e=>{if(e.target.closest('[data-call]')){try{fbq('track','Schedule',{content_category:C().tab})}catch(_){}}});$('inv-go').onclick=()=>f.requestSubmit?f.requestSubmit():f.dispatchEvent(new Event('submit',{cancelable:true}));
 f.addEventListener('submit',e=>{e.preventDefault();if(!open)return;if(!$('inv').open){openInv('submit');return}const{s,L,tot,sub,tax}=render(),v=id=>$(id).value.trim(),miss=[];
   if(!v('name'))miss.push('your name');if(!/^\S+@\S+\.\S+$/.test(v('email')))miss.push('a valid email');
   if(v('phone').replace(/\D/g,'').length<10)miss.push('a phone number');if(!s.date)miss.push('a date');
