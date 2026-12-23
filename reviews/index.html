@@ -113,13 +113,34 @@ const REVIEWS=[
 ];
 const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
 const LONG=320;
-document.getElementById('grid').innerHTML=REVIEWS.map((r,i)=>{
-  const long=r.text.length>LONG,short=long?r.text.slice(0,r.text.lastIndexOf(' ',LONG))+'…':r.text;
-  return `<article class="rv"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span>
+// Live list: reviews approved in the JC Visualz dashboard (published "Approved" tab of the reviews sheet).
+// If it can't load, the list above is shown instead.
+const LIVE_CSV='https://docs.google.com/spreadsheets/d/e/2PACX-1vScZiLP68OqEDgmj4l7Q39vKFOETNJsgh_sDRfy1G2K_La9vFqS-TWEO_Q1ktQSGoCujkSlE99FEuGE/pub?gid=1504478639&single=true&output=csv';
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const nice=w=>{const m=/^(\d{4})-(\d{2})/.exec(w||'');return m?MONTHS[+m[2]-1]+' '+m[1]:(w||'')};
+let shown=REVIEWS;
+function render(list){
+  shown=list;
+  document.getElementById('grid').innerHTML=list.map((r,i)=>{
+    const n=Math.max(1,Math.min(5,+r.rating||5));
+    const long=r.text.length>LONG,short=long?r.text.slice(0,r.text.lastIndexOf(' ',LONG))+'…':r.text;
+    return `<article class="rv"><span class="stars" aria-label="${n} out of 5 stars">${'★'.repeat(n)}${'☆'.repeat(5-n)}</span>
   <p class="q" id="q${i}" data-full="${esc(r.text)}">“${esc(short)}”</p>${long?`<button class="more" type="button" data-i="${i}" aria-expanded="false">Read more</button>`:''}
-  <div class="who">${esc(r.name)}<span>${esc([r.role,r.when].filter(Boolean).join(' · '))}</span></div></article>`}).join('');
+  <div class="who">${esc(r.name)}<span>${esc([r.role,nice(r.when)].filter(Boolean).join(' · '))}</span></div></article>`}).join('');
+  const total=list.reduce((a,r)=>a+(Math.max(1,Math.min(5,+r.rating||5))),5);
+  document.getElementById('count').textContent=`${(total/(list.length+1)).toFixed(1)} · ${list.length+1} client reviews`;
+}
+function parseCSV(t){const rows=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','){row.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(f);rows.push(row);row=[];f=''}else f+=c}if(f||row.length){row.push(f);rows.push(row)}return rows}
+render(REVIEWS);
 document.getElementById('grid').addEventListener('click',e=>{const b=e.target.closest('.more');if(!b)return;const p=document.getElementById('q'+b.dataset.i);p.textContent='“'+p.dataset.full+'”';b.remove()});
-document.getElementById('count').textContent=`5.0 · ${REVIEWS.length+1} client reviews`;
+if(LIVE_CSV.startsWith('https://'))fetch(LIVE_CSV,{cache:'no-store'}).then(r=>r.ok?r.text():Promise.reject()).then(t=>{
+  const rows=parseCSV(t),h=(rows.shift()||[]).map(x=>x.trim().toLowerCase()),col=k=>h.indexOf(k);
+  if(col('name')<0||col('text')<0)return;
+  const list=rows.map(v=>({name:(v[col('name')]||'').trim(),role:(v[col('service')]||'').trim(),when:(v[col('when')]||'').trim(),rating:v[col('rating')],text:(v[col('text')]||'').trim(),status:(v[col('status')]||'').trim(),submitted:v[col('submitted')]||''}))
+    .filter(r=>r.name&&r.text&&(r.status==='Approved'||r.status==='Featured'))
+    .sort((a,b)=>(b.status==='Featured')-(a.status==='Featured')||String(b.submitted).localeCompare(String(a.submitted)));
+  if(list.length)render(list);
+}).catch(()=>{});
 // Embedded mode (?embed=1): hide header and footer, open links in the main window, report height to the host page.
 if(/[?&]embed=1/.test(location.search)){
   document.body.classList.add('embed');
