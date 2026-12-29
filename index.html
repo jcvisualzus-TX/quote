@@ -79,6 +79,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 .notice{font-size:14px;color:var(--ink);background:var(--sel);border:1px solid #eadfcd;padding:12px 14px;margin:14px 0 0}
 .check{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--ink);margin-top:14px;cursor:pointer}
 .check input{width:22px;height:22px;flex:none;accent-color:var(--dark);margin-top:1px}
+.check a{color:var(--gold2)}
 .callcard{margin:22px 0 0;padding:22px;background:var(--sel);border:1px solid var(--gold)}.callcard h3{margin:0 0 6px;color:var(--head);font:600 19px Montserrat,sans-serif}.callcard p{margin:0 0 16px;font-size:15px}.callcard .callnote{margin:12px 0 0;font-size:13px;color:var(--mute)}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 30px;border-radius:0;border:0;background:var(--dark);color:#fff;font:500 12px Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.14em;cursor:pointer;text-decoration:none}
 .btn:hover{background:#000}
 .btn.ghost{background:transparent;color:var(--head);border:1px solid var(--dark);min-height:38px;font-size:11px;padding:0 16px}
@@ -178,6 +179,7 @@ details summary{cursor:pointer;color:var(--gold2);margin:20px 0 10px}
       <div><label class="f" for="date" id="datel">Date <b>*</b></label><input type="date" id="date"><div class="status" id="avail" aria-live="polite"></div></div>
       <div id="etypebox"><label class="f" for="etype" id="etypel">Type of event</label><select id="etype"></select></div>
     </div>
+    <label class="check" for="smsok"><input type="checkbox" id="smsok"><span>Text me about my quote and booking. JC Visualz may send texts about your inquiry, calls, booking and session. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. Not required to book. See our <a href="/privacy/" target="_blank" rel="noopener">Privacy Policy</a> and <a href="/sms-terms/" target="_blank" rel="noopener">SMS Terms</a>.</span></label>
   </section>
 
   <section class="step" id="wedsec">
@@ -618,7 +620,7 @@ $('go').addEventListener('click',()=>{const v=id=>$(id).value.trim(),miss=[];
   if(BOOKED.includes(v('date'))){$('gerr').textContent='That date is already booked. Please choose another date.';return}
   $('gerr').textContent='';open=true;
   window.LEAD={status:'lead_started',service:C().tab,name:v('name'),partner:C().partner?v('partner'):null,email:v('email'),phone:v('phone'),date:v('date'),
-    hp:($('hp')||{}).value||'',event_type:C().gateSel?$('etype').value||null:null,ceremony:C().wedding?f.cer.value||null:null,guest_count:C().wedding?$('guests').value||null:null,captured_at:new Date().toISOString(),referral:REF?{code:REF.code,partner:REF.name,discount:friendOff()||null}:null};sendToStudio(window.LEAD);try{fbq('track','Lead',{content_category:C().tab})}catch(e){}
+    hp:($('hp')||{}).value||'',event_type:C().gateSel?$('etype').value||null:null,ceremony:C().wedding?f.cer.value||null:null,guest_count:C().wedding?$('guests').value||null:null,captured_at:new Date().toISOString(),sms_consent:!!($('smsok')||{}).checked,referral:REF?{code:REF.code,partner:REF.name,discount:friendOff()||null}:null};sendToStudio(window.LEAD);try{fbq('track','Lead',{content_category:C().tab})}catch(e){}
   unlock();$('pkstart').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
 function unlock(){$('rest').hidden=$('side').hidden=$('bar').hidden=!open;$('go').parentElement.hidden=open}
 function gate(){const k=location.hash.slice(1),ok=!!(SV[k]||k==='graduation');$('tabs').hidden=ok;$('tabs').classList.toggle('choose',!ok);$('app').hidden=!ok;$('chg').hidden=!ok;if(ok)setService(k);else{$('h1').textContent='Get your instant quote';$('lede').textContent='Choose what you are booking to see its packages and pricing.';window.scrollTo(0,0)}}
@@ -654,7 +656,7 @@ f.addEventListener('submit',e=>{e.preventDefault();if(!open)return;if(!$('inv').
     coverage_need:C().cov?(f.cov.value||'all'):null,ceremony:s.cer||null,needs_custom_quote:!!s.travel.custom,guest_count:s.guests||null,add_ons:{extra_hours:s.hours,...s.A,quick_turnaround:s.rush},
     travel:{miles:s.travel.mi||null,from:s.travel.base||null,fee:s.travel.fee,needs_review:!!s.travel.custom},
     line_items:L.map(l=>({item:l[0],detail:l[1],amount:l[2]})),subtotal:sub,sales_tax:tax,tax_rate:TAX,total:Math.round(tot*100)/100,deposit:depOf(tot,C().deposit||CFG.deposit),payment_plan:`Balance of ${money2(r2(tot)-depOf(tot,C().deposit||CFG.deposit))} due ${balDays()} days before the ${balWord()}`,off_peak:s.offpeak,promo:s.promo?PROMO.label:null,
-    client:{name:v('name'),partner:C().partner?v('partner'):null,email:v('email'),phone:v('phone'),organization:C().org?v('school'):null},
+    client:{name:v('name'),partner:C().partner?v('partner'):null,email:v('email'),phone:v('phone'),organization:C().org?v('school'):null,sms_consent:!!($('smsok')||{}).checked},
     need_photos_by:s.needby||null,heard_from:v('heard'),notes:v('notes'),lead_captured_at:window.LEAD?window.LEAD.captured_at:null,status:'pending_review',hp:($('hp')||{}).value||'',start_minutes:hasT?+s.time:null,submitted_at:new Date().toISOString(),referral:REF?{code:REF.code,partner:REF.name,discount:friendOff()||null}:null};
   sendToStudio(payload);
   try{fbq('track','SubmitApplication',{content_category:C().tab,content_name:s.p.name,value:tot,currency:'USD'},{eventID:id})}catch(e){}
@@ -675,5 +677,6 @@ f.addEventListener('submit',e=>{e.preventDefault();if(!open)return;if(!$('inv').
 setService(location.hash.slice(1));gate();
 }
 </script>
+<footer style="text-align:center;color:#6e6962;font-size:13px;padding:24px 16px 96px">&copy; 2026 JC Visualz LLC · <a href="/privacy/" style="color:#8a6a34">Privacy Policy</a> · <a href="/sms-terms/" style="color:#8a6a34">SMS Terms</a></footer>
 </body>
 </html>
