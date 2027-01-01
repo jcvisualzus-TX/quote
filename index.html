@@ -449,7 +449,9 @@ function showRef(){const b=$('refbar');if(!b)return;if(!REF){b.hidden=true;retur
     try{render()}catch(e){}showRef()}).catch(()=>{})})();
 const HOOK='https://hooks.zapier.com/hooks/catch/29677720/DkH5wQefgmRHIaXU/';
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-call]')){try{fbq('track','Schedule')}catch(err){}}});
-function sendToStudio(obj){try{const body=new URLSearchParams({payload:JSON.stringify(obj)});if(navigator.sendBeacon&&navigator.sendBeacon(HOOK,body))return;fetch(HOOK,{method:'POST',mode:'no-cors',body}).catch(()=>{})}catch(e){}}
+// Google (the CRM backend) gets every lead too. While it is being checked it only logs what it would do; Zapier still does the work.
+const GHOOK='https://script.google.com/macros/s/AKfycbzB5DI_QOKBkYfgre9Q-sLHsYYI28w4ouZgm6zMMDVJcIY0xzV4pa9qKLePbV-KsWYL5g/exec';
+function sendToStudio(obj){try{const data=JSON.stringify(obj);[HOOK,GHOOK].forEach(u=>{const body=new URLSearchParams({payload:data});if(navigator.sendBeacon&&navigator.sendBeacon(u,body))return;fetch(u,{method:'POST',mode:'no-cors',body}).catch(()=>{})})}catch(e){}}
 const fmt=m=>{const h=Math.floor(m/60)%24,mm=Math.round(m%60);return ((h+11)%12+1)+':'+String(mm).padStart(2,'0')+(h<12?' AM':' PM')};
 const hrs=n=>(n%1?n:n.toFixed(0))+' hr';
 let sv='graduation',S,A;
